@@ -1,41 +1,115 @@
 <template>
   <q-layout view="lHh Lpr lFf">
-    <q-header elevated>
+    <q-header v-if="showHeader" elevated class="bg-primary text-white">
       <q-toolbar>
-        <q-btn
-          flat
-          dense
-          round
-          icon="menu"
-          aria-label="Menu"
-          @click="toggleLeftDrawer"
-        />
+        <!-- Botão menu à esquerda -->
+        <q-btn flat dense round icon="menu" @click="toggleLeftDrawer" />
 
-        <q-toolbar-title>
-          Quasar App
+        <!-- Logo e título central -->
+        <q-toolbar-title class="flex flex-center">
+          <img src="~assets/logo2.png" alt="Logo" style="height: 32px; margin-right: 8px" />
+          <!-- <span class="text-bold">ESPECTRO</span>-->
         </q-toolbar-title>
 
-        <div>Quasar v{{ $q.version }}</div>
+        <!-- Ícone perfil à direita -->
+        <q-btn flat dense round icon="account_circle" />
       </q-toolbar>
     </q-header>
 
-    <q-drawer
-      v-model="leftDrawerOpen"
-      show-if-above
-      bordered
-    >
+    <!-- Menu lateral -->
+    <q-drawer v-model="leftDrawerOpen" side="left" bordered>
       <q-list>
-        <q-item-label
-          header
-        >
-          Essential Links
-        </q-item-label>
-
-        <EssentialLink
-          v-for="link in linksList"
-          :key="link.title"
-          v-bind="link"
-        />
+        <q-item clickable v-ripple to="/home">
+          <q-item-section avatar>
+            <q-icon name="home" />
+          </q-item-section>
+          <q-item-section>Início</q-item-section>
+        </q-item>
+        <q-item clickable v-ripple to="/">
+          <q-item-section avatar>
+            <q-icon name="edit" />
+          </q-item-section>
+          <q-item-section>Blog</q-item-section>
+        </q-item>
+        <q-item clickable v-ripple to="/">
+          <q-item-section avatar>
+            <q-icon name="smart_toy" />
+          </q-item-section>
+          <q-item-section>Assistente Virtual</q-item-section>
+        </q-item>
+        <q-item clickable v-ripple to="/">
+          <q-item-section avatar>
+            <q-icon name="event" />
+          </q-item-section>
+          <q-item-section>Calendário</q-item-section>
+        </q-item>
+        <q-item clickable v-ripple to="/">
+          <q-item-section avatar>
+            <q-icon name="medical_services" />
+          </q-item-section>
+          <q-item-section>Consultas</q-item-section>
+        </q-item>
+        <q-item clickable v-ripple to="/">
+          <q-item-section avatar>
+            <q-icon name="history" />
+          </q-item-section>
+          <q-item-section>Histórico de Saúde</q-item-section>
+        </q-item>
+        <q-item clickable v-ripple to="/">
+          <q-item-section avatar>
+            <q-icon name="medical_information" />
+          </q-item-section>
+          <q-item-section>Profissionais</q-item-section>
+        </q-item>
+        <q-item clickable v-ripple to="/">
+          <q-item-section avatar>
+            <q-icon name="volunteer_activism" />
+          </q-item-section>
+          <q-item-section>Acolhimento</q-item-section>
+        </q-item>
+        <q-item clickable v-ripple to="/">
+          <q-item-section avatar>
+            <q-icon name="diversity_1" />
+          </q-item-section>
+          <q-item-section>Fórum</q-item-section>
+        </q-item>
+        <q-item clickable v-ripple to="/">
+          <q-item-section avatar>
+            <q-icon name="emoji_objects" />
+          </q-item-section>
+          <q-item-section>Atividades</q-item-section>
+        </q-item>
+        <q-item clickable v-ripple to="/">
+          <q-item-section avatar>
+            <q-icon name="menu_book" />
+          </q-item-section>
+          <q-item-section>Educação</q-item-section>
+        </q-item>
+        <q-item clickable v-ripple to="/">
+          <q-item-section avatar>
+            <q-icon name="event_available" />
+          </q-item-section>
+          <q-item-section>Diário</q-item-section>
+        </q-item>
+        <q-item clickable v-ripple to="/">
+          <q-item-section avatar>
+            <q-icon name="assignment" />
+          </q-item-section>
+          <q-item-section>Pré-diagnóstico</q-item-section>
+        </q-item>
+        <q-item clickable v-ripple to="/">
+          <q-item-section avatar>
+            <q-icon name="theater_comedy" />
+          </q-item-section>
+          <q-item-section>Estratégias Emocionais</q-item-section>
+        </q-item>
+        <q-item clickable v-ripple to="/">
+          <q-item-section avatar>
+            <q-icon name="location_on" />
+          </q-item-section>
+          <q-item-section>Mapa de Locais Acessíveis</q-item-section>
+        </q-item>
+        <!-- Adicionar mais itens aqui -->
       </q-list>
     </q-drawer>
 
@@ -45,58 +119,29 @@
   </q-layout>
 </template>
 
-<script setup>
-import { ref } from 'vue'
-import EssentialLink from 'components/EssentialLink.vue'
-
-const linksList = [
-  {
-    title: 'Docs',
-    caption: 'quasar.dev',
-    icon: 'school',
-    link: 'https://quasar.dev'
+<script>
+export default {
+  name: 'MainLayout',
+  data() {
+    return {
+      leftDrawerOpen: false,
+    }
   },
-  {
-    title: 'Github',
-    caption: 'github.com/quasarframework',
-    icon: 'code',
-    link: 'https://github.com/quasarframework'
+  computed: {
+    showHeader() {
+      return !['/login', '/cadastro', '/forgotPassword'].includes(this.$route.path)
+    },
   },
-  {
-    title: 'Discord Chat Channel',
-    caption: 'chat.quasar.dev',
-    icon: 'chat',
-    link: 'https://chat.quasar.dev'
+  methods: {
+    toggleLeftDrawer() {
+      this.leftDrawerOpen = !this.leftDrawerOpen
+    },
   },
-  {
-    title: 'Forum',
-    caption: 'forum.quasar.dev',
-    icon: 'record_voice_over',
-    link: 'https://forum.quasar.dev'
-  },
-  {
-    title: 'Twitter',
-    caption: '@quasarframework',
-    icon: 'rss_feed',
-    link: 'https://twitter.quasar.dev'
-  },
-  {
-    title: 'Facebook',
-    caption: '@QuasarFramework',
-    icon: 'public',
-    link: 'https://facebook.quasar.dev'
-  },
-  {
-    title: 'Quasar Awesome',
-    caption: 'Community Quasar projects',
-    icon: 'favorite',
-    link: 'https://awesome.quasar.dev'
-  }
-]
-
-const leftDrawerOpen = ref(false)
-
-function toggleLeftDrawer () {
-  leftDrawerOpen.value = !leftDrawerOpen.value
 }
 </script>
+
+<style>
+.bg-primary {
+  background-color: #4095c6 !important;
+}
+</style>
