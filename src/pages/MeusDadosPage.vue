@@ -30,11 +30,13 @@
 
           <div class="q-mt-lg">
             <q-list bordered separator>
-              <div class="dados-header">
-                <router-link to="/meuPerfil">
-                  <q-icon name="arrow_back" size="20px" @click="voltar" />
-                  <span>Dados</span>
-                </router-link>
+              <div
+                class="dados-header flex items-center gap-2"
+                @click="goToPerfil"
+                style="cursor: pointer"
+              >
+                <q-icon name="arrow_back" size="20px" />
+                <span>Dados</span>
               </div>
               <q-item clickable v-ripple @click="goToDados">
                 <q-item-section>
@@ -84,7 +86,8 @@
 import { ref, onMounted, computed } from 'vue'
 import BeEspectroService from 'src/services/BeEspectroService'
 import { useQuasar } from 'quasar'
-
+import { useRouter } from 'vue-router'
+const router = useRouter()
 const $q = useQuasar()
 const defaultAvatar = 'https://cdn.quasar.dev/img/avatar.png'
 const user = ref({
@@ -194,6 +197,9 @@ function goToDados() {}
 function goToMeuCirculo() {}
 function logout() {}
 
+function goToPerfil() {
+  router.push('/meuPerfil')
+}
 onMounted(async () => {
   await loadUser()
 })
@@ -300,7 +306,7 @@ onMounted(async () => {
   gap: 8px;
   font-weight: bold;
   font-size: 14px;
-  padding: 16px;
+  padding: 12px;
   color: #000;
 }
 </style>

@@ -17,8 +17,12 @@
           </div>
 
           <!-- Cabeçalho -->
-          <div class="dados-header">
-            <q-icon name="arrow_back" size="20px" @click="voltar" />
+          <div
+            class="dados-header flex items-center gap-2"
+            @click="goToPerfil"
+            style="cursor: pointer"
+          >
+            <q-icon name="arrow_back" size="20px" />
             <span>Meu Círculo</span>
           </div>
 
@@ -103,7 +107,8 @@
 <script setup>
 import { ref, onMounted, computed } from 'vue'
 import BeEspectroService from 'src/services/BeEspectroService'
-
+import { useRouter } from 'vue-router'
+const router = useRouter()
 const defaultAvatar = 'https://cdn.quasar.dev/img/avatar.png'
 
 const user = ref({
@@ -212,12 +217,12 @@ async function salvarPessoa() {
   }
 }
 
-function voltar() {
-  estado.value = 'lista'
-}
-
 function novoContato() {
   estado.value = 'busca'
+}
+
+function goToPerfil() {
+  router.push('/meuPerfil')
 }
 </script>
 
