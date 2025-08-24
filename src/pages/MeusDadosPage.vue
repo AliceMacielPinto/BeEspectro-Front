@@ -1,0 +1,306 @@
+<template>
+  <q-layout view="lHh Lpr lFf">
+    <div class="bg-overlay"></div>
+    <div class="top-section"></div>
+
+    <q-page-container>
+      <q-page class="page-wrapper">
+        <q-card class="profile-card shadow-2 rounded-borders">
+          <!-- Avatar circular flutuante -->
+          <div class="avatar-floating">
+            <img :src="photoSrc" alt="Avatar" />
+          </div>
+
+          <!-- Botão para selecionar imagem -->
+          <div class="q-mt-md text-center">
+            <q-btn label="Alterar Foto" color="primary" @click="selectPhoto" flat />
+            <input
+              ref="fileInput"
+              type="file"
+              accept="image/*"
+              class="hidden"
+              @change="onFileChange"
+            />
+          </div>
+
+          <div class="text-center" style="margin-top: 60px">
+            <div class="text-h6 text-primary">{{ user.name }}</div>
+            <div class="text-subtitle2 text-grey">{{ user.email }}</div>
+          </div>
+
+          <div class="q-mt-lg">
+            <q-list bordered separator>
+              <div class="dados-header">
+                <router-link to="/meuPerfil">
+                  <q-icon name="arrow_back" size="20px" @click="voltar" />
+                  <span>Dados</span>
+                </router-link>
+              </div>
+              <q-item clickable v-ripple @click="goToDados">
+                <q-item-section>
+                  <span><strong>Nome: </strong> {{ user.name }}</span>
+                </q-item-section>
+              </q-item>
+
+              <q-item clickable v-ripple @click="goToMeuCirculo">
+                <q-item-section>
+                  <span><strong>Data de Nascimento: </strong> {{ user.dateOfBirth }}</span>
+                </q-item-section>
+              </q-item>
+
+              <q-item clickable v-ripple @click="logout">
+                <q-item-section>
+                  <span><strong>CPF: </strong> {{ user.cpf }}</span>
+                </q-item-section>
+              </q-item>
+
+              <q-item clickable v-ripple @click="logout">
+                <q-item-section>
+                  <span><strong>Celular: </strong> {{ user.phoneNumber }}</span>
+                </q-item-section>
+              </q-item>
+
+              <q-item v-if="isMinor">
+                <q-item-section>
+                  <q-select
+                    v-model="user.legalGuardian"
+                    :options="circleUsers"
+                    label="Responsável legal"
+                    filled
+                  />
+                </q-item-section>
+              </q-item>
+
+              <q-btn label="Salvar" color="primary" class="q-mt-md" @click="updateUser" />
+            </q-list>
+          </div>
+        </q-card>
+      </q-page>
+    </q-page-container>
+  </q-layout>
+</template>
+
+<script setup>
+import { ref, onMounted, computed } from 'vue'
+import BeEspectroService from 'src/services/BeEspectroService'
+import { useQuasar } from 'quasar'
+
+const $q = useQuasar()
+const defaultAvatar = 'https://cdn.quasar.dev/img/avatar.png'
+const user = ref({
+  name: '',
+  email: '',
+  dateOfBirth: '',
+  cpf: '',
+  phoneNumber: '',
+  legalGuardian: '',
+  photo: null,
+})
+
+const circleUsers = ref([]) // Lista do círculo para o select
+const isMinor = computed(() => {
+  if (!user.value.dateOfBirth) return false
+  const [dia, mes, ano] = user.value.dateOfBirth.split('/')
+  const birthDate = new Date(`${ano}-${mes}-${dia}`)
+  const ageDiff = Date.now() - birthDate.getTime()
+  const ageDate = new Date(ageDiff)
+  return Math.abs(ageDate.getUTCFullYear() - 1970) < 18
+})
+
+const photoSrc = computed(() => {
+  return user.value.photo ? `data:image/png;base64,${user.value.photo}` : defaultAvatar
+})
+
+const loadUser = async () => {
+  try {
+    const email = localStorage.getItem('email')
+    if (!email) {
+      console.error('Nenhum email encontrado no localStorage')
+      return
+    }
+
+    const response = await BeEspectroService.getUser(email)
+    console.log('response: ', response)
+    if (response?.data) {
+      const { name, lastName, email: userEmail, dateOfBirth, photo } = response.data
+
+      // Junta name + lastName antes de setar no objeto reativo
+      user.value.name = `${name} ${lastName}`.trim()
+      user.value.email = userEmail
+      user.value.photo = photo || null
+
+      // Converte data ISO para dd/mm/aaaa
+      if (dateOfBirth) {
+        const dateObj = new Date(dateOfBirth)
+        const dia = String(dateObj.getDate()).padStart(2, '0')
+        const mes = String(dateObj.getMonth() + 1).padStart(2, '0')
+        const ano = dateObj.getFullYear()
+        user.value.dateOfBirth = `${dia}/${mes}/${ano}`
+      } else {
+        user.value.dateOfBirth = ''
+      }
+      user.value.cpf = response.data.cpf
+      user.value.phoneNumber = response.data.phoneNumber
+      user.value.legalGuardian = response.data.legalGuardian || ''
+    } else {
+      console.error('Resposta inválida da API', response)
+    }
+
+    // Se menor de idade, carregar usuários do círculo
+    if (isMinor.value) {
+      const circleResp = await BeEspectroService.GetMyCircle(email)
+      circleUsers.value = circleResp?.data?.map((u) => u.email) || []
+    }
+  } catch (error) {
+    console.error('Erro ao buscar usuário:', error)
+  }
+}
+
+const fileInput = ref(null)
+const selectPhoto = () => fileInput.value.click()
+
+const onFileChange = (event) => {
+  const file = event.target.files[0]
+  if (!file) return
+
+  const reader = new FileReader()
+  reader.onload = () => {
+    const base64 = reader.result.split(',')[1]
+    user.value.photo = base64
+  }
+  reader.readAsDataURL(file)
+}
+
+const updateUser = async () => {
+  try {
+    if (!user.value) return
+
+    const userData = {
+      ...user.value,
+      dateOfBirth: user.value.dateOfBirth
+        ? new Date(user.value.dateOfBirth.split('/').reverse().join('-')).toISOString()
+        : null,
+    }
+    await BeEspectroService.updateUser(user.value.email, userData)
+
+    $q.notify({ type: 'positive', message: 'Dados atualizados com sucesso!' })
+  } catch (err) {
+    console.error(err)
+    $q.notify({ type: 'negative', message: 'Erro ao cadastrar. Verifique os dados.' })
+  }
+}
+
+function goToDados() {}
+function goToMeuCirculo() {}
+function logout() {}
+
+onMounted(async () => {
+  await loadUser()
+})
+</script>
+
+<style scoped>
+.top-section {
+  background-color: #4095c6;
+  height: 25vh;
+  border-bottom-left-radius: 40px;
+  border-bottom-right-radius: 40px;
+  position: relative;
+  z-index: 1;
+}
+
+.page-wrapper {
+  position: relative;
+  z-index: 2;
+  margin-top: -12.5vh;
+  padding: 0 16px;
+  display: block;
+}
+
+.profile-card {
+  border-radius: 20px;
+  background: white;
+  width: 100%;
+  max-width: 400px;
+  position: relative;
+  z-index: 3;
+  margin: 0 auto;
+  padding-top: 60px; /* espaço para o avatar */
+}
+
+.avatar-floating {
+  position: absolute;
+  top: -50px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid white;
+  /* Remover essa linha: */
+  /* background-color: white; */
+}
+
+.avatar-floating img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* mantém proporção e preenche o círculo */
+  display: block;
+  border-radius: 50%;
+}
+
+.bg-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: url('../assets/bg-home.jpg') no-repeat center center;
+  background-size: cover;
+  opacity: 0.5;
+  filter: blur(6px);
+  z-index: -1;
+}
+
+.q-list {
+  padding: 16px;
+}
+
+.q-item {
+  background-color: rgba(64, 149, 198, 0.2);
+  border-radius: 12px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  padding: 8px 12px;
+}
+
+.q-item-section.avatar {
+  background-color: #d6eaf8;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.q-item-section.avatar .q-icon {
+  color: #4095c6;
+  font-size: 20px;
+}
+
+.q-item-section {
+  font-weight: bold;
+  color: #000;
+}
+.dados-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: bold;
+  font-size: 14px;
+  padding: 16px;
+  color: #000;
+}
+</style>

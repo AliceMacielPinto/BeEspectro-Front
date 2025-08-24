@@ -17,8 +17,8 @@ class BeEspectroService {
   }
 
   // buscar dados usuário
-  async getUser(id) {
-    return this.api.get(`/GetUser/${id}`)
+  async getUser(email) {
+    return this.api.get(`/GetUser/${email}`)
   }
 
   // realizar o login
@@ -34,6 +34,22 @@ class BeEspectroService {
   // verificar código para nova senha
   async VerifyCode(Data) {
     return this.api.post(`/VerifyCode`, Data)
+  }
+
+  async CreateMyCircle(UserEmail, data) {
+    return this.api.post(`/CreateMyCircle/${UserEmail}`, data)
+  }
+
+  async GetMyCircle(UserEmail) {
+    return this.api.get(`/GetMyCircle/${UserEmail}`)
+  }
+
+  async searchUsers(searchTerm) {
+    return this.api.get('/SearchUsers', { params: { searchTerm } })
+  }
+
+  async updateUser(Email, userData) {
+    return this.api.put(`/UpdateUser/${Email}`, userData)
   }
 }
 

@@ -1,6 +1,6 @@
 <template>
   <q-layout view="lHh Lpr lFf">
-    <q-header v-if="showHeader" elevated class="bg-primary text-white">
+    <q-header v-if="showHeader" class="bg-primary text-white">
       <q-toolbar>
         <!-- Botão menu à esquerda -->
         <q-btn flat dense round icon="menu" @click="toggleLeftDrawer" />
@@ -12,7 +12,7 @@
         </q-toolbar-title>
 
         <!-- Ícone perfil à direita -->
-        <q-btn flat dense round icon="account_circle" />
+        <q-btn flat dense round icon="account_circle" @click="$router.push('/meuPerfil')" />
       </q-toolbar>
     </q-header>
 
