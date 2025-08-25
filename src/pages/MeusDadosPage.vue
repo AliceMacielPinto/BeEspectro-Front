@@ -23,7 +23,7 @@
             />
           </div>
 
-          <div class="text-center" style="margin-top: 60px">
+          <div class="text-center" style="margin-top: 20px">
             <div class="text-h6 text-primary">{{ user.name }}</div>
             <div class="text-subtitle2 text-grey">{{ user.email }}</div>
           </div>

@@ -139,6 +139,7 @@ function goToMeuCirculo() {
 function logout() {
   localStorage.removeItem('authToken')
   localStorage.removeItem('email')
+  localStorage.removeItem('typeOfUser')
 
   // Redireciona para login
   router.push('/login')

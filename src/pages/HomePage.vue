@@ -8,10 +8,17 @@
       style="max-width: 900px; padding-top: 40px; padding-bottom: 40px"
     >
       <div class="col-12 col-sm-4 col-md-3" v-for="item in items" :key="item.label">
-        <q-card class="bg-primary text-white cursor-pointer text-center q-pa-lg" flat bordered>
-          <q-icon :name="item.icon" size="48px" />
-          <div class="text-subtitle1 q-mt-sm">{{ item.label }}</div>
-        </q-card>
+        <router-link :to="item.route" style="text-decoration: none">
+          <q-card
+            class="bg-primary text-white cursor-pointer text-center q-pa-lg"
+            flat
+            bordered
+            v-ripple
+          >
+            <q-icon :name="item.icon" size="48px" />
+            <div class="text-subtitle1 q-mt-sm">{{ item.label }}</div>
+          </q-card>
+        </router-link>
       </div>
     </div>
   </q-page>
@@ -22,7 +29,7 @@ export default {
   data() {
     return {
       items: [
-        { icon: 'edit', label: 'BLOG' },
+        { icon: 'edit', label: 'BLOG', route: '/blog' },
         { icon: 'smart_toy', label: 'ASSISTENTE VIRTUAL' },
         { icon: 'event', label: 'CALENDÁRIO' },
         { icon: 'medical_services', label: 'CONSULTAS' },

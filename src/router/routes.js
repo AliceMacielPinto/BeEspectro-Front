@@ -41,6 +41,29 @@ const routes = [
         component: () => import('pages/MeuCirculoPage.vue'),
         meta: { requiresAuth: true },
       },
+      {
+        path: '/blog',
+        component: () => import('pages/BlogPage.vue'),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: '/pesquisas',
+        component: () => import('src/pages/Search/SearchListPage.vue'),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: '/novaPesquisa',
+        component: () => import('src/pages/Search/NewSearchPage.vue'),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: '/pesquisa/:id',
+        component: () => import('src/pages/Search/SearchPage.vue'),
+      },
+      {
+        path: '/editarPesquisa/:id',
+        component: () => import('src/pages/Search/UpdateSearch.vue'),
+      },
     ],
   },
 
