@@ -12,7 +12,7 @@
         </q-toolbar-title>
 
         <!-- Ícone perfil à direita -->
-        <q-btn flat dense round icon="account_circle" />
+        <q-btn flat dense round icon="account_circle" @click="$router.push('/meuPerfil')" />
       </q-toolbar>
     </q-header>
 

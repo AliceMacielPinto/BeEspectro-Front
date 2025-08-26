@@ -7,6 +7,7 @@ const routes = [
       {
         path: '/home',
         component: () => import('pages/HomePage.vue'),
+        meta: { requiresAuth: true },
       },
       {
         path: '/cadastro',
@@ -23,6 +24,26 @@ const routes = [
       {
         path: '/verifyCode',
         component: () => import('pages/VerifyCode.vue'),
+      },
+      {
+        path: '/meuPerfil',
+        component: () => import('pages/MeuPerfilPage.vue'),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: '/dados',
+        component: () => import('pages/MeusDadosPage.vue'),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: '/meuCirculo',
+        component: () => import('pages/MeuCirculoPage.vue'),
+        meta: { requiresAuth: true },
+      },
+
+      {
+        path: '/2fa',
+        component: () => import('src/pages/TwoFactorAuth.vue'),
       },
     ],
   },
