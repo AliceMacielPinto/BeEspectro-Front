@@ -61,8 +61,36 @@ class BeEspectroService {
     return this.api.get('/SearchUsers', { params: { searchTerm } })
   }
 
-  async updateUser(userData) {
-    return this.api.put('/UpdateUser', userData)
+  async updateUser(Email, userData) {
+    return this.api.put(`/UpdateUser/${Email}`, userData)
+  }
+
+  async CreateSearch(search) {
+    return this.api.post(`/CreateSearch`, search)
+  }
+
+  async GetApprovedSearches() {
+    return this.api.get(`/GetApprovedSearches`)
+  }
+
+  async GetSearch(Id) {
+    return this.api.get(`/GetSearch/${Id}`)
+  }
+
+  async GetAllSearchesByUser(Email) {
+    return this.api.get(`/GetAllSearchesByUser/${Email}`)
+  }
+
+  async GetWaitingAprovationSearches() {
+    return this.api.get(`/GetWaitingAprovationSearches`)
+  }
+
+  async UpdateSearch(Id, search) {
+    return this.api.put(`/UpdateSearch/${Id}`, search)
+  }
+
+  async SendStatusChangeNotification(search) {
+    return this.api.post(`/SendStatusChangeNotification`, search)
   }
 }
 

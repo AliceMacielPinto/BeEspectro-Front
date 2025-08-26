@@ -8,7 +8,7 @@
         <q-card class="profile-card shadow-2 rounded-borders">
           <!-- Avatar circular flutuante -->
           <div class="avatar-floating">
-            <img src="https://cdn.quasar.dev/img/avatar.png" alt="Avatar" />
+            <img :src="photoSrc" alt="Avatar" />
           </div>
 
           <div class="text-center" style="margin-top: 60px">
@@ -59,12 +59,13 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import BeEspectroService from 'src/services/BeEspectroService'
 
 const router = useRouter()
 const showGuardianPopup = ref(false)
+const defaultAvatar = 'https://cdn.quasar.dev/img/avatar.png'
 
 const user = ref({
   name: '',
@@ -84,6 +85,10 @@ function calcularIdade(dateString) {
   return idade
 }
 
+const photoSrc = computed(() => {
+  return user.value.photo ? `data:image/png;base64,${user.value.photo}` : defaultAvatar
+})
+
 const loadUser = async () => {
   try {
     const email = localStorage.getItem('email')
@@ -95,12 +100,13 @@ const loadUser = async () => {
     const response = await BeEspectroService.getUser(email)
     console.log('response: ', response)
     if (response?.data) {
-      const { name, lastName, email: userEmail, legalGuardian, dateOfBirth } = response.data
+      const { name, lastName, email: userEmail, legalGuardian, dateOfBirth, photo } = response.data
 
       // Junta name + lastName antes de setar no objeto reativo
       user.value.name = `${name} ${lastName}`.trim()
       user.value.email = userEmail
       user.value.legalGuardian = legalGuardian
+      user.value.photo = photo || null
 
       // Converte data e calcula idade
       if (dateOfBirth) {
@@ -133,6 +139,7 @@ function goToMeuCirculo() {
 function logout() {
   localStorage.removeItem('authToken')
   localStorage.removeItem('email')
+  localStorage.removeItem('typeOfUser')
 
   // Redireciona para login
   router.push('/login')

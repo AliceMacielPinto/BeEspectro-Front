@@ -1,6 +1,6 @@
 <template>
   <q-layout view="lHh Lpr lFf">
-    <q-header v-if="showHeader" elevated class="bg-primary text-white">
+    <q-header v-if="showHeader" class="bg-primary text-white">
       <q-toolbar>
         <!-- Botão menu à esquerda -->
         <q-btn flat dense round icon="menu" @click="toggleLeftDrawer" />

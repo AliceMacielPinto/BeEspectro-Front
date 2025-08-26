@@ -96,6 +96,7 @@ const login = async () => {
       console.log('response: ', response)
       localStorage.setItem('authToken', response.data.token || 'true') // Se a API não manda token, usa "true"
       localStorage.setItem('email', response.data.user.email || 'true') // Se a API não manda token, usa "true"
+      localStorage.setItem('typeOfUser', response.data.user.typeOfUser || 'true') // Se a API não manda token, usa "true"
       $q.notify({ type: 'positive', message: 'Login realizado com sucesso!' })
       router.push('/home')
     } else {

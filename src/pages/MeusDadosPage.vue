@@ -8,21 +8,35 @@
         <q-card class="profile-card shadow-2 rounded-borders">
           <!-- Avatar circular flutuante -->
           <div class="avatar-floating">
-            <img src="https://cdn.quasar.dev/img/avatar.png" alt="Avatar" />
+            <img :src="photoSrc" alt="Avatar" />
           </div>
 
-          <div class="text-center" style="margin-top: 60px">
+          <!-- Botão para selecionar imagem -->
+          <div class="q-mt-md text-center">
+            <q-btn label="Alterar Foto" color="primary" @click="selectPhoto" flat />
+            <input
+              ref="fileInput"
+              type="file"
+              accept="image/*"
+              class="hidden"
+              @change="onFileChange"
+            />
+          </div>
+
+          <div class="text-center" style="margin-top: 20px">
             <div class="text-h6 text-primary">{{ user.name }}</div>
             <div class="text-subtitle2 text-grey">{{ user.email }}</div>
           </div>
 
           <div class="q-mt-lg">
             <q-list bordered separator>
-              <div class="dados-header">
-                <router-link to="/meuPerfil">
-                  <q-icon name="arrow_back" size="20px" @click="voltar" />
-                  <span>Dados</span>
-                </router-link>
+              <div
+                class="dados-header flex items-center gap-2"
+                @click="goToPerfil"
+                style="cursor: pointer"
+              >
+                <q-icon name="arrow_back" size="20px" />
+                <span>Dados</span>
               </div>
               <q-item clickable v-ripple @click="goToDados">
                 <q-item-section>
@@ -71,7 +85,11 @@
 <script setup>
 import { ref, onMounted, computed } from 'vue'
 import BeEspectroService from 'src/services/BeEspectroService'
-
+import { useQuasar } from 'quasar'
+import { useRouter } from 'vue-router'
+const router = useRouter()
+const $q = useQuasar()
+const defaultAvatar = 'https://cdn.quasar.dev/img/avatar.png'
 const user = ref({
   name: '',
   email: '',
@@ -79,6 +97,7 @@ const user = ref({
   cpf: '',
   phoneNumber: '',
   legalGuardian: '',
+  photo: null,
 })
 
 const circleUsers = ref([]) // Lista do círculo para o select
@@ -89,6 +108,10 @@ const isMinor = computed(() => {
   const ageDiff = Date.now() - birthDate.getTime()
   const ageDate = new Date(ageDiff)
   return Math.abs(ageDate.getUTCFullYear() - 1970) < 18
+})
+
+const photoSrc = computed(() => {
+  return user.value.photo ? `data:image/png;base64,${user.value.photo}` : defaultAvatar
 })
 
 const loadUser = async () => {
@@ -102,11 +125,12 @@ const loadUser = async () => {
     const response = await BeEspectroService.getUser(email)
     console.log('response: ', response)
     if (response?.data) {
-      const { name, lastName, email: userEmail, dateOfBirth } = response.data
+      const { name, lastName, email: userEmail, dateOfBirth, photo } = response.data
 
       // Junta name + lastName antes de setar no objeto reativo
       user.value.name = `${name} ${lastName}`.trim()
       user.value.email = userEmail
+      user.value.photo = photo || null
 
       // Converte data ISO para dd/mm/aaaa
       if (dateOfBirth) {
@@ -135,6 +159,21 @@ const loadUser = async () => {
   }
 }
 
+const fileInput = ref(null)
+const selectPhoto = () => fileInput.value.click()
+
+const onFileChange = (event) => {
+  const file = event.target.files[0]
+  if (!file) return
+
+  const reader = new FileReader()
+  reader.onload = () => {
+    const base64 = reader.result.split(',')[1]
+    user.value.photo = base64
+  }
+  reader.readAsDataURL(file)
+}
+
 const updateUser = async () => {
   try {
     if (!user.value) return
@@ -145,11 +184,12 @@ const updateUser = async () => {
         ? new Date(user.value.dateOfBirth.split('/').reverse().join('-')).toISOString()
         : null,
     }
-    await BeEspectroService.updateUser(userData)
+    await BeEspectroService.updateUser(user.value.email, userData)
 
-    alert('Dados atualizados com sucesso!')
+    $q.notify({ type: 'positive', message: 'Dados atualizados com sucesso!' })
   } catch (err) {
-    console.error('Erro ao atualizar usuário', err)
+    console.error(err)
+    $q.notify({ type: 'negative', message: 'Erro ao cadastrar. Verifique os dados.' })
   }
 }
 
@@ -157,6 +197,9 @@ function goToDados() {}
 function goToMeuCirculo() {}
 function logout() {}
 
+function goToPerfil() {
+  router.push('/meuPerfil')
+}
 onMounted(async () => {
   await loadUser()
 })
@@ -263,7 +306,7 @@ onMounted(async () => {
   gap: 8px;
   font-weight: bold;
   font-size: 14px;
-  padding: 16px;
+  padding: 12px;
   color: #000;
 }
 </style>

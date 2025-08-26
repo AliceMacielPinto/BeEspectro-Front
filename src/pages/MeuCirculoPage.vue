@@ -7,18 +7,22 @@
         <q-card class="profile-card shadow-2">
           <!-- Avatar -->
           <div class="avatar-floating">
-            <img src="https://cdn.quasar.dev/img/avatar.png" alt="Avatar" />
+            <img :src="photoSrc" alt="Avatar" />
           </div>
 
           <!-- Nome e e-mail -->
-          <div class="text-center" style="margin-top: 60px">
+          <div class="text-center" style="margin-top: 20px">
             <div class="text-h6 text-primary">{{ user.name }}</div>
             <div class="text-subtitle2 text-grey">{{ user.email }}</div>
           </div>
 
           <!-- Cabeçalho -->
-          <div class="dados-header">
-            <q-icon name="arrow_back" size="20px" @click="voltar" />
+          <div
+            class="dados-header flex items-center gap-2"
+            @click="goToPerfil"
+            style="cursor: pointer"
+          >
+            <q-icon name="arrow_back" size="20px" />
             <span>Meu Círculo</span>
           </div>
 
@@ -101,8 +105,11 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, computed } from 'vue'
 import BeEspectroService from 'src/services/BeEspectroService'
+import { useRouter } from 'vue-router'
+const router = useRouter()
+const defaultAvatar = 'https://cdn.quasar.dev/img/avatar.png'
 
 const user = ref({
   name: '',
@@ -120,6 +127,10 @@ const estado = ref('lista') // lista | busca | adicionar
 const busca = ref('')
 const parentesco = ref('')
 
+const photoSrc = computed(() => {
+  return user.value.photo ? `data:image/png;base64,${user.value.photo}` : defaultAvatar
+})
+
 const loadUser = async () => {
   try {
     const email = localStorage.getItem('email')
@@ -131,11 +142,12 @@ const loadUser = async () => {
     const response = await BeEspectroService.getUser(email)
     console.log('response: ', response)
     if (response?.data) {
-      const { name, lastName, email: userEmail, dateOfBirth } = response.data
+      const { name, lastName, email: userEmail, dateOfBirth, photo } = response.data
 
       // Junta name + lastName antes de setar no objeto reativo
       user.value.name = `${name} ${lastName}`.trim()
       user.value.email = userEmail
+      user.value.photo = photo || null
 
       // Converte data ISO para dd/mm/aaaa
       if (dateOfBirth) {
@@ -205,12 +217,12 @@ async function salvarPessoa() {
   }
 }
 
-function voltar() {
-  estado.value = 'lista'
-}
-
 function novoContato() {
   estado.value = 'busca'
+}
+
+function goToPerfil() {
+  router.push('/meuPerfil')
 }
 </script>
 
