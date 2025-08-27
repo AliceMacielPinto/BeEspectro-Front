@@ -59,42 +59,75 @@ const routes = [
       {
         path: '/pesquisa/:id',
         component: () => import('src/pages/Search/SearchPage.vue'),
+        meta: { requiresAuth: true },
       },
       {
         path: '/editarPesquisa/:id',
         component: () => import('src/pages/Search/UpdateSearch.vue'),
+        meta: { requiresAuth: true },
       },
       {
         path: '/eventos',
         component: () => import('src/pages/Events/EventsListPage.vue'),
+        meta: { requiresAuth: true },
       },
       {
         path: '/novoEvento',
         component: () => import('src/pages/Events/NewEventPage.vue'),
+        meta: { requiresAuth: true },
       },
       {
         path: '/evento/:id',
         component: () => import('src/pages/Events/EventPage.vue'),
+        meta: { requiresAuth: true },
       },
       {
         path: '/editarEvento/:id',
         component: () => import('src/pages/Events/UpdateEvent.vue'),
+        meta: { requiresAuth: true },
       },
       {
         path: '/informativos',
         component: () => import('src/pages/Informative/InformativeListPage.vue'),
+        meta: { requiresAuth: true },
       },
       {
         path: '/novoInformativo',
         component: () => import('src/pages/Informative/NewInformativePage.vue'),
+        meta: { requiresAuth: true },
       },
       {
         path: '/informativo/:id',
         component: () => import('src/pages/Informative/InformativePage.vue'),
+        meta: { requiresAuth: true },
       },
       {
         path: '/editarInformativo/:id',
         component: () => import('src/pages/Informative/UpdateInformative.vue'),
+        meta: { requiresAuth: true },
+      },
+      // Notícias (usuário)
+      {
+        path: '/noticias',
+        component: () => import('pages/Notices/NoticiasPage.vue'),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: '/noticias/nova',
+        component: () => import('pages/Notices/NoticiasForm.vue'),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: '/noticias/editar/:id',
+        component: () => import('pages/Notices/NoticiasForm.vue'),
+        meta: { requiresAuth: true },
+      },
+
+      // Moderação de notícias (admin)
+      {
+        path: '/noticias/moderar',
+        component: () => import('pages/Notices/NoticiasModeracao.vue'),
+        meta: { requiresAuth: true },
       },
     ],
   },

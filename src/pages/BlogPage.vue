@@ -28,12 +28,7 @@
           </q-card>
         </div>
         <div class="col-6">
-          <q-card
-            class="blog-card bg-primary text-white"
-            clickable
-            flat
-            :to="{ path: '/noticias' }"
-          >
+          <q-card class="blog-card bg-primary text-white" clickable flat @click="goTo('/noticias')">
             <div class="text-h6 text-center">NOTÍCIAS</div>
           </q-card>
         </div>

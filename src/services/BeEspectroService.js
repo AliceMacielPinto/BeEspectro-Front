@@ -127,6 +127,58 @@ class BeEspectroService {
   async SendStatusChangeNotificationInformative(informative) {
     return this.api.post(`/SendStatusChangeNotificationInformative`, informative)
   }
+
+  async CreateTreatment(treatment) {
+    return this.api.post(`/CreateTreatment`, treatment)
+  }
+
+  async UpdateTreatment(Id, treatment) {
+    return this.api.put(`/UpdateTreatment/${Id}`, treatment)
+  }
+
+  async GetTreatment(Id) {
+    return this.api.get(`/GetTreatment/${Id}`)
+  }
+
+  async GetAllTreatments() {
+    return this.api.get(`/GetAllTreatments`)
+  }
+
+  async CreateNotice(notice) {
+    return this.api.post(`/CreateNotice`, notice)
+  }
+
+  async UpdateNotice(Id, notice) {
+    return this.api.put(`/UpdateNotice/${Id}`, notice)
+  }
+
+  async GetNotice(Id) {
+    return this.api.get(`/GetNotice/${Id}`)
+  }
+
+  async GetAllNoticies() {
+    return this.api.get(`/GetAllNoticies`)
+  }
+
+  async GetApprovedNoticies() {
+    return this.api.get(`/GetApprovedNoticies`)
+  }
+
+  async GetPendentNotices() {
+    return this.api.get(`/GetPendentNotices`)
+  }
+
+  async ApproveNotice(Id, moderador) {
+    return this.api.put(`/ApproveNotice/${Id}`, moderador)
+  }
+
+  async RejectNotice(Id, motivo) {
+    return this.api.put(`/RejectNotice/${Id}`, motivo)
+  }
+
+  async DeleteNotice(Id) {
+    return this.api.put(`/DeleteNotice/${Id}`)
+  }
 }
 
 export default new BeEspectroService()
