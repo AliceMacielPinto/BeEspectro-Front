@@ -3,7 +3,6 @@
     <!-- Cabeçalho -->
     <div class="row items-center justify-between q-mb-md">
       <q-btn flat round dense icon="arrow_back" @click="$router.back()" />
-
       <div class="text-h6 text-primary">NOTÍCIAS</div>
       <q-btn
         label="Nova Notícia"
@@ -12,6 +11,19 @@
         unelevated
         class="text-bold"
         @click="novaNoticia"
+      />
+    </div>
+
+    <!-- Campo de busca -->
+    <div class="q-mb-md">
+      <q-input
+        outlined
+        dense
+        debounce="300"
+        v-model="termoBusca"
+        placeholder="Buscar por título..."
+        clearable
+        prepend-inner-icon="search"
       />
     </div>
 
@@ -35,13 +47,13 @@
 
     <!-- Lista de notícias -->
     <div v-else>
-      <div v-if="noticias.length === 0" class="text-grey text-center q-my-lg">
+      <div v-if="noticiasFiltradas.length === 0" class="text-grey text-center q-my-lg">
         Nenhuma notícia encontrada.
       </div>
 
       <div v-else>
         <q-card
-          v-for="noticia in noticias"
+          v-for="noticia in noticiasFiltradas"
           :key="noticia.id"
           flat
           bordered
@@ -119,7 +131,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { useQuasar } from 'quasar'
 import BeEspectroService from 'src/services/BeEspectroService'
@@ -136,6 +148,7 @@ const hoverDelete = ref(null)
 const currentTab = ref('all')
 const userEmail = localStorage.getItem('email') || ''
 const userType = parseInt(localStorage.getItem('typeOfUser')) || 0
+const termoBusca = ref('')
 
 onMounted(async () => {
   await carregarTodas()
@@ -185,6 +198,14 @@ const carregarPendentes = async () => {
     loading.value = false
   }
 }
+
+// --- Filtro de busca ---
+const noticiasFiltradas = computed(() => {
+  if (!termoBusca.value) return noticias.value
+  return noticias.value.filter((n) =>
+    n.titulo.toLowerCase().includes(termoBusca.value.toLowerCase()),
+  )
+})
 
 // --- Ações ---
 const novaNoticia = () => router.push('/noticias/nova')

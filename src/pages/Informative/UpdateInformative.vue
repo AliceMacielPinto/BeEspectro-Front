@@ -174,7 +174,7 @@ export default {
         }
 
         this.$q.notify({ type: 'positive', message: 'Informativo atualizado com sucesso!' })
-        this.$router.push('/pesquisas')
+        this.$router.push('/informativos')
       } catch (err) {
         this.$q.notify({ type: 'negative', message: 'Erro ao atualizar informativo.' })
         console.error(err)

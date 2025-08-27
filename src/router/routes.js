@@ -67,6 +67,26 @@ const routes = [
         meta: { requiresAuth: true },
       },
       {
+        path: '/meuPerfil',
+        component: () => import('pages/MeuPerfilPage.vue'),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: '/dados',
+        component: () => import('pages/MeusDadosPage.vue'),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: '/meuCirculo',
+        component: () => import('pages/MeuCirculoPage.vue'),
+        meta: { requiresAuth: true },
+      },
+
+      {
+        path: '/2fa',
+        component: () => import('src/pages/TwoFactorAuth.vue'),
+      },
+      {
         path: '/eventos',
         component: () => import('src/pages/Events/EventsListPage.vue'),
         meta: { requiresAuth: true },
@@ -128,6 +148,22 @@ const routes = [
         path: '/noticias/moderar',
         component: () => import('pages/Notices/NoticiasModeracao.vue'),
         meta: { requiresAuth: true },
+      },
+      {
+        path: '/tratamentos',
+        component: () => import('src/pages/Treatments/TreatmentsListPage.vue'),
+      },
+      {
+        path: '/novoTratamento',
+        component: () => import('src/pages/Treatments/NewTreatmentsPage.vue'),
+      },
+      {
+        path: '/tratamento/:id',
+        component: () => import('src/pages/Treatments/TreatmentsPage.vue'),
+      },
+      {
+        path: '/editarTratamento/:id',
+        component: () => import('src/pages/Treatments/UpdateTreatments.vue'),
       },
     ],
   },

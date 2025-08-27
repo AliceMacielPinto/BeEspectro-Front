@@ -11,6 +11,19 @@ class BeEspectroService {
     })
   }
 
+  //2FA
+  async Login2FA(payload) {
+    return this.api.post('/Login2FA', payload)
+  }
+
+  async SendTwoFactorCode(payload) {
+    return this.api.post('/SendTwoFactorCode', payload)
+  }
+
+  async VerifyTwoFactorCode(payload) {
+    return this.api.post('/VerifyTwoFactorCode', payload)
+  }
+
   // Criar usuário
   async createUser(userData) {
     return this.api.post('/CreateUser', userData)

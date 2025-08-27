@@ -9,6 +9,20 @@
       <q-btn color="primary" label="Novo Evento" @click="novoEvento" />
     </div>
 
+    <!-- Campo de busca -->
+    <div class="row q-mb-md">
+      <q-input
+        filled
+        debounce="300"
+        v-model="searchQuery"
+        label="Buscar pelo título"
+        dense
+        clearable
+        class="col-12"
+      />
+    </div>
+
+    <!-- Botões de filtro -->
     <div class="row q-mb-md q-gutter-sm">
       <q-btn
         :flat="currentTab !== 'all'"
@@ -23,6 +37,7 @@
         @click="carregarMinhas"
       />
     </div>
+
     <!-- Lista de eventos -->
     <div v-if="loading" class="text-center q-my-lg">
       <q-spinner color="primary" size="40px" />
@@ -35,26 +50,26 @@
 
       <div v-else class="column q-gutter-md">
         <q-card
-          v-for="evento in eventos"
+          v-for="evento in eventosFiltrados"
           :key="evento.id"
-          class="row no-wrap items-center q-pa-sm cursor-pointer"
+          class="event-card cursor-pointer"
           flat
           bordered
           @click="verEvento(evento.id)"
         >
-          <!-- Imagem do evento -->
+          <!-- Imagem -->
           <q-img
             :src="evento.file || 'https://cdn.quasar.dev/img/mountains.jpg'"
-            width="60px"
-            height="60px"
-            class="rounded-borders q-mr-md"
+            class="rounded-borders"
             spinner-color="primary"
+            style="width: 100%; height: 180px"
+            :ratio="16 / 9"
           />
 
           <!-- Conteúdo -->
-          <div class="column">
-            <div class="text-subtitle2 text-bold">{{ evento.title }}</div>
-            <div class="text-body2 text-grey-8">{{ evento.localization }}</div>
+          <div class="q-pa-sm">
+            <div class="text-h6 text-primary q-mb-xs">{{ evento.title }}</div>
+            <div class="text-subtitle2 text-grey-7">{{ evento.localization }}</div>
             <div class="text-caption text-grey">{{ evento.startDate }}</div>
           </div>
         </q-card>
@@ -74,6 +89,7 @@ export default {
       loading: false, // false para já mostrar exemplo
       eventos: [],
       userEmail: localStorage.getItem('email') || '',
+      searchQuery: '',
     }
   },
   setup() {
@@ -128,11 +144,36 @@ export default {
       }
     },
   },
+  computed: {
+    eventosFiltrados() {
+      if (!this.searchQuery) return this.eventos
+      return this.eventos.filter((e) =>
+        e.title?.toLowerCase().includes(this.searchQuery.toLowerCase()),
+      )
+    },
+  },
 }
 </script>
 
 <style scoped>
 .eventos-page {
   min-height: 100vh;
+}
+.event-card {
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.event-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.rounded-borders {
+  border-radius: 12px;
+  object-fit: cover;
 }
 </style>

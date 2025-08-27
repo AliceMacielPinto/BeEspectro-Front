@@ -49,7 +49,7 @@
             class="blog-card bg-primary text-white"
             clickable
             flat
-            :to="{ path: '/tratamentos' }"
+            @click="goTo('/tratamentos')"
           >
             <div class="text-h6 text-center">TRATAMENTOS</div>
           </q-card>
