@@ -92,6 +92,69 @@ class BeEspectroService {
   async SendStatusChangeNotification(search) {
     return this.api.post(`/SendStatusChangeNotification`, search)
   }
+
+  async CreateEvent(event) {
+    return this.api.post(`/CreateEvent`, event)
+  }
+
+  async UpdateEvent(Id, event) {
+    return this.api.put(`/UpdateEvent/${Id}`, event)
+  }
+
+  async GetEvent(Id) {
+    return this.api.get(`/GetEvent/${Id}`)
+  }
+
+  async GetAllEvents() {
+    return this.api.get(`/GetAllEvents`)
+  }
+
+  async GetAllEventsByUser(Email) {
+    return this.api.get(`/GetAllEventsByUser/${Email}`)
+  }
+
+  async CreateInformative(informative) {
+    return this.api.post(`/CreateInformative`, informative)
+  }
+
+  async UpdateInformative(Id, informative) {
+    return this.api.put(`/UpdateInformative/${Id}`, informative)
+  }
+
+  async GetInformative(Id) {
+    return this.api.get(`/GetInformative/${Id}`)
+  }
+
+  async GetApprovedInformative() {
+    return this.api.get(`/GetApprovedInformative`)
+  }
+
+  async GetWaitingAprovationInformatives() {
+    return this.api.get(`/GetWaitingAprovationInformatives`)
+  }
+
+  async GetAllInformativesByUser(Email) {
+    return this.api.get(`/GetAllInformativesByUser/${Email}`)
+  }
+
+  async SendStatusChangeNotificationInformative(informative) {
+    return this.api.post(`/SendStatusChangeNotificationInformative`, informative)
+  }
+  async CreateTreatment(treatment) {
+    return this.api.post(`/CreateTreatment`, treatment)
+  }
+
+  async UpdateTreatment(Id, treatment) {
+    return this.api.put(`/UpdateTreatment/${Id}`, treatment)
+  }
+
+  async GetTreatment(Id) {
+    return this.api.get(`/GetTreatment/${Id}`)
+  }
+
+  async GetAllTreatments() {
+    return this.api.get(`/GetAllTreatments`)
+  }
 }
 
 export default new BeEspectroService()

@@ -23,7 +23,7 @@
 
         <!-- Eventos / Notícias -->
         <div class="col-6">
-          <q-card class="blog-card bg-primary text-white" clickable flat :to="{ path: '/eventos' }">
+          <q-card class="blog-card bg-primary text-white" clickable flat @click="goTo('/eventos')">
             <div class="text-h6 text-center">EVENTOS</div>
           </q-card>
         </div>
@@ -44,7 +44,7 @@
             class="blog-card bg-primary text-white"
             clickable
             flat
-            :to="{ path: '/informativos' }"
+            @click="goTo('/informativos')"
           >
             <div class="text-h6 text-center">INFORMATIVOS</div>
           </q-card>
@@ -54,7 +54,7 @@
             class="blog-card bg-primary text-white"
             clickable
             flat
-            :to="{ path: '/tratamentos' }"
+            @click="goTo('/tratamentos')"
           >
             <div class="text-h6 text-center">TRATAMENTOS</div>
           </q-card>

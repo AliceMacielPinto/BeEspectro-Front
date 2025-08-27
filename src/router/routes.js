@@ -84,6 +84,54 @@ const routes = [
         path: '/2fa',
         component: () => import('src/pages/TwoFactorAuth.vue'),
       },
+      {
+        path: '/eventos',
+        component: () => import('src/pages/Events/EventsListPage.vue'),
+      },
+      {
+        path: '/novoEvento',
+        component: () => import('src/pages/Events/NewEventPage.vue'),
+      },
+      {
+        path: '/evento/:id',
+        component: () => import('src/pages/Events/EventPage.vue'),
+      },
+      {
+        path: '/editarEvento/:id',
+        component: () => import('src/pages/Events/UpdateEvent.vue'),
+      },
+      {
+        path: '/informativos',
+        component: () => import('src/pages/Informative/InformativeListPage.vue'),
+      },
+      {
+        path: '/novoInformativo',
+        component: () => import('src/pages/Informative/NewInformativePage.vue'),
+      },
+      {
+        path: '/informativo/:id',
+        component: () => import('src/pages/Informative/InformativePage.vue'),
+      },
+      {
+        path: '/editarInformativo/:id',
+        component: () => import('src/pages/Informative/UpdateInformative.vue'),
+      },
+      {
+        path: '/tratamentos',
+        component: () => import('src/pages/Treatments/TreatmentsListPage.vue'),
+      },
+      {
+        path: '/novoTratamento',
+        component: () => import('src/pages/Treatments/NewTreatmentsPage.vue'),
+      },
+      {
+        path: '/tratamento/:id',
+        component: () => import('src/pages/Treatments/TreatmentsPage.vue'),
+      },
+      {
+        path: '/editarTratamento/:id',
+        component: () => import('src/pages/Treatments/UpdateTreatments.vue'),
+      },
     ],
   },
 
