@@ -2,7 +2,7 @@
   <q-page class="cadastro-lembrete-page q-pa-md">
     <!-- Header -->
     <div class="row items-center q-mb-md">
-      <q-btn flat round dense icon="arrow_back" @click="$router.back()" />
+      <q-btn flat round dense icon="arrow_back" @click="$router.push('/lembretes')" />
       <div class="text-h7 q-ml-sm">CADASTRAR LEMBRETE</div>
     </div>
 
@@ -15,13 +15,22 @@
 
       <!-- Botão salvar -->
       <div class="row justify-center q-mt-lg">
-        <q-btn label="Salvar" color="primary" type="submit" rounded class="q-px-xl" />
+        <q-btn
+          label="Salvar"
+          color="primary"
+          type="submit"
+          rounded
+          class="q-px-xl"
+          :loading="loading"
+        />
       </div>
     </q-form>
   </q-page>
 </template>
 
 <script>
+import ReminderServices from 'src/services/ReminderServices'
+
 export default {
   name: 'CadastroLembretePage',
   data() {
@@ -31,15 +40,32 @@ export default {
         Description: '',
         Date: '',
         Time: '',
+        UserCreation: localStorage.getItem('email') || '',
+        Active: 1,
       },
+      loading: false,
     }
   },
   methods: {
-    onSubmit() {
-      // Aqui você pode enviar os dados para seu serviço ou salvar localmente
-      console.log('Lembrete cadastrado:', this.form)
-      this.$q.notify({ type: 'positive', message: 'Lembrete cadastrado com sucesso!' })
-      this.$router.back()
+    async onSubmit() {
+      this.loading = true
+      try {
+        console.log('LEMBRETES: ', this.form)
+        await ReminderServices.CreateReminder(this.form)
+        this.$q.notify({
+          type: 'positive',
+          message: 'Lembrete cadastrado com sucesso!',
+        })
+        this.$router.back()
+      } catch (err) {
+        console.error('Erro ao cadastrar lembrete:', err)
+        this.$q.notify({
+          type: 'negative',
+          message: 'Erro ao cadastrar lembrete',
+        })
+      } finally {
+        this.loading = false
+      }
     },
   },
 }

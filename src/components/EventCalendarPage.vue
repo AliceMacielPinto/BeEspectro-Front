@@ -28,7 +28,7 @@
       />
 
       <q-input v-model="form.Observation" label="Observações" type="textarea" outlined />
-      <q-input v-model="form.Alert" label="Alerta (minutos antes)" type="number" outlined />
+      <q-input v-model="form.AlertMinutes" label="Alerta (minutos antes)" type="number" outlined />
       <q-input v-model="form.Participant" label="Participantes" outlined />
 
       <!-- Select para cores -->
@@ -80,7 +80,7 @@ export default {
         StartDate: '',
         EndDate: '',
         Observation: '',
-        Alert: '',
+        AlertMinutes: '',
         Color: '',
         Participant: '',
         DateCreation: '',
@@ -104,7 +104,7 @@ export default {
         }
 
         this.form.DateCreation = new Date().toISOString()
-
+        console.log('EVENTO: ', this.form)
         await CalendarServices.CreateEvent(this.form)
 
         this.$q.notify({ type: 'positive', message: 'Evento cadastrado com sucesso!' })

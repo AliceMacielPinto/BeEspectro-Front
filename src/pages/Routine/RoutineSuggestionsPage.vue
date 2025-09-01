@@ -9,7 +9,7 @@
         round
         color="black"
         icon="arrow_back"
-        @click="$router.push('/calendario')"
+        @click="$router.push('/assistente')"
       />
 
       <!-- Ações: Minhas Rotinas e Nova Rotina -->

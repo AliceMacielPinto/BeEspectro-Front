@@ -2,7 +2,7 @@
   <q-page class="q-pa-md bg-grey-1">
     <!-- Cabeçalho -->
     <div class="row items-center q-mb-md">
-      <q-btn flat round dense icon="arrow_back" @click="$router.back()" />
+      <q-btn flat round dense icon="arrow_back" @click="$router.push('/home')" />
       <div class="text-h6 text-primary q-ml-sm">CALENDÁRIO</div>
     </div>
 
@@ -65,6 +65,7 @@
               :key="event.title"
               class="event"
               :style="getEventStyle(event)"
+              @click="openEventDetails(event)"
             >
               {{ event.title }}
             </div>
@@ -88,12 +89,76 @@
           :key="event.title"
           class="event-daily"
           :style="getDailyEventStyle(event)"
+          @click="openEventDetails(event)"
         >
           <div class="text-bold">{{ event.title }}</div>
           <div class="text-caption">{{ event.location }}</div>
         </div>
       </div>
     </div>
+
+    <!-- DIALOG COM DETALHES DO EVENTO -->
+    <q-dialog v-model="showEventDialog" persistent transition-show="scale" transition-hide="scale">
+      <q-card class="q-pa-md" style="min-width: 400px; border-radius: 12px">
+        <!-- Cabeçalho -->
+        <q-card-section class="row items-center q-pb-none">
+          <q-icon name="event" size="32px" color="primary" />
+          <div class="text-h6 text-primary q-ml-sm">Detalhes do Evento</div>
+          <q-space />
+          <q-btn dense flat round icon="close" color="primary" v-close-popup />
+        </q-card-section>
+
+        <!-- Corpo -->
+        <q-card-section v-if="selectedEvent" class="q-mt-sm">
+          <q-list dense bordered separator class="rounded-borders">
+            <q-item>
+              <q-item-section avatar><q-icon name="title" color="primary" /></q-item-section>
+              <q-item-section>
+                <q-item-label
+                  ><strong>{{ selectedEvent.title }}</strong></q-item-label
+                >
+              </q-item-section>
+            </q-item>
+
+            <q-item>
+              <q-item-section avatar><q-icon name="place" color="primary" /></q-item-section>
+              <q-item-section>
+                <q-item-label>{{ selectedEvent.location }}</q-item-label>
+              </q-item-section>
+            </q-item>
+
+            <q-item>
+              <q-item-section avatar><q-icon name="schedule" color="primary" /></q-item-section>
+              <q-item-section>
+                <q-item-label>Início: {{ formatDate(selectedEvent.start) }}</q-item-label>
+                <q-item-label caption>Fim: {{ formatDate(selectedEvent.end) }}</q-item-label>
+              </q-item-section>
+            </q-item>
+
+            <q-item>
+              <q-item-section avatar><q-icon name="notes" color="primary" /></q-item-section>
+              <q-item-section>
+                <q-item-label>{{ selectedEvent.observation || 'Nenhuma observação' }}</q-item-label>
+              </q-item-section>
+            </q-item>
+
+            <q-item>
+              <q-item-section avatar><q-icon name="people" color="primary" /></q-item-section>
+              <q-item-section>
+                <q-item-label>{{
+                  selectedEvent.participant || 'Nenhum participante'
+                }}</q-item-label>
+              </q-item-section>
+            </q-item>
+          </q-list>
+        </q-card-section>
+
+        <!-- Rodapé -->
+        <q-card-actions align="right" class="q-pt-none">
+          <q-btn label="Fechar" color="primary" rounded v-close-popup />
+        </q-card-actions>
+      </q-card>
+    </q-dialog>
 
     <!-- Botão de Adicionar -->
     <div class="row justify-center q-mb-lg">
@@ -103,6 +168,33 @@
         rounded
         @click="$router.push('/eventoCalendario')"
       />
+    </div>
+
+    <!-- Cards de eventos do mês -->
+    <div v-if="viewMode === 'month'" class="q-mt-md">
+      <div
+        v-for="event in monthEvents"
+        :key="event.title"
+        class="q-pa-sm q-mb-sm rounded-borders"
+        :style="{ background: event.color || '#e0e0e0' }"
+        @click="openEventDetails(event)"
+      >
+        <div class="text-subtitle2">{{ event.title }}</div>
+        <div class="text-caption">
+          {{ new Date(event.startDate).toLocaleDateString('pt-BR') }}
+          <span v-if="event.endDate">
+            - {{ new Date(event.endDate).toLocaleDateString('pt-BR') }}</span
+          >
+        </div>
+        <div class="text-caption">
+          {{
+            new Date(event.startDate).toLocaleTimeString('pt-BR', {
+              hour: '2-digit',
+              minute: '2-digit',
+            })
+          }}
+        </div>
+      </div>
     </div>
   </q-page>
 </template>
@@ -136,6 +228,26 @@ const monthNames = [
   'Novembro',
   'Dezembro',
 ]
+
+const showEventDialog = ref(false)
+const selectedEvent = ref(null)
+
+const openEventDetails = (event) => {
+  selectedEvent.value = event
+  showEventDialog.value = true
+}
+
+const formatDate = (dateStr) => {
+  if (!dateStr) return ''
+  const d = new Date(dateStr)
+  return d.toLocaleString('pt-BR', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  })
+}
 
 // ---------- Computeds ----------
 const monthDays = computed(() => {
@@ -200,9 +312,11 @@ const weekEvents = computed(() => {
       return {
         title: e.title,
         dayIndex,
+        location: e.localization,
         start: start.getHours(),
         end: end.getHours(),
         color: e.color,
+        observation: e.observation,
       }
     })
     .filter((e) => e !== null)
@@ -222,6 +336,7 @@ const dailyEvents = computed(() => {
         start: start.getHours(),
         end: end.getHours(),
         color: e.color,
+        observation: e.observation,
       }
     })
 })
@@ -239,6 +354,13 @@ const getDailyEventStyle = (event) => {
   const height = (event.end - event.start) * 60
   return `top:${top}px; height:${height}px; position:absolute; left:50px; right:10px; border-radius:8px; padding:4px; background:${event.color};`
 }
+
+const monthEvents = computed(() => {
+  return events.value.filter((e) => {
+    const start = new Date(e.startDate)
+    return start.getMonth() === currentMonth.value && start.getFullYear() === currentYear.value
+  })
+})
 
 // Navegação entre períodos
 const nextPeriod = () => {
@@ -404,6 +526,15 @@ onMounted(async () => {
   height: 60px;
   position: relative;
 }
+.rounded-borders {
+  border-radius: 8px;
+  cursor: pointer;
+  color: #fff;
+}
+.rounded-borders:hover {
+  opacity: 0.9;
+}
+
 @media (min-width: 768px) {
   .daily-grid {
     padding-left: 20px;

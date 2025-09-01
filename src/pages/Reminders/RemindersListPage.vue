@@ -3,7 +3,7 @@
     <!-- Header -->
     <div class="row items-center justify-between q-mb-md">
       <div class="row items-center">
-        <q-btn flat round dense icon="arrow_back" @click="$router.back()" />
+        <q-btn flat round dense icon="arrow_back" @click="$router.push('/assistente')" />
         <div class="text-h7 q-ml-sm">LEMBRETES</div>
       </div>
       <q-btn color="primary" label="Novo Lembrete" @click="novoLembrete" />
@@ -31,10 +31,24 @@
             <div class="text-h6 text-primary">{{ lembrete.title }}</div>
             <div class="text-subtitle2 text-grey-7">{{ lembrete.description }}</div>
             <div class="text-caption text-grey q-mt-xs">
-              {{ lembrete.day }} - {{ lembrete.time }}
+              {{ formatarData(lembrete.date) }} - {{ lembrete.time }}
             </div>
           </div>
-          <q-toggle v-model="lembrete.active" color="primary" />
+          <div class="row items-center">
+            <q-toggle
+              v-model="lembrete.active"
+              color="primary"
+              @update:model-value="atualizarStatus(lembrete)"
+            />
+            <q-btn
+              flat
+              round
+              color="negative"
+              icon="delete"
+              size="sm"
+              @click="deletarLembrete(lembrete.id)"
+            />
+          </div>
         </q-card>
       </div>
     </div>
@@ -43,48 +57,23 @@
 
 <script>
 import { useRouter } from 'vue-router'
+import ReminderServices from 'src/services/ReminderServices'
 
 export default {
   name: 'LembretesPage',
   data() {
     return {
       loading: false,
-      lembretes: [
-        {
-          id: 1,
-          title: 'Medicação',
-          description: 'Ansiedade',
-          day: 'Segunda-feira',
-          time: '9:00',
-          active: false,
-        },
-        {
-          id: 2,
-          title: 'Aula de Inglês',
-          description: '',
-          day: 'Segunda-feira / Quinta-feira',
-          time: '15:00',
-          active: true,
-        },
-        {
-          id: 3,
-          title: 'Caminhada',
-          description: 'Parque dos Macaquinhos',
-          day: 'Sábado',
-          time: '8:00',
-          active: false,
-        },
-      ],
+      lembretes: [],
       searchQuery: '',
+      usuarioEmail: localStorage.getItem('email') || '',
     }
   },
   setup() {
     const router = useRouter()
-
     function novoLembrete() {
       router.push('/novoLembrete')
     }
-
     return { novoLembrete }
   },
   computed: {
@@ -94,6 +83,54 @@ export default {
         l.title?.toLowerCase().includes(this.searchQuery.toLowerCase()),
       )
     },
+  },
+  methods: {
+    async carregarLembretes() {
+      this.loading = true
+      try {
+        const resp = await ReminderServices.GetRemindersByUser(this.usuarioEmail)
+        this.lembretes = resp.data.map((l) => ({
+          ...l,
+          active: l.active === 1, // transforma 1 em true, 0 em false
+        }))
+      } catch (err) {
+        console.error('Erro ao carregar lembretes:', err)
+      } finally {
+        this.loading = false
+      }
+    },
+    async atualizarStatus(lembrete) {
+      try {
+        const payload = {
+          ...lembrete,
+          active: lembrete.active ? 1 : 0, // true -> 1, false -> 0
+        }
+        console.log('LEMBRETE: ', payload)
+        await ReminderServices.UpdateReminder(lembrete.id, payload)
+      } catch (err) {
+        console.error('Erro ao atualizar lembrete:', err)
+      }
+    },
+    async deletarLembrete(id) {
+      try {
+        await ReminderServices.DeleteReminder(id)
+        this.lembretes = this.lembretes.filter((l) => l.id !== id)
+      } catch (err) {
+        console.error('Erro ao deletar lembrete:', err)
+      }
+    },
+    formatarData(data) {
+      if (!data) return ''
+      return new Date(data).toLocaleDateString('pt-BR', {
+        weekday: 'long',
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+      })
+    },
+  },
+  mounted() {
+    this.carregarLembretes()
   },
 }
 </script>

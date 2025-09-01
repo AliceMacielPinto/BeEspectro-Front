@@ -1,95 +1,79 @@
 <template>
-  <q-page padding>
-    <!-- Botão Voltar -->
-    <q-btn
-      flat
-      dense
-      round
-      color="black"
-      icon="arrow_back"
-      label="Voltar"
-      no-caps
-      @click="$router.push('/rotinas')"
-      class="q-mb-md"
-    />
+  <q-page padding class="bg-grey-2">
+    <div class="row items-center q-mb-md">
+      <q-btn flat round dense icon="arrow_back" @click="$router.push('/rotinas')" />
+      <div class="text-h6 text-primary q-ml-sm">{{ title }}</div>
+    </div>
 
-    <!-- Título -->
-    <h6 class="text-primary text-bold q-mb-md">
-      {{ title.toUpperCase() }}
-    </h6>
-
-    <!-- Lista de Atividades -->
-    <div v-for="(activity, index) in activities" :key="index" class="row items-center q-my-md">
-      <!-- Radio -->
-      <q-radio v-model="selected" :val="index" color="primary" size="md" class="q-mr-sm" />
-
-      <!-- Texto + Botões -->
-      <div class="row items-center">
-        <span class="text-h6 q-mr-sm"> {{ activity.name }} por </span>
-        <q-badge color="primary" align="middle" class="q-mx-xs">
-          {{ activity.duration }}
-        </q-badge>
-        <span class="text-h6">minutos</span>
-
-        <!-- Ajuste de duração -->
-        <q-btn
-          round
-          dense
-          outline
-          size="md"
-          color="primary"
-          icon="add"
-          class="q-ml-md"
-          @click="addTime(index)"
-        />
-        <q-btn
-          round
-          dense
-          outline
-          size="md"
-          color="primary"
-          icon="remove"
-          class="q-ml-xs"
-          @click="removeTime(index)"
-        />
-
-        <!-- Botões Timer -->
-        <q-btn
-          v-if="runningIndex !== index"
-          round
-          dense
-          flat
-          size="md"
-          color="green"
-          icon="play_arrow"
-          class="q-ml-md"
-          @click="startTimer(index)"
-        />
-
-        <q-btn
-          v-if="runningIndex === index"
-          round
-          dense
-          flat
-          size="md"
-          color="red"
-          icon="stop"
-          class="q-ml-md"
-          @click="stopTimer"
-        />
-
-        <!-- Timer em execução -->
-        <div v-if="runningIndex === index" class="q-ml-md text-bold text-green">
-          {{ formatTime(timeLeft) }}
+    <!-- Lista de Atividades em Cards -->
+    <div class="column q-gutter-md">
+      <q-card
+        v-for="(activity, index) in activities"
+        :key="index"
+        class="q-pa-md rounded-borders shadow-2 hover-card"
+      >
+        <div class="row items-center no-wrap">
+          <q-radio v-model="selected" :val="index" color="primary" size="md" class="q-mr-sm" />
+          <div class="col text-subtitle1">
+            {{ activity.name }} por
+            <q-badge color="primary" align="middle" class="q-ml-xs">
+              {{ activity.duration }}
+            </q-badge>
+            min
+          </div>
         </div>
-      </div>
+
+        <q-separator spaced />
+
+        <!-- Botões e Timer -->
+        <div class="row items-center q-gutter-sm">
+          <q-btn round dense outline size="sm" color="primary" icon="add" @click="addTime(index)" />
+          <q-btn
+            round
+            dense
+            outline
+            size="sm"
+            color="primary"
+            icon="remove"
+            @click="removeTime(index)"
+          />
+
+          <q-btn
+            v-if="runningIndex !== index"
+            round
+            dense
+            flat
+            size="sm"
+            color="green"
+            icon="play_arrow"
+            @click="startTimer(index)"
+          />
+          <q-btn
+            v-if="runningIndex === index"
+            round
+            dense
+            flat
+            size="sm"
+            color="red"
+            icon="stop"
+            @click="stopTimer"
+          />
+
+          <div v-if="runningIndex === index" class="text-bold text-green q-ml-sm">
+            {{ formatTime(timeLeft) }}
+          </div>
+        </div>
+      </q-card>
     </div>
 
     <!-- Botão Salvar -->
     <q-btn
       color="primary"
       label="Salvar como rotina"
-      class="full-width q-mt-lg"
+      class="full-width q-mt-xl"
+      size="lg"
+      unelevated
+      rounded
       @click="saveRoutine"
     />
   </q-page>
@@ -236,3 +220,11 @@ export default {
   },
 }
 </script>
+
+<style scoped>
+.hover-card:hover {
+  transform: translateY(-2px);
+  transition: 0.3s ease;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+}
+</style>
