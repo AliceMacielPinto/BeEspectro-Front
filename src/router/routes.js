@@ -152,18 +152,69 @@ const routes = [
       {
         path: '/tratamentos',
         component: () => import('src/pages/Treatments/TreatmentsListPage.vue'),
+        meta: { requiresAuth: true },
       },
       {
         path: '/novoTratamento',
         component: () => import('src/pages/Treatments/NewTreatmentsPage.vue'),
+        meta: { requiresAuth: true },
       },
       {
         path: '/tratamento/:id',
         component: () => import('src/pages/Treatments/TreatmentsPage.vue'),
+        meta: { requiresAuth: true },
       },
       {
         path: '/editarTratamento/:id',
         component: () => import('src/pages/Treatments/UpdateTreatments.vue'),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: '/calendario',
+        component: () => import('pages/Calendar/CalendarPage.vue'),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: '/eventoCalendario',
+        component: () => import('../components/EventCalendarPage.vue'),
+        meta: { requiresAuth: true },
+      },
+      // IA (boas-vindas)
+      {
+        path: '/assistente',
+        component: () => import('src/pages/IA/IAHomePage.vue'),
+        meta: { requiresAuth: true },
+      },
+      // Rotinas
+      {
+        path: '/rotinas',
+        component: () => import('src/pages/Routine/RoutineSuggestionsPage.vue'),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: '/rotinas/lista',
+        component: () => import('src/pages/Routine/RoutinesListPage.vue'),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: '/novaRotina',
+        component: () => import('src/pages/Routine/NewRoutinePage.vue'),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: '/rotina/:id',
+        component: () => import('src/pages/Routine/RoutinesPage.vue'),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: '/editarRotina/:id',
+        component: () => import('src/pages/Routine/UpdateRoutine.vue'),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: '/rotinas/sugestao/:categoria',
+        component: () => import('src/pages/Routine/RoutineSuggestionDetail.vue'),
+        meta: { requiresAuth: true },
       },
     ],
   },

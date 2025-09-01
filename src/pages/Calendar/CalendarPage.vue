@@ -1,0 +1,415 @@
+<template>
+  <q-page class="q-pa-md bg-grey-1">
+    <!-- Cabeçalho -->
+    <div class="row items-center q-mb-md">
+      <q-btn flat round dense icon="arrow_back" @click="$router.back()" />
+      <div class="text-h6 text-primary q-ml-sm">CALENDÁRIO</div>
+    </div>
+
+    <!-- Navegação de Mês/Dia/Semana -->
+    <div class="row items-center justify-between q-mb-md">
+      <div class="row items-center">
+        <q-btn flat dense icon="chevron_left" @click="prevPeriod" />
+        <q-badge color="primary" class="text-subtitle1 q-pa-sm">{{ periodLabel }}</q-badge>
+        <q-btn flat dense icon="chevron_right" @click="nextPeriod" />
+      </div>
+
+      <q-btn-toggle
+        v-model="viewMode"
+        toggle-color="primary"
+        rounded
+        unelevated
+        :options="[
+          { label: 'M', value: 'month' },
+          { label: 'S', value: 'week' },
+          { label: 'D', value: 'day' },
+        ]"
+      />
+    </div>
+
+    <!-- MENSAL -->
+    <div v-if="viewMode === 'month'">
+      <div class="calendar-grid q-mb-md">
+        <div v-for="day in monthDays" :key="day.date" class="day-cell">
+          <div
+            :class="['day-number', day.isToday ? 'bg-primary text-white' : '']"
+            :style="{ backgroundColor: day.hasEvent ? day.color : '' }"
+          >
+            {{ day.day }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEMANAL -->
+    <div v-else-if="viewMode === 'week'">
+      <div class="week-grid q-mb-md">
+        <div class="time-col">
+          <div v-for="hour in hours" :key="hour" class="hour-cell">{{ hour }}</div>
+        </div>
+
+        <div class="days-col">
+          <div class="days-header row">
+            <div v-for="(day, index) in weekDays" :key="day" class="day-header">
+              <div class="day-letter">{{ day }}</div>
+              <div class="day-number-week">{{ weekDates[index].getDate() }}</div>
+            </div>
+          </div>
+
+          <div class="days-body">
+            <div v-for="hour in hours" :key="hour" class="hour-row row">
+              <div v-for="day in weekDays" :key="day + hour" class="day-hour-cell"></div>
+            </div>
+            <div
+              v-for="event in weekEvents"
+              :key="event.title"
+              class="event"
+              :style="getEventStyle(event)"
+            >
+              {{ event.title }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIÁRIO -->
+    <div v-else>
+      <div class="daily-header text-primary q-mb-sm">
+        {{ currentDayLabel }}
+      </div>
+      <div class="daily-grid">
+        <div v-for="hour in hours" :key="hour" class="hour-row-daily">
+          <div class="hour-label">{{ hour }}:00</div>
+          <div class="hour-line"></div>
+        </div>
+        <div
+          v-for="event in dailyEvents"
+          :key="event.title"
+          class="event-daily"
+          :style="getDailyEventStyle(event)"
+        >
+          <div class="text-bold">{{ event.title }}</div>
+          <div class="text-caption">{{ event.location }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Botão de Adicionar -->
+    <div class="row justify-center q-mb-lg">
+      <q-btn
+        label="Adicionar Evento"
+        color="primary"
+        rounded
+        @click="$router.push('/eventoCalendario')"
+      />
+    </div>
+  </q-page>
+</template>
+
+<script setup>
+import { ref, computed, onMounted } from 'vue'
+import CalendarServices from 'src/services/CalendarServices'
+
+// ---------- Estados ----------
+const viewMode = ref('month')
+const today = new Date()
+const currentMonth = ref(today.getMonth())
+const currentYear = ref(today.getFullYear())
+const currentDate = ref(today)
+const events = ref([])
+
+// ---------- Configurações ----------
+const hours = ref(['06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18'])
+const weekDaysLetters = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S']
+const monthNames = [
+  'Janeiro',
+  'Fevereiro',
+  'Março',
+  'Abril',
+  'Maio',
+  'Junho',
+  'Julho',
+  'Agosto',
+  'Setembro',
+  'Outubro',
+  'Novembro',
+  'Dezembro',
+]
+
+// ---------- Computeds ----------
+const monthDays = computed(() => {
+  const daysInMonth = new Date(currentYear.value, currentMonth.value + 1, 0).getDate()
+  const result = []
+  for (let i = 1; i <= daysInMonth; i++) {
+    const dateObj = new Date(currentYear.value, currentMonth.value, i)
+
+    // verificar eventos neste dia
+    const eventDay = events.value.find((e) => {
+      const start = new Date(e.startDate)
+      return start.toDateString() === dateObj.toDateString()
+    })
+
+    result.push({
+      day: i,
+      date: dateObj,
+      isToday: dateObj.toDateString() === today.toDateString(),
+      hasEvent: !!eventDay,
+      color: eventDay?.color || '',
+    })
+  }
+  return result
+})
+
+const weekDates = computed(() => {
+  const startOfWeek = new Date(currentDate.value)
+  startOfWeek.setDate(currentDate.value.getDate() - currentDate.value.getDay()) // domingo
+  return Array.from(
+    { length: 7 },
+    (_, i) =>
+      new Date(startOfWeek.getFullYear(), startOfWeek.getMonth(), startOfWeek.getDate() + i),
+  )
+})
+
+const weekDays = computed(() => weekDaysLetters)
+
+// Label do período
+const periodLabel = computed(() => {
+  if (viewMode.value === 'month') return `${monthNames[currentMonth.value]} ${currentYear.value}`
+  if (viewMode.value === 'week') {
+    const start = weekDates.value[0]
+    const end = weekDates.value[6]
+    return `${start.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })} - ${end.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}`
+  }
+  // modo 'day' - só dia, mês e ano em DD/MM/YYYY
+  return currentDate.value.toLocaleDateString('pt-BR', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+  })
+})
+
+// ---------- Eventos de exemplo ----------
+const weekEvents = computed(() => {
+  return events.value
+    .map((e) => {
+      const start = new Date(e.startDate)
+      const end = new Date(e.endDate)
+      const dayIndex = weekDates.value.findIndex((d) => d.toDateString() === start.toDateString())
+      if (dayIndex === -1) return null
+      return {
+        title: e.title,
+        dayIndex,
+        start: start.getHours(),
+        end: end.getHours(),
+        color: e.color,
+      }
+    })
+    .filter((e) => e !== null)
+})
+const dailyEvents = computed(() => {
+  return events.value
+    .filter((e) => {
+      const start = new Date(e.startDate)
+      return start.toDateString() === currentDate.value.toDateString()
+    })
+    .map((e) => {
+      const start = new Date(e.startDate)
+      const end = new Date(e.endDate)
+      return {
+        title: e.title,
+        location: e.localization,
+        start: start.getHours(),
+        end: end.getHours(),
+        color: e.color,
+      }
+    })
+})
+
+// ---------- Funções ----------
+const getEventStyle = (event) => {
+  const top = (event.start - 6) * 40
+  const height = (event.end - event.start) * 40
+  const left = (event.dayIndex / 7) * 100
+  return `top:${top}px; left:${left}%; height:${height}px; width:13%; position:absolute; background:${event.color};`
+}
+
+const getDailyEventStyle = (event) => {
+  const top = (event.start - 6) * 60
+  const height = (event.end - event.start) * 60
+  return `top:${top}px; height:${height}px; position:absolute; left:50px; right:10px; border-radius:8px; padding:4px; background:${event.color};`
+}
+
+// Navegação entre períodos
+const nextPeriod = () => {
+  if (viewMode.value === 'month') {
+    if (currentMonth.value === 11) {
+      currentMonth.value = 0
+      currentYear.value++
+    } else currentMonth.value++
+  } else if (viewMode.value === 'week') {
+    currentDate.value = new Date(
+      currentDate.value.getFullYear(),
+      currentDate.value.getMonth(),
+      currentDate.value.getDate() + 7,
+    )
+  } else if (viewMode.value === 'day') {
+    currentDate.value = new Date(
+      currentDate.value.getFullYear(),
+      currentDate.value.getMonth(),
+      currentDate.value.getDate() + 1,
+    )
+  }
+}
+
+const prevPeriod = () => {
+  if (viewMode.value === 'month') {
+    if (currentMonth.value === 0) {
+      currentMonth.value = 11
+      currentYear.value--
+    } else currentMonth.value--
+  } else if (viewMode.value === 'week') {
+    currentDate.value = new Date(
+      currentDate.value.getFullYear(),
+      currentDate.value.getMonth(),
+      currentDate.value.getDate() - 7,
+    )
+  } else if (viewMode.value === 'day') {
+    currentDate.value = new Date(
+      currentDate.value.getFullYear(),
+      currentDate.value.getMonth(),
+      currentDate.value.getDate() - 1,
+    )
+  }
+}
+
+// Label do dia atual
+const currentDayLabel = computed(() => {
+  return currentDate.value.toLocaleDateString('pt-BR', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+  })
+})
+
+onMounted(async () => {
+  const email = localStorage.getItem('email')
+  if (email) {
+    try {
+      const response = await CalendarServices.GetEventsByUser(email)
+      events.value = response.data
+    } catch (err) {
+      console.error('Erro ao buscar eventos:', err)
+    }
+  }
+})
+</script>
+
+<style scoped>
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  text-align: center;
+}
+.day-cell {
+  padding: 6px;
+}
+.day-number {
+  width: 34px;
+  height: 34px;
+  line-height: 34px;
+  margin: auto;
+  border-radius: 50%;
+  font-weight: 500;
+}
+
+/* Semanal */
+.week-grid {
+  display: flex;
+  width: 100%;
+  position: relative;
+}
+.time-col {
+  width: 50px;
+  text-align: right;
+  padding-right: 2px;
+}
+.hour-cell {
+  height: 40px;
+  font-size: 12px;
+  color: #777;
+}
+.days-col {
+  flex: 1;
+  position: relative;
+}
+.days-header {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+.day-letter {
+  font-size: 13px;
+}
+.day-number-week {
+  font-size: 12px;
+  color: #666;
+}
+.days-body {
+  position: relative;
+  display: grid;
+}
+.hour-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  height: 40px;
+  border-bottom: 1px solid #eee;
+}
+.day-hour-cell {
+  border-left: 1px solid #eee;
+}
+.event {
+  background: #bbdefb;
+  border-radius: 6px;
+  font-size: 11px;
+  padding: 2px;
+  text-align: center;
+}
+
+/* Diário */
+.daily-grid {
+  position: relative;
+  padding-left: 10px;
+}
+.hour-label {
+  position: absolute;
+  left: 0;
+  width: 40px;
+  text-align: right;
+  padding-right: 5px;
+}
+.event-daily {
+  position: absolute;
+  left: 45px;
+  right: 10px;
+  border-radius: 8px;
+  padding: 4px;
+}
+.hour-row-daily {
+  display: flex;
+  align-items: center;
+  height: 60px;
+  position: relative;
+}
+@media (min-width: 768px) {
+  .daily-grid {
+    padding-left: 20px;
+  }
+  .event-daily {
+    left: 50px;
+  }
+}
+</style>

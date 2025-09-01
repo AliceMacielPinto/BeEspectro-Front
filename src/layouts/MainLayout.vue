@@ -25,19 +25,19 @@
           </q-item-section>
           <q-item-section>Início</q-item-section>
         </q-item>
-        <q-item clickable v-ripple to="/">
+        <q-item clickable v-ripple to="/blog">
           <q-item-section avatar>
             <q-icon name="edit" />
           </q-item-section>
           <q-item-section>Blog</q-item-section>
         </q-item>
-        <q-item clickable v-ripple to="/">
+        <q-item clickable v-ripple to="/assistente">
           <q-item-section avatar>
             <q-icon name="smart_toy" />
           </q-item-section>
           <q-item-section>Assistente Virtual</q-item-section>
         </q-item>
-        <q-item clickable v-ripple to="/">
+        <q-item clickable v-ripple to="/calendario">
           <q-item-section avatar>
             <q-icon name="event" />
           </q-item-section>

@@ -48,8 +48,8 @@ export default {
     return {
       items: [
         { icon: 'edit', label: 'BLOG', route: '/blog' },
-        { icon: 'smart_toy', label: 'ASSISTENTE VIRTUAL' },
-        { icon: 'event', label: 'CALENDÁRIO' },
+        { icon: 'smart_toy', label: 'ASSISTENTE VIRTUAL', route: '/assistente' },
+        { icon: 'event', label: 'CALENDÁRIO', route: '/calendario' },
         { icon: 'medical_services', label: 'CONSULTAS' },
         { icon: 'history', label: 'HISTÓRICO DE SAÚDE' },
         { icon: 'medical_information', label: 'PROFISSIONAIS' },

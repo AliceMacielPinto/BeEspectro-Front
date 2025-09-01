@@ -65,6 +65,8 @@ class BeEspectroService {
     return this.api.put(`/UpdateUser/${Email}`, userData)
   }
 
+  // ---------------- PESQUISAS ----------------
+
   async CreateSearch(search) {
     return this.api.post(`/CreateSearch`, search)
   }
@@ -93,6 +95,8 @@ class BeEspectroService {
     return this.api.post(`/SendStatusChangeNotification`, search)
   }
 
+  // ---------------- EVENTOS ----------------
+
   async CreateEvent(event) {
     return this.api.post(`/CreateEvent`, event)
   }
@@ -112,6 +116,8 @@ class BeEspectroService {
   async GetAllEventsByUser(Email) {
     return this.api.get(`/GetAllEventsByUser/${Email}`)
   }
+
+  // ---------------- INFORMATIVOS ----------------
 
   async CreateInformative(informative) {
     return this.api.post(`/CreateInformative`, informative)
@@ -141,6 +147,8 @@ class BeEspectroService {
     return this.api.post(`/SendStatusChangeNotificationInformative`, informative)
   }
 
+  // ---------------- TRATAMENTOS ----------------
+
   async CreateTreatment(treatment) {
     return this.api.post(`/CreateTreatment`, treatment)
   }
@@ -156,6 +164,8 @@ class BeEspectroService {
   async GetAllTreatments() {
     return this.api.get(`/GetAllTreatments`)
   }
+
+  // ---------------- NOTICIAS ----------------
 
   async CreateNotice(notice) {
     return this.api.post(`/CreateNotice`, notice)
@@ -191,6 +201,31 @@ class BeEspectroService {
 
   async DeleteNotice(Id) {
     return this.api.put(`/DeleteNotice/${Id}`)
+  }
+
+  // ---------------- ROTINAS ----------------
+  async CreateRoutine(routine) {
+    return this.api.post(`/CreateRoutine`, routine)
+  }
+
+  async UpdateRoutine(Id, routine) {
+    return this.api.put(`/UpdateRoutine/${Id}`, routine)
+  }
+
+  async GetRoutine(Id) {
+    return this.api.get(`/GetRoutine/${Id}`)
+  }
+
+  async GetAllRoutines() {
+    return this.api.get(`/GetAllRoutines`)
+  }
+
+  async GetAllRoutinesByUser(Email) {
+    return this.api.get(`/GetAllRoutinesByUser/${Email}`)
+  }
+
+  async DeleteRoutine(Id) {
+    return this.api.delete(`/DeleteRoutine/${Id}`)
   }
 }
 
