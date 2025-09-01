@@ -165,6 +165,14 @@ const routes = [
         path: '/editarTratamento/:id',
         component: () => import('src/pages/Treatments/UpdateTreatments.vue'),
       },
+      {
+        path: '/lembretes',
+        component: () => import('src/pages/Reminders/RemindersListPage.vue'),
+      },
+      {
+        path: '/novoLembrete',
+        component: () => import('src/pages/Reminders/NewRemindersPage.vue'),
+      },
     ],
   },
 
