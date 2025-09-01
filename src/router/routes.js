@@ -216,6 +216,14 @@ const routes = [
         component: () => import('src/pages/Routine/RoutineSuggestionDetail.vue'),
         meta: { requiresAuth: true },
       },
+      {
+        path: '/lembretes',
+        component: () => import('src/pages/Reminders/RemindersListPage.vue'),
+      },
+      {
+        path: '/novoLembrete',
+        component: () => import('src/pages/Reminders/NewRemindersPage.vue'),
+      },
     ],
   },
 
