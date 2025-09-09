@@ -43,7 +43,7 @@
           </q-item-section>
           <q-item-section>Calendário</q-item-section>
         </q-item>
-        <q-item clickable v-ripple to="/">
+        <q-item clickable v-ripple to="/agendarConsulta">
           <q-item-section avatar>
             <q-icon name="medical_services" />
           </q-item-section>

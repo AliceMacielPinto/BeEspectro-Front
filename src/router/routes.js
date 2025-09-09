@@ -224,6 +224,35 @@ const routes = [
         path: '/novoLembrete',
         component: () => import('src/pages/Reminders/NewRemindersPage.vue'),
       },
+      {
+        path: '/agendarConsulta',
+        component: () => import('src/pages/Schendule/ScheduleAppointmentHome.vue'),
+      },
+      {
+        path: '/consulta/:especialidade',
+        component: () => import('src/pages/Schendule/ScheduleDoctors.vue'),
+        props: (route) => ({ especialidade: route.params.especialidade }),
+      },
+      {
+        path: '/agendar/:emailMedico',
+        component: () => import('src/pages/Schendule/ScheduleAppointmentFinal.vue'),
+        props: (route) => ({ emailMedico: route.params.emailMedico }),
+      },
+      {
+        path: '/solicitarCadastro',
+        component: () => import('src/pages/Doctors/NewDoctorPage.vue'),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: '/professionals',
+        component: () => import('pages/ReviewsProfessional/ProfissionaisPage.vue'),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: '/professionals/:specialty',
+        component: () => import('pages/ReviewsProfessional/ProfessionalsBySpecialty.vue'),
+        meta: { requiresAuth: true },
+      },
     ],
   },
 

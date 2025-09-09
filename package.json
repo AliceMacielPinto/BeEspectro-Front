@@ -15,7 +15,8 @@
     "postinstall": "quasar prepare"
   },
   "dependencies": {
-    "@quasar/extras": "^1.13.3",
+    "@fortawesome/fontawesome-free": "^7.0.1",
+    "@quasar/extras": "^1.17.0",
     "axios": "^1.11.0",
     "quasar": "^2.18.2",
     "vite": "^7.0.6",

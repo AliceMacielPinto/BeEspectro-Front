@@ -114,7 +114,7 @@
             <q-item>
               <q-item-section avatar><q-icon name="title" color="primary" /></q-item-section>
               <q-item-section>
-                <q-item-label
+                <q-item-label class="text-grey-7"
                   ><strong>{{ selectedEvent.title }}</strong></q-item-label
                 >
               </q-item-section>
@@ -123,29 +123,35 @@
             <q-item>
               <q-item-section avatar><q-icon name="place" color="primary" /></q-item-section>
               <q-item-section>
-                <q-item-label>{{ selectedEvent.location }}</q-item-label>
+                <q-item-label class="text-grey-7">{{ selectedEvent.localization }}</q-item-label>
               </q-item-section>
             </q-item>
 
             <q-item>
               <q-item-section avatar><q-icon name="schedule" color="primary" /></q-item-section>
               <q-item-section>
-                <q-item-label>Início: {{ formatDate(selectedEvent.start) }}</q-item-label>
-                <q-item-label caption>Fim: {{ formatDate(selectedEvent.end) }}</q-item-label>
+                <q-item-label class="text-grey-7"
+                  >Início: {{ formatDate(selectedEvent.startDate) }}</q-item-label
+                >
+                <q-item-label caption class="text-grey-7"
+                  >Fim: {{ formatDate(selectedEvent.endDate) }}</q-item-label
+                >
               </q-item-section>
             </q-item>
 
             <q-item>
               <q-item-section avatar><q-icon name="notes" color="primary" /></q-item-section>
               <q-item-section>
-                <q-item-label>{{ selectedEvent.observation || 'Nenhuma observação' }}</q-item-label>
+                <q-item-label class="text-grey-7">{{
+                  selectedEvent.observation || 'Nenhuma observação'
+                }}</q-item-label>
               </q-item-section>
             </q-item>
 
             <q-item>
               <q-item-section avatar><q-icon name="people" color="primary" /></q-item-section>
               <q-item-section>
-                <q-item-label>{{
+                <q-item-label class="text-grey-7">{{
                   selectedEvent.participant || 'Nenhum participante'
                 }}</q-item-label>
               </q-item-section>
@@ -202,6 +208,7 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import CalendarServices from 'src/services/CalendarServices'
+//import { event } from 'quasar'
 
 // ---------- Estados ----------
 const viewMode = ref('month')
@@ -233,8 +240,11 @@ const showEventDialog = ref(false)
 const selectedEvent = ref(null)
 
 const openEventDetails = (event) => {
-  selectedEvent.value = event
+  // encontra o evento original pelo título ou id
+  const original = events.value.find((e) => e.title === event.title)
+  selectedEvent.value = original || event
   showEventDialog.value = true
+  console.log('selected event: ', selectedEvent.value)
 }
 
 const formatDate = (dateStr) => {
@@ -420,6 +430,7 @@ onMounted(async () => {
     try {
       const response = await CalendarServices.GetEventsByUser(email)
       events.value = response.data
+      console.log('eventos: ', events.value)
     } catch (err) {
       console.error('Erro ao buscar eventos:', err)
     }
