@@ -54,7 +54,7 @@ async function confirm() {
   const res = await BeEspectroService.VerifyTwoFactorCode({ Email: email.value, Code: code.value })
   if (res.data?.success) {
     $q.notify({ type: 'positive', message: 'Verificação concluída' })
-    router.push('/')
+    router.push('/home')
   } else {
     $q.notify({ type: 'negative', message: res.data?.message || 'Erro' })
   }

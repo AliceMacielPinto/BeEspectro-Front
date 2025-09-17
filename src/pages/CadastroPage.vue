@@ -9,7 +9,7 @@
             <q-separator class="q-my-md" />
           </div>
 
-          <q-form @submit.prevent="cadastrar">
+          <q-form ref="registerForm" @submit.prevent="cadastrar">
             <div class="row q-gutter-y-md q-gutter-x-lg">
               <div class="col-12 col-md-12">
                 <q-input v-model="form.name" label="Primeiro Nome" outlined dense />
@@ -53,16 +53,78 @@
                   :options="familyOptions"
                 />
               </div>
+
               <div class="col-12 col-md-12">
-                <q-input v-model="form.password" label="Senha" type="password" outlined dense />
+                <q-input
+                  v-model="form.password"
+                  type="password"
+                  label="Senha"
+                  outlined
+                  dense
+                  :rules="[validaSenha]"
+                />
+                <q-card class="q-mt-md" flat bordered v-if="form.password.length > 0">
+                  <q-card-section>
+                    <div class="text-subtitle2 q-mb-xs">A senha deve conter:</div>
+                    <q-list dense>
+                      <q-item>
+                        <q-item-section avatar>
+                          <q-icon
+                            :name="passwordChecklist.min8Chars ? 'check' : 'close'"
+                            :color="passwordChecklist.min8Chars ? 'green' : 'red'"
+                          />
+                        </q-item-section>
+                        <q-item-section>Pelo menos 8 caracteres</q-item-section>
+                      </q-item>
+                      <q-item>
+                        <q-item-section avatar>
+                          <q-icon
+                            :name="passwordChecklist.hasUppercase ? 'check' : 'close'"
+                            :color="passwordChecklist.hasUppercase ? 'green' : 'red'"
+                          />
+                        </q-item-section>
+                        <q-item-section>Pelo menos uma letra maiúscula</q-item-section>
+                      </q-item>
+                      <q-item>
+                        <q-item-section avatar>
+                          <q-icon
+                            :name="passwordChecklist.hasLowercase ? 'check' : 'close'"
+                            :color="passwordChecklist.hasLowercase ? 'green' : 'red'"
+                          />
+                        </q-item-section>
+                        <q-item-section>Pelo menos uma letra minúscula</q-item-section>
+                      </q-item>
+                      <q-item>
+                        <q-item-section avatar>
+                          <q-icon
+                            :name="passwordChecklist.hasNumber ? 'check' : 'close'"
+                            :color="passwordChecklist.hasNumber ? 'green' : 'red'"
+                          />
+                        </q-item-section>
+                        <q-item-section>Pelo menos um número</q-item-section>
+                      </q-item>
+                      <q-item>
+                        <q-item-section avatar>
+                          <q-icon
+                            :name="passwordChecklist.hasSpecialChar ? 'check' : 'close'"
+                            :color="passwordChecklist.hasSpecialChar ? 'green' : 'red'"
+                          />
+                        </q-item-section>
+                        <q-item-section>Pelo menos um caractere especial</q-item-section>
+                      </q-item>
+                    </q-list>
+                  </q-card-section>
+                </q-card>
               </div>
+
               <div class="col-12 col-md-12">
                 <q-input
                   v-model="form.confirmPassword"
-                  label="Confirmar Senha"
                   type="password"
+                  label="Confirmar Senha"
                   outlined
                   dense
+                  :rules="[validaConfirmaSenha]"
                 />
               </div>
             </div>
@@ -100,12 +162,13 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { useQuasar } from 'quasar'
-import { computed } from 'vue'
 import BeEspectroService from 'src/services/BeEspectroService'
 
 const $q = useQuasar()
+
+const registerForm = ref(null)
 
 const form = ref({
   name: '',
@@ -123,7 +186,17 @@ const form = ref({
   dateOfBirth: '',
   authotizationDate: '',
   dateCreation: '',
-  roleSelection: '', // ["TEA", "Cuidador", "Saude", "Educacao"]
+  roleSelection: '',
+  speciality: '',
+})
+
+// Checklist de requisitos da senha
+const passwordChecklist = ref({
+  min8Chars: false,
+  hasUppercase: false,
+  hasLowercase: false,
+  hasNumber: false,
+  hasSpecialChar: false,
 })
 
 // Opções dinâmicas
@@ -144,9 +217,7 @@ const profOptions = computed(() => {
   return []
 })
 
-const familyOptions = computed(() => {
-  return ['Mãe', 'Pai', 'Avó', 'Avô', 'Irmão', 'Cuidador', 'Outro']
-})
+const familyOptions = computed(() => ['Mãe', 'Pai', 'Avó', 'Avô', 'Irmão', 'Cuidador', 'Outro'])
 
 const setRole = (role, checked) => {
   form.value.roleSelection = checked ? role : ''
@@ -177,9 +248,63 @@ const formatDateToISO = (dateStr) => {
   return new Date(`${year}-${month}-${day}T00:00:00Z`).toISOString()
 }
 
+// Função para atualizar a checklist da senha
+const updatePasswordChecklist = (val) => {
+  if (!val) {
+    // Reseta a checklist se o campo estiver vazio
+    passwordChecklist.value = {
+      min8Chars: false,
+      hasUppercase: false,
+      hasLowercase: false,
+      hasNumber: false,
+      hasSpecialChar: false,
+    }
+    return
+  }
+
+  // Atualiza cada requisito individualmente
+  passwordChecklist.value.min8Chars = val.length >= 8
+  passwordChecklist.value.hasUppercase = /[A-Z]/.test(val)
+  passwordChecklist.value.hasLowercase = /[a-z]/.test(val)
+  passwordChecklist.value.hasNumber = /\d/.test(val)
+  passwordChecklist.value.hasSpecialChar = /[@#$!%*?&._-]/.test(val)
+}
+
+// Validação de senha - agora a função `validaSenha` é mais simples
+const validaSenha = () => {
+  if (
+    passwordChecklist.value.min8Chars &&
+    passwordChecklist.value.hasUppercase &&
+    passwordChecklist.value.hasLowercase &&
+    passwordChecklist.value.hasNumber &&
+    passwordChecklist.value.hasSpecialChar
+  ) {
+    return true
+  }
+  return 'A senha não cumpre todos os requisitos.'
+}
+
+// Validação de confirmação de senha
+const validaConfirmaSenha = (val) => {
+  if (!val) {
+    return 'Confirme sua senha'
+  }
+  if (val !== form.value.password) {
+    return 'As senhas não coincidem'
+  }
+  return true
+}
+
+// Observar a senha para atualizar a checklist
+watch(
+  () => form.value.password,
+  (newVal) => {
+    updatePasswordChecklist(newVal)
+  },
+)
+
 const cadastrar = async () => {
-  if (form.value.password !== form.value.confirmPassword) {
-    $q.notify({ type: 'negative', message: 'As senhas não coincidem' })
+  if (!registerForm.value.validate()) {
     return
   }
 
