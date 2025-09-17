@@ -9,11 +9,10 @@
     <!-- Botões condicionais -->
     <div class="row q-mb-md q-gutter-sm">
       <q-btn
-        v-if="typeOfUser === 3"
         color="primary"
         label="Solicitar cadastro"
         @click="solicitarCadastro"
-      />
+      /><!--v-if="typeOfUser === 3"-->
       <q-btn
         v-if="typeOfUser === 5"
         color="primary"
@@ -164,7 +163,7 @@ export default {
         this.dialog = true
       } else {
         // Caso contrário, redireciona para agendar consulta
-        this.$router.push(`/agendar/${medico.email}`)
+        this.$router.push(`/agendar/${medico.id}`)
       }
     },
     async aprovarMedico(id) {

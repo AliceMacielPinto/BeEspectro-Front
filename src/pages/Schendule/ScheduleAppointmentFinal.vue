@@ -63,7 +63,7 @@ import DoctorService from 'src/services/DoctorService'
 
 export default {
   props: {
-    emailMedico: { type: String, required: true },
+    medicoId: { type: Number, required: true },
   },
   data() {
     return {
@@ -79,6 +79,7 @@ export default {
     }
   },
   mounted() {
+    console.log('prop medicoId', this.medicoId) // agora vai mostrar 2 (Number)
     this.carregarDadosUsuario()
   },
   methods: {
@@ -132,8 +133,9 @@ export default {
 
       try {
         // Buscar o médico pelo email e pegar o id
-        const medico = await BeEspectroService.getUser(this.emailMedico)
-        payload.MedicoId = medico.data.id
+        //const medico = await DoctorService.GetMedico(this.emailMedico)
+        payload.MedicoId = this.MedicoId || Number(this.$route.params.MedicoId)
+        console.log('ID MEDICO:', payload.MedicoId)
 
         const res = await DoctorService.CreateConsulta(payload)
         console.log('Consulta criada:', res)

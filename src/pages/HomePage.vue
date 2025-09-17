@@ -51,7 +51,7 @@ export default {
         { icon: 'smart_toy', label: 'ASSISTENTE VIRTUAL', route: '/assistente' },
         { icon: 'event', label: 'CALENDÁRIO', route: '/calendario' },
         { icon: 'medical_services', label: 'CONSULTAS', route: '/agendarConsulta' },
-        { icon: 'history', label: 'HISTÓRICO DE SAÚDE' },
+        { icon: 'history', label: 'HISTÓRICO DE SAÚDE', route: '/historicoDeSaude' },
         { icon: 'medical_information', label: 'PROFISSIONAIS', route: '/professionals' },
         { icon: 'volunteer_activism', label: 'ACOLHIMENTO' },
         { icon: 'diversity_1', label: 'FÓRUM' },

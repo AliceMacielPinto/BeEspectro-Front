@@ -57,5 +57,9 @@ class DoctorServices {
   async GetConsultasByUser(Id) {
     return this.api.get(`/GetConsultasByUser/${Id}`)
   }
+
+  async GetConsulta(Id) {
+    return this.api.get(`/GetConsulta/${Id}`)
+  }
 }
 export default new DoctorServices()

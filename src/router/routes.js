@@ -234,9 +234,11 @@ const routes = [
         props: (route) => ({ especialidade: route.params.especialidade }),
       },
       {
-        path: '/agendar/:emailMedico',
+        path: '/agendar/:MedicoId',
         component: () => import('src/pages/Schendule/ScheduleAppointmentFinal.vue'),
-        props: (route) => ({ emailMedico: route.params.emailMedico }),
+        props: (route) => ({
+          medicoId: Number(route.params.MedicoId), // aqui convertemos para Number
+        }),
       },
       {
         path: '/solicitarCadastro',
@@ -252,6 +254,101 @@ const routes = [
         path: '/professionals/:specialty',
         component: () => import('pages/ReviewsProfessional/ProfessionalsBySpecialty.vue'),
         meta: { requiresAuth: true },
+      },
+      {
+        path: '/historicoDeSaude',
+        component: () => import('pages/HealthStory/HealthStoryHomePage.vue'),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: '/exames',
+        component: () => import('pages/HealthStory/ExamsListPage.vue'),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: '/novoExame',
+        component: () => import('pages/HealthStory/NewExamPage.vue'),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: '/exame/:id',
+        component: () => import('pages/HealthStory/ExamPage.vue'),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: '/consultas',
+        component: () => import('pages/HealthStory/ScheduleListPage.vue'),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: '/atualizarConsulta/:id',
+        component: () => import('src/pages/HealthStory/ScheduleUpdatePage.vue'),
+        props: true,
+      },
+      {
+        path: '/health-history/pending-treatments',
+        component: () => import('src/pages/HealthStory/PendingTreatmentsPage.vue'),
+      },
+      {
+        path: '/health-history/pending-therapies',
+        component: () => import('src/pages/HealthStory/PendingTherapiesPage.vue'),
+      },
+      {
+        path: '/health-history/therapies',
+        component: () => import('src/pages/HealthStory/TherapiesPage.vue'),
+      },
+      {
+        path: '/health-history/treatments',
+        component: () => import('src/pages/HealthStory/TreatmentsPage.vue'),
+      },
+      {
+        path: '/health-history/new-therapy',
+        component: () => import('src/pages/HealthStory/NewTherapyPage.vue'),
+      },
+      {
+        path: '/health-history/new-treatment',
+        component: () => import('src/pages/HealthStory/NewTreatmentPage.vue'),
+      },
+      {
+        path: '/health-history/edit-treatment/:id',
+        component: () => import('src/pages/HealthStory/EditTreatmentPage.vue'),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: '/health-history/edit-therapy/:id',
+        component: () => import('src/pages/HealthStory/EditTherapyPage.vue'),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: '/medicamentos',
+        component: () => import('pages/HealthStory/MedicinesListPage.vue'),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: '/novoMedicamento',
+        component: () => import('pages/HealthStory/NewMedicinePage.vue'),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: '/prescreverMedicamento',
+        component: () => import('pages/HealthStory/MedicineByDoctorPage.vue'),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: '/anotacoes',
+        component: () => import('pages/HealthStory/NotesListPage.vue'),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: '/anotacoes/criar',
+        component: () => import('pages/HealthStory/NotePage.vue'),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: '/anotacoes/editar/:noteId',
+        component: () => import('pages/HealthStory/NotePage.vue'),
+        meta: { requiresAuth: true },
+        props: true, // importante para que o noteId seja passado como prop
       },
     ],
   },

@@ -59,7 +59,7 @@
               <div class="text-body2 text-black">{{ prof.address }}</div>
             </div>
 
-            <!-- Estrelas (nota média) -->
+            <!-- Estrelas (nota média) + quantidade -->
             <div class="row items-center q-mt-sm">
               <q-rating
                 :model-value="calculateAverage(prof.reviews)"
@@ -68,10 +68,11 @@
                 color="yellow"
                 readonly
               />
+              <span class="text-white q-ml-sm"> ({{ prof.reviews?.length || 0 }}) </span>
             </div>
           </div>
 
-          <!-- Foto + CRM + Avaliações -->
+          <!-- Foto + CRM + Botão Avaliar -->
           <div class="column items-center q-ml-md">
             <!-- Foto -->
             <q-avatar size="90px" square class="q-mt-md">
@@ -83,13 +84,16 @@
               <strong>CRM:</strong> {{ prof.crm || 'N/A' }}
             </div>
 
-            <!-- Balão avaliações -->
-            <q-btn flat dense round color="white" class="q-mt-sm" @click="openReviewModal(prof)">
-              <q-icon name="chat_bubble_outline" size="34px" color="white" />
-              <q-badge color="white" floating transparent class="text-primary text-bold">
-                {{ prof.reviews?.length || 0 }}
-              </q-badge>
-            </q-btn>
+            <!-- Botão Avaliar -->
+            <q-btn
+              label="Avaliar"
+              color="white"
+              text-color="primary"
+              rounded
+              unelevated
+              class="q-mt-md q-mb-md q-px-md"
+              @click="openReviewModal(prof)"
+            />
           </div>
         </q-card-section>
       </q-card>
@@ -104,7 +108,12 @@
     <q-dialog v-model="showReviewModal">
       <q-card style="max-width: 500px; width: 100%">
         <q-card-section>
-          <div class="text-h6">Avaliar {{ selectedProfessional?.name }}</div>
+          <div class="text-h6">
+            Avaliar {{ selectedProfessional?.name }}
+            <span v-if="selectedProfessional?.reviews">
+              ({{ selectedProfessional?.reviews.length }} avaliações)
+            </span>
+          </div>
         </q-card-section>
 
         <q-separator />
@@ -263,7 +272,6 @@ async function submitReview() {
         rating: newStars.value,
         comment: newReview.value,
       })
-      // Notificação de sucesso
       $q.notify({
         type: 'positive',
         message: 'Avaliação enviada com sucesso!',
@@ -274,7 +282,7 @@ async function submitReview() {
       showReviewModal.value = false
     }
   } catch (err) {
-    console.error('❌ Erro ao salvar avaliação:', err)
+    console.error('❌  Erro ao salvar avaliação:', err)
     $q.notify({
       type: 'negative',
       message: 'Erro ao salvar avaliação!',
