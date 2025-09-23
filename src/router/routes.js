@@ -350,6 +350,41 @@ const routes = [
         meta: { requiresAuth: true },
         props: true, // importante para que o noteId seja passado como prop
       },
+      {
+        path: '/emocoes',
+        component: () => import('pages/EmotionRegulation/ListEmotionsPage.vue'),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: '/novaEmocao',
+        component: () => import('pages/EmotionRegulation/NewEmotionPage.vue'),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: '/estrategiasEmocionais',
+        component: () => import('pages/EmotionRegulation/EmotionalStrategyHome.vue'),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: '/welcome',
+        component: () => import('pages/Welcome/WelcomePage.vue'),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: '/welcome/form',
+        component: () => import('pages/Welcome/WelcomeFormPage.vue'),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: '/welcome/form/:id',
+        component: () => import('pages/Welcome/WelcomeFormPage.vue'),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: '/welcome/detail/:id',
+        component: () => import('pages/Welcome/WelcomeDetailPage.vue'),
+        meta: { requiresAuth: true },
+      },
     ],
   },
 
