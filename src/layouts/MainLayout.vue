@@ -116,12 +116,26 @@
     <q-page-container>
       <router-view />
     </q-page-container>
+
+    <!-- Botão acessibilidade (fica em todas as páginas) -->
+    <LeitorTela />
+
+    <!-- VLibras (visível em todas as páginas) -->
+    <div vw class="enabled">
+      <div vw-access-button class="active"></div>
+      <div vw-plugin-wrapper>
+        <div class="vw-plugin-top-wrapper"></div>
+      </div>
+    </div>
   </q-layout>
 </template>
 
 <script>
+import LeitorTela from 'src/components/LeitorTela.vue'
+
 export default {
   name: 'MainLayout',
+  components: { LeitorTela },
   data() {
     return {
       leftDrawerOpen: false,
@@ -136,6 +150,18 @@ export default {
     toggleLeftDrawer() {
       this.leftDrawerOpen = !this.leftDrawerOpen
     },
+  },
+  mounted() {
+    // Evita adicionar o script mais de uma vez
+    if (!document.getElementById('vlibras-script')) {
+      const script = document.createElement('script')
+      script.id = 'vlibras-script'
+      script.src = 'https://vlibras.gov.br/app/vlibras-plugin.js'
+      script.onload = () => {
+        new window.VLibras.Widget('https://vlibras.gov.br/app')
+      }
+      document.body.appendChild(script)
+    }
   },
 }
 </script>

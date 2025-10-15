@@ -55,8 +55,8 @@ export default {
         { icon: 'medical_information', label: 'PROFISSIONAIS', route: '/professionals' },
         { icon: 'volunteer_activism', label: 'ACOLHIMENTO', route: '/welcome' },
         { icon: 'diversity_1', label: 'FÓRUM' },
-        { icon: 'emoji_objects', label: 'ATIVIDADES' },
-        { icon: 'menu_book', label: 'EDUCAÇÃO' },
+        { icon: 'emoji_objects', label: 'ATIVIDADES', route: '/activities' },
+        { icon: 'menu_book', label: 'EDUCAÇÃO', route: '/education/menu' },
         { icon: 'event_available', label: 'DIÁRIO' },
         { icon: 'assignment', label: 'PRÉ-DIAGNÓSTICO' },
         {

@@ -33,7 +33,10 @@
         <div v-for="day in monthDays" :key="day.date" class="day-cell">
           <div
             :class="['day-number', day.isToday ? 'bg-primary text-white' : '']"
-            :style="{ backgroundColor: day.hasEvent ? day.color : '' }"
+            :style="{
+              backgroundColor: day.hasEvent ? day.color : '',
+              color: day.hasEvent ? getTextColor(day.color) : '',
+            }"
           >
             {{ day.day }}
           </div>
@@ -62,7 +65,7 @@
             </div>
             <div
               v-for="event in weekEvents"
-              :key="event.title"
+              :key="event.id || event.title + event.startDate"
               class="event"
               :style="getEventStyle(event)"
               @click="openEventDetails(event)"
@@ -86,7 +89,7 @@
         </div>
         <div
           v-for="event in dailyEvents"
-          :key="event.title"
+          :key="event.id || event.title + event.startDate"
           class="event-daily"
           :style="getDailyEventStyle(event)"
           @click="openEventDetails(event)"
@@ -112,7 +115,9 @@
         <q-card-section v-if="selectedEvent" class="q-mt-sm">
           <q-list dense bordered separator class="rounded-borders">
             <q-item>
-              <q-item-section avatar><q-icon name="title" color="primary" /></q-item-section>
+              <q-item-section avatar>
+                <q-icon name="title" color="primary" />
+              </q-item-section>
               <q-item-section>
                 <q-item-label class="text-grey-7"
                   ><strong>{{ selectedEvent.title }}</strong></q-item-label
@@ -121,14 +126,18 @@
             </q-item>
 
             <q-item>
-              <q-item-section avatar><q-icon name="place" color="primary" /></q-item-section>
+              <q-item-section avatar>
+                <q-icon name="place" color="primary" />
+              </q-item-section>
               <q-item-section>
                 <q-item-label class="text-grey-7">{{ selectedEvent.localization }}</q-item-label>
               </q-item-section>
             </q-item>
 
             <q-item>
-              <q-item-section avatar><q-icon name="schedule" color="primary" /></q-item-section>
+              <q-item-section avatar>
+                <q-icon name="schedule" color="primary" />
+              </q-item-section>
               <q-item-section>
                 <q-item-label class="text-grey-7"
                   >Início: {{ formatDate(selectedEvent.startDate) }}</q-item-label
@@ -140,7 +149,9 @@
             </q-item>
 
             <q-item>
-              <q-item-section avatar><q-icon name="notes" color="primary" /></q-item-section>
+              <q-item-section avatar>
+                <q-icon name="notes" color="primary" />
+              </q-item-section>
               <q-item-section>
                 <q-item-label class="text-grey-7">{{
                   selectedEvent.observation || 'Nenhuma observação'
@@ -149,7 +160,7 @@
             </q-item>
 
             <q-item>
-              <q-item-section avatar><q-icon name="people" color="primary" /></q-item-section>
+              <q-item-section avatar><q-icon name="people" color="primary" /> </q-item-section>
               <q-item-section>
                 <q-item-label class="text-grey-7">{{
                   selectedEvent.participant || 'Nenhum participante'
@@ -180,9 +191,9 @@
     <div v-if="viewMode === 'month'" class="q-mt-md">
       <div
         v-for="event in monthEvents"
-        :key="event.title"
+        :key="event.id || event.title + event.startDate"
         class="q-pa-sm q-mb-sm rounded-borders"
-        :style="{ background: event.color || '#e0e0e0' }"
+        :style="getContrastStyle(event)"
         @click="openEventDetails(event)"
       >
         <div class="text-subtitle2">{{ event.title }}</div>
@@ -208,6 +219,7 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import CalendarServices from 'src/services/CalendarServices'
+import ActivityService from 'src/services/ActivityServices' // NOVO
 //import { event } from 'quasar'
 
 // ---------- Estados ----------
@@ -217,7 +229,6 @@ const currentMonth = ref(today.getMonth())
 const currentYear = ref(today.getFullYear())
 const currentDate = ref(today)
 const events = ref([])
-
 // ---------- Configurações ----------
 const hours = ref(['06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18'])
 const weekDaysLetters = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S']
@@ -241,7 +252,7 @@ const selectedEvent = ref(null)
 
 const openEventDetails = (event) => {
   // encontra o evento original pelo título ou id
-  const original = events.value.find((e) => e.title === event.title)
+  const original = events.value.find((e) => e.id === event.id)
   selectedEvent.value = original || event
   showEventDialog.value = true
   console.log('selected event: ', selectedEvent.value)
@@ -297,11 +308,15 @@ const weekDays = computed(() => weekDaysLetters)
 
 // Label do período
 const periodLabel = computed(() => {
-  if (viewMode.value === 'month') return `${monthNames[currentMonth.value]} ${currentYear.value}`
+  if (viewMode.value === 'month') return
+  ;`${monthNames[currentMonth.value]} ${currentYear.value}`
   if (viewMode.value === 'week') {
     const start = weekDates.value[0]
     const end = weekDates.value[6]
-    return `${start.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })} - ${end.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}`
+    return `${start.toLocaleDateString('pt-BR', {
+      day: '2-digit',
+      month: '2-digit',
+    })} - ${end.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}`
   }
   // modo 'day' - só dia, mês e ano em DD/MM/YYYY
   return currentDate.value.toLocaleDateString('pt-BR', {
@@ -311,7 +326,7 @@ const periodLabel = computed(() => {
   })
 })
 
-// ---------- Eventos de exemplo ----------
+// ---------- Eventos ----------
 const weekEvents = computed(() => {
   return events.value
     .map((e) => {
@@ -331,6 +346,7 @@ const weekEvents = computed(() => {
     })
     .filter((e) => e !== null)
 })
+
 const dailyEvents = computed(() => {
   return events.value
     .filter((e) => {
@@ -360,9 +376,22 @@ const getEventStyle = (event) => {
 }
 
 const getDailyEventStyle = (event) => {
-  const top = (event.start - 6) * 60
-  const height = (event.end - event.start) * 60
-  return `top:${top}px; height:${height}px; position:absolute; left:50px; right:10px; border-radius:8px; padding:4px; background:${event.color};`
+  const offsetTop = 20
+  const marginBottom = 10
+  const top = (event.start - 6) * 60 + offsetTop
+  const height = (event.end - event.start) * 60 - marginBottom
+
+  return `
+    top:${top}px;
+    height:${height}px;
+    position:absolute;
+    left:70px;
+    right:10px;
+    border-radius:8px;
+    padding:6px;
+    background:${event.color};
+    color:${getTextColor(event.color)};
+  `
 }
 
 const monthEvents = computed(() => {
@@ -371,6 +400,62 @@ const monthEvents = computed(() => {
     return start.getMonth() === currentMonth.value && start.getFullYear() === currentYear.value
   })
 })
+
+// --- Função para contraste nos números do calendário ---
+const getTextColor = (bgColor) => {
+  const fallback = '#ffffff'
+  let bg = (bgColor || fallback).trim()
+
+  if (/^#?[0-9A-Fa-f]{3}$/.test(bg)) {
+    bg =
+      '#' +
+      bg
+        .replace('#', '')
+        .split('')
+        .map((ch) => ch + ch)
+        .join('')
+  }
+  if (!bg.startsWith('#')) bg = fallback
+
+  const hex = bg.replace('#', '')
+  const r = parseInt(hex.substring(0, 2), 16)
+  const g = parseInt(hex.substring(2, 4), 16)
+  const b = parseInt(hex.substring(4, 6), 16)
+
+  const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255
+  return luminance > 0.6 ? '#000000' : '#ffffff'
+}
+
+// --- Ajuste contraste para os cards do mês ---
+const getContrastStyle = (event) => {
+  const fallback = '#e0e0e0'
+  let bg = (event?.color || fallback).trim()
+
+  if (/^#?[0-9A-Fa-f]{3}$/.test(bg)) {
+    bg =
+      '#' +
+      bg
+        .replace('#', '')
+        .split('')
+        .map((ch) => ch + ch)
+        .join('')
+  }
+  if (!bg.startsWith('#')) bg = fallback
+
+  const hex = bg.replace('#', '')
+  const r = parseInt(hex.substring(0, 2), 16)
+  const g = parseInt(hex.substring(2, 4), 16)
+  const b = parseInt(hex.substring(4, 6), 16)
+
+  const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255
+  const textColor = luminance > 0.6 ? '#000000' : '#ffffff'
+
+  return {
+    background: bg,
+    color: textColor,
+    borderRadius: '8px',
+  }
+}
 
 // Navegação entre períodos
 const nextPeriod = () => {
@@ -429,10 +514,26 @@ onMounted(async () => {
   if (email) {
     try {
       const response = await CalendarServices.GetEventsByUser(email)
-      events.value = response.data
-      console.log('eventos: ', events.value)
+
+      const calendarEvents = response.data.map((ev) => ({
+        ...ev,
+        id: `evt-${ev.id || ev.title + ev.startDate}`,
+        type: 'evento',
+      }))
+
+      const activitiesRes = await ActivityService.GetCalendarEventsByUser(email)
+
+      const activityEvents = activitiesRes.data.map((a) => ({
+        ...a,
+        id: `act-${a.id || a.title + a.startDate}`,
+        type: 'atividade',
+      }))
+
+      events.value = [...calendarEvents, ...activityEvents]
+
+      console.log('eventos + atividades: ', events.value)
     } catch (err) {
-      console.error('Erro ao buscar eventos:', err)
+      console.error('Erro ao buscar eventos/atividades:', err)
     }
   }
 })
@@ -533,9 +634,10 @@ onMounted(async () => {
 }
 .hour-row-daily {
   display: flex;
-  align-items: center;
+  align-items: flex-start; /* alinha no topo, não no meio */
   height: 60px;
   position: relative;
+  padding-top: 10px; /* espaço entre label e evento */
 }
 .rounded-borders {
   border-radius: 8px;
