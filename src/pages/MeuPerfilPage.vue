@@ -32,13 +32,6 @@
                 <q-item-section>Meu Círculo</q-item-section>
               </q-item>
 
-              <q-item clickable v-ripple @click="goToManual">
-                <q-item-section avatar>
-                  <q-icon name="book" />
-                </q-item-section>
-                <q-item-section>Manual do Usuário</q-item-section>
-              </q-item>
-
               <q-item clickable v-ripple @click="logout">
                 <q-item-section avatar>
                   <q-icon name="logout" />
@@ -141,10 +134,6 @@ function goToDados() {
 function goToMeuCirculo() {
   router.push('/meuCirculo')
   showGuardianPopup.value = false
-}
-
-function goToManual() {
-  router.push('/manual')
 }
 
 function logout() {

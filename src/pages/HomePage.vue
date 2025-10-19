@@ -64,7 +64,7 @@ export default {
           label: 'ESTRATÉGIAS EMOCIONAIS',
           route: '/estrategiasEmocionais',
         },
-        { icon: 'location_on', label: 'MAPA DE LOCAIS ACESSÍVEIS' },
+        { icon: 'location_on', label: 'MAPA DE LOCAIS ACESSÍVEIS', route: '/mapa' },
       ],
       userType: parseInt(localStorage.getItem('typeOfUser')) || 0,
     }
