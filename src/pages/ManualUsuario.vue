@@ -19,7 +19,7 @@
             :src="video.thumbnail"
             :ratio="16 / 9"
             class="rounded-borders shadow-2 cursor-pointer"
-            @click="openVideo(video.url)"
+            @click="playVideo(video)"
           />
           <div class="q-mt-sm">
             <q-btn
@@ -33,13 +33,41 @@
         </div>
       </q-expansion-item>
     </q-list>
+
+    <!-- Diálogo para exibir vídeo no app -->
+    <q-dialog
+      v-model="showDialog"
+      persistent
+      maximized
+      transition-show="slide-up"
+      transition-hide="slide-down"
+    >
+      <q-card class="bg-black text-white">
+        <q-bar>
+          <div class="text-h6">{{ currentVideo?.title }}</div>
+          <q-space />
+          <q-btn flat icon="close" v-close-popup />
+        </q-bar>
+        <q-card-section class="q-pa-none flex flex-center">
+          <iframe
+            v-if="currentVideo"
+            :src="`https://www.youtube.com/embed/${currentVideo.id}?autoplay=1`"
+            width="100%"
+            height="600"
+            frameborder="0"
+            allowfullscreen
+            allow="autoplay; encrypted-media"
+          ></iframe>
+        </q-card-section>
+      </q-card>
+    </q-dialog>
   </q-page>
 </template>
 
 <script setup>
 import { ref } from 'vue'
 
-// Lista com títulos e links originais (pode ter youtu.be ou youtube.com)
+// Lista com vídeos
 const rawVideos = [
   { title: 'Como criar sua conta no ESPECTRO', url: 'https://youtu.be/IC-VbPXvE-I' },
   { title: 'Recurso: Inteligência Artificial', url: 'https://youtu.be/QDwI0-C6as8' },
@@ -55,26 +83,37 @@ const rawVideos = [
   { title: 'Recurso: Regulação Emocional', url: 'https://youtu.be/Oq-mdn8lyD8' },
 ]
 
-// Função para extrair o ID do vídeo (funciona com youtu.be e youtube.com)
+// Extrai o ID do vídeo (funciona com youtube.com e youtu.be)
 function getYouTubeId(url) {
   const regex = /(?:v=|\/)([0-9A-Za-z_-]{11})(?:[?&]|$)/
   const match = url.match(regex)
   return match ? match[1] : null
 }
 
-// Gera a lista final com thumbnails válidos e URLs seguras
+// Cria lista com ID, título e thumbnail
 const videos = ref(
   rawVideos.map((v) => {
     const id = getYouTubeId(v.url)
     return {
       title: v.title,
+      id,
       url: `https://www.youtube.com/watch?v=${id}`,
       thumbnail: `https://img.youtube.com/vi/${id}/hqdefault.jpg`,
     }
   }),
 )
 
-// Abre o vídeo em uma nova aba
+// Controle do modal
+const showDialog = ref(false)
+const currentVideo = ref(null)
+
+// Abre o player embutido
+function playVideo(video) {
+  currentVideo.value = video
+  showDialog.value = true
+}
+
+// Abre o vídeo no YouTube
 function openVideo(url) {
   window.open(url, '_blank')
 }

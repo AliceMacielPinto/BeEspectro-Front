@@ -45,18 +45,37 @@ const route = useRoute()
 const email = ref(route.query.email || '')
 const code = ref('')
 
+// Botão "Reenviar"
 async function resend() {
-  await BeEspectroService.SendTwoFactorCode({ Email: email.value })
-  $q.notify({ type: 'positive', message: 'Código reenviado' })
+  try {
+    await BeEspectroService.SendTwoFactorCode({ Email: email.value })
+    $q.notify({ type: 'positive', message: 'Código reenviado' })
+  } catch (error) {
+    console.error(error)
+    $q.notify({ type: 'negative', message: 'Erro ao reenviar código' })
+  }
 }
 
+// Confirmação do código
 async function confirm() {
-  const res = await BeEspectroService.VerifyTwoFactorCode({ Email: email.value, Code: code.value })
-  if (res.data?.success) {
-    $q.notify({ type: 'positive', message: 'Verificação concluída' })
-    router.push('/home')
-  } else {
-    $q.notify({ type: 'negative', message: res.data?.message || 'Erro' })
+  try {
+    const res = await BeEspectroService.VerifyTwoFactorCode({
+      Email: email.value,
+      Code: code.value,
+    })
+
+    if (res.data?.success) {
+      // Salva timestamp da última 2FA
+      localStorage.setItem('last2FA', new Date().toISOString())
+
+      $q.notify({ type: 'positive', message: 'Verificação concluída' })
+      router.push('/home')
+    } else {
+      $q.notify({ type: 'negative', message: res.data?.message || 'Código incorreto' })
+    }
+  } catch (error) {
+    console.error(error)
+    $q.notify({ type: 'negative', message: 'Erro ao verificar código' })
   }
 }
 </script>

@@ -41,20 +41,15 @@
               <router-link to="/forgotPassword"> Esqueceu a senha? </router-link>
             </div>
 
+            <!-- Botão principal: envia login e código de verificação automaticamente -->
             <q-btn label="Entrar" color="primary" class="full-width q-mt-lg" type="submit" />
-
-            <!-- Botão de Login com Google -->
-            <!-- <q-btn
-              outline
-              color="red"
-              icon="img:https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg"
-              label="Entrar com Google"
-              class="full-width q-mt-md"
-              @click="loginWithGoogle"
-            />-->
 
             <div class="text-center q-mt-md">
               <router-link to="/cadastro"> Ainda não tem conta? Cadastre-se </router-link>
+            </div>
+
+            <div class="text-center q-mt-md">
+              <router-link to="/manual"> Manual do usuário </router-link>
             </div>
           </q-form>
         </q-card>
@@ -71,7 +66,6 @@ import BeEspectroService from 'src/services/BeEspectroService'
 
 const $q = useQuasar()
 const router = useRouter()
-//let googleReady = false
 const isPwd = ref(true)
 
 const form = ref({
@@ -79,7 +73,7 @@ const form = ref({
   password: '',
 })
 
-// Login normal (email/senha)
+// 🔑 Login com envio automático do código de verificação
 const login = async () => {
   if (!form.value.LoginUser || !form.value.password) {
     $q.notify({ type: 'negative', message: 'Preencha todos os campos.' })
@@ -93,20 +87,38 @@ const login = async () => {
     })
 
     if (response.data && response.data.success) {
-      console.log('response: ', response)
-      localStorage.setItem('authToken', response.data.token || 'true') // Se a API não manda token, usa "true"
-      localStorage.setItem('email', response.data.user.email || 'true') // Se a API não manda token, usa "true"
-      localStorage.setItem('typeOfUser', response.data.user.typeOfUser || 'true') // Se a API não manda token, usa "true"
+      localStorage.setItem('authToken', response.data.token || 'true')
+      localStorage.setItem('email', response.data.user.email || 'true')
+      localStorage.setItem('typeOfUser', response.data.user.typeOfUser || 'true')
+
       localStorage.setItem('token', response.data.token) // chave que o Pré-Diagnóstico usa
       localStorage.setItem('userEmail', response.data.user.email) // fallback por header X-User-Email
       localStorage.setItem('typeOfUser', String(response.data.user.typeOfUser))
       if (response.data.requires2FA) {
-        // Redireciona para a tela de 2FA, passando o email
+        // Verifica se já fez 2FA nas últimas 24h
+        const last2FA = localStorage.getItem('last2FA')
+        const now = new Date()
+
+        if (last2FA) {
+          const diff = now - new Date(last2FA)
+          if (diff < 24 * 60 * 60 * 1000) {
+            // Já fez 2FA recentemente → login direto
+            $q.notify({
+              type: 'positive',
+              message: 'Login realizado com sucesso! (2FA já feito nas últimas 24h)',
+            })
+            router.push('/home')
+            return
+          }
+        }
+
+        // Caso não tenha feito 2FA ou já passou 24h → envia código
+        await BeEspectroService.SendTwoFactorCode({ Email: form.value.LoginUser })
+        $q.notify({ type: 'positive', message: 'Código de verificação enviado!' })
         router.push({ path: '/2fa', query: { email: form.value.LoginUser } })
       } else {
-        // Login direto
+        // Login sem 2FA
         $q.notify({ type: 'positive', message: 'Login realizado com sucesso!' })
-
         router.push('/home')
       }
     } else {
@@ -118,48 +130,7 @@ const login = async () => {
   }
 }
 
-// Login com Google via popup clássico
-/*const loginWithGoogle = () => {
-  if (!googleReady) {
-    $q.notify({ type: 'warning', message: 'Google Login ainda está carregando. Tente novamente.' })
-    return
-  }
-
-  window.google.accounts.id.initialize({
-    client_id: '592001824853-l1go5o8q5h3cv23u1j74fk82ar5vqrtf.apps.googleusercontent.com',
-    callback: handleGoogleResponse,
-    ux_mode: 'popup', // ✅ força abrir popup clássico
-    auto_select: false,
-    cancel_on_tap_outside: false,
-  })
-
-  // Abre o popup de login, mesmo que usuário não esteja logado
-  window.google.accounts.id.prompt()
-}
-
-const handleGoogleResponse = async (response) => {
-  console.log('Token Google JWT:', response.credential)
-  try {
-    const apiResponse = await BeEspectroService.loginWithGoogle({ token: response.credential })
-    if (apiResponse.data.success) {
-      $q.notify({ type: 'positive', message: 'Login com Google realizado!' })
-      router.push('/home')
-    } else {
-      $q.notify({ type: 'negative', message: 'Falha no login com Google.' })
-    }
-  } catch (error) {
-    console.error(error)
-    $q.notify({ type: 'negative', message: 'Erro no login com Google.' })
-  }
-}*/
-
-// Verifica se o Google Identity Services carregou
 onMounted(() => {
-  /*  const checkGoogle = setInterval(() => {
-    if (window.google && window.google.accounts) {
-      googleReady = true
-      clearInterval(checkGoogle)
-    }
-  }, 100)*/
+  // Se precisar de algo ao montar a página
 })
 </script>
