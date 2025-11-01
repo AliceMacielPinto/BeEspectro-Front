@@ -76,7 +76,7 @@
               font-family: 'Arial Rounded MT Bold', sans-serif;
               font-weight: bold;
             "
-            @click="$router.push('/assistente')"
+            @click="$router.push('/assistente-virtual')"
           >
             CONVERSA COM A IA
           </q-card>

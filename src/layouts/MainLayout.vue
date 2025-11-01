@@ -49,19 +49,19 @@
           </q-item-section>
           <q-item-section>Consultas</q-item-section>
         </q-item>
-        <q-item clickable v-ripple to="/">
+        <q-item clickable v-ripple to="/historicoDeSaude">
           <q-item-section avatar>
             <q-icon name="history" />
           </q-item-section>
           <q-item-section>Histórico de Saúde</q-item-section>
         </q-item>
-        <q-item clickable v-ripple to="/">
+        <q-item clickable v-ripple to="/professionals">
           <q-item-section avatar>
             <q-icon name="medical_information" />
           </q-item-section>
           <q-item-section>Profissionais</q-item-section>
         </q-item>
-        <q-item clickable v-ripple to="/">
+        <q-item clickable v-ripple to="/welcome">
           <q-item-section avatar>
             <q-icon name="volunteer_activism" />
           </q-item-section>
@@ -73,13 +73,13 @@
           </q-item-section>
           <q-item-section>Fórum</q-item-section>
         </q-item>
-        <q-item clickable v-ripple to="/">
+        <q-item clickable v-ripple to="/activities">
           <q-item-section avatar>
             <q-icon name="emoji_objects" />
           </q-item-section>
           <q-item-section>Atividades</q-item-section>
         </q-item>
-        <q-item clickable v-ripple to="/">
+        <q-item clickable v-ripple to="/education/menu">
           <q-item-section avatar>
             <q-icon name="menu_book" />
           </q-item-section>
@@ -97,13 +97,13 @@
           </q-item-section>
           <q-item-section>Pré-diagnóstico</q-item-section>
         </q-item>
-        <q-item clickable v-ripple to="/">
+        <q-item clickable v-ripple to="/estrategiasEmocionais">
           <q-item-section avatar>
             <q-icon name="theater_comedy" />
           </q-item-section>
           <q-item-section>Estratégias Emocionais</q-item-section>
         </q-item>
-        <q-item clickable v-ripple to="/">
+        <q-item clickable v-ripple to="/mapa">
           <q-item-section avatar>
             <q-icon name="location_on" />
           </q-item-section>

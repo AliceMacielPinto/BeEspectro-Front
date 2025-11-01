@@ -441,6 +441,11 @@ const routes = [
         component: () => import('src/pages/Education/EducationModeration.vue'),
       },
       {
+        path: '/moderation',
+        component: () => import('src/pages/ModerationPage.vue'),
+        meta: { requiresAuth: true, requiresAdmin: true },
+      },
+      {
         path: '/education/menu',
         name: 'education-menu',
         component: () => import('src/pages/Education/EducationMenu.vue'),
@@ -449,6 +454,130 @@ const routes = [
         path: '/manual',
         name: 'manualUsuario',
         component: () => import('src/pages/ManualUsuario.vue'),
+      },
+      {
+        path: '/mapa',
+        name: 'mapaPage',
+        component: () => import('src/pages/MapaPage.vue'),
+      },
+      {
+        path: '/pre-diagnostico',
+        name: 'pre-intro',
+        component: () => import('pages/PreDiagnosis/PreDiagnosisIntro.vue'),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: '/pre-diagnostico/consent',
+        name: 'pre-consent',
+        component: () => import('pages/PreDiagnosis/PreDiagnosisConsent.vue'),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: '/pre-diagnostico/perguntas',
+        name: 'pre-questions',
+        component: () => import('pages/PreDiagnosis/PreDiagnosisQuestion.vue'),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: '/pre-diagnostico/resultado/:id',
+        name: 'pre-result',
+        component: () => import('pages/PreDiagnosis/PreDiagnosisResult.vue'),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: '/pre-diagnostico/historico',
+        name: 'pre-history',
+        component: () => import('pages/PreDiagnosis/PreDiagnosisHistory.vue'),
+        meta: { requiresAuth: true },
+      },
+      // 🔹 Listagem das histórias de emoções
+      {
+        path: 'emotion-stories',
+        name: 'EmotionStoriesPage',
+        component: () => import('pages/Stories/EmotionStoriesPage.vue'),
+      },
+
+      // 🔹 Criação e edição de história
+      {
+        path: 'emotion-story-create',
+        name: 'EmotionStoryCreatePage',
+        component: () => import('pages/Stories/EmotionStoryFormPage.vue'),
+      },
+
+      // 🔹 Visualização / execução da história interativa
+      {
+        path: 'emotion-story-play/:id',
+        name: 'EmotionStoryPlayPage',
+        component: () => import('pages/Stories/EmotionStoryPlayPage.vue'),
+        props: true,
+      },
+
+      // 🔹 (opcional) Página de detalhes / visualização para pais ou profissionais
+      /*  {
+        path: 'emotion-story-details/:id',
+        name: 'EmotionStoryDetailsPage',
+        component: () => import('pages/Stories/EmotionStoryDetailsPage.vue'),
+        props: true,
+      },*/
+      // MODO DE COMUNICAÇÃO ALTERNATIVA
+      {
+        path: '/communication',
+        name: 'communication-home',
+        component: () => import('pages/Communication/CommunicationHomePage.vue'),
+      },
+      {
+        path: '/communication/categories',
+        name: 'communication-categories',
+        component: () => import('pages/Communication/CategoryListPage.vue'),
+      },
+      {
+        path: '/communication/pictograms/:categoryId?',
+        name: 'communication-pictograms',
+        component: () => import('pages/Communication/PictogramListPage.vue'),
+      },
+      {
+        path: '/communication/phrase-builder',
+        name: 'communication-phrase-builder',
+        component: () => import('pages/Communication/PhraseBuilderPage.vue'),
+      },
+      {
+        path: '/communication/favorites',
+        name: 'communication-favorites',
+        component: () => import('pages/Communication/FavoritesPage.vue'),
+      },
+      {
+        path: '/communication/chat',
+        name: 'communication-chat',
+        component: () => import('pages/Communication/ChatPage.vue'),
+      },
+      {
+        path: '/assistente-virtual',
+        component: () => import('pages/AssistenteVirtualPage.vue'),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: '/forum',
+        name: 'forum-menu',
+        component: () => import('pages/Forum/ForumsMenu.vue'),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: '/forum/menu',
+        redirect: { name: 'forum-menu' },
+      },
+      {
+        path: '/forum/:categoryId(\\d+)/threads',
+        name: 'forum-threads',
+        component: () => import('pages/Forum/ThreadsListPage.vue'),
+        props: (route) => ({ categoryId: Number(route.params.categoryId) }),
+        meta: { requiresAuth: true },
+      },
+      {
+        path: '/forum/thread/:threadId(\\d+)',
+        name: 'forum-thread',
+        component: () => import('pages/Forum/ThreadPage.vue'),
+        props: (route) => ({ threadId: Number(route.params.threadId) }),
+        meta: { requiresAuth: true },
       },
     ],
   },

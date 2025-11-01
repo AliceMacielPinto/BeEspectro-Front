@@ -308,8 +308,10 @@ const weekDays = computed(() => weekDaysLetters)
 
 // Label do período
 const periodLabel = computed(() => {
-  if (viewMode.value === 'month') return
-  ;`${monthNames[currentMonth.value]} ${currentYear.value}`
+  if (viewMode.value === 'month') {
+    return `${monthNames[currentMonth.value]} ${currentYear.value}`
+  }
+
   if (viewMode.value === 'week') {
     const start = weekDates.value[0]
     const end = weekDates.value[6]
@@ -318,7 +320,8 @@ const periodLabel = computed(() => {
       month: '2-digit',
     })} - ${end.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}`
   }
-  // modo 'day' - só dia, mês e ano em DD/MM/YYYY
+
+  // modo dia
   return currentDate.value.toLocaleDateString('pt-BR', {
     day: '2-digit',
     month: '2-digit',
