@@ -450,6 +450,16 @@ const routes = [
         name: 'manualUsuario',
         component: () => import('src/pages/ManualUsuario.vue'),
       },
+      {
+        path: '/diario',
+        name: 'diarioInterativo',
+        component: () => import('src/pages/Daily/DailyPage.vue'),
+      },
+      {
+        path: '/novaMeta',
+        name: 'criarMeta',
+        component: () => import('src/pages/Daily/NewGoal.vue'),
+      },
     ],
   },
 
