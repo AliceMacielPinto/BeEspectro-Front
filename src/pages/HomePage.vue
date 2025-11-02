@@ -69,6 +69,8 @@ export default {
         { icon: 'menu_book', label: 'EDUCAÇÃO', route: '/education/menu' },
         { icon: 'event_available', label: 'DIÁRIO' },
         { icon: 'assignment', label: 'PRÉ-DIAGNÓSTICO', route: '/pre-diagnostico' },
+        { icon: 'event_available', label: 'DIÁRIO', route: '/diario' },
+        { icon: 'assignment', label: 'PRÉ-DIAGNÓSTICO' },
         {
           icon: 'theater_comedy',
           label: 'ESTRATÉGIAS EMOCIONAIS',

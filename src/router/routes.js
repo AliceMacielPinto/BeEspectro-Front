@@ -441,11 +441,6 @@ const routes = [
         component: () => import('src/pages/Education/EducationModeration.vue'),
       },
       {
-        path: '/moderation',
-        component: () => import('src/pages/ModerationPage.vue'),
-        meta: { requiresAuth: true, requiresAdmin: true },
-      },
-      {
         path: '/education/menu',
         name: 'education-menu',
         component: () => import('src/pages/Education/EducationMenu.vue'),
@@ -578,6 +573,16 @@ const routes = [
         component: () => import('pages/Forum/ThreadPage.vue'),
         props: (route) => ({ threadId: Number(route.params.threadId) }),
         meta: { requiresAuth: true },
+      },
+      {
+        path: '/diario',
+        name: 'diarioInterativo',
+        component: () => import('src/pages/Daily/DailyPage.vue'),
+      },
+      {
+        path: '/novaMeta',
+        name: 'criarMeta',
+        component: () => import('src/pages/Daily/NewGoal.vue'),
       },
     ],
   },
