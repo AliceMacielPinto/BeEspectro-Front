@@ -1,9 +1,7 @@
 import axios from 'axios'
 
 const API_BASE_URL =
-  window.location.hostname === 'localhost'
-    ? 'https://localhost:7238/api'
-    : 'https://beespectro-h6bpbyhah3g3dzhs.brazilsouth-01.azurewebsites.net/api'
+  window.location.hostname === 'https://beespectro-h6bpbyhah3g3dzhs.brazilsouth-01.azurewebsites.net/api'
 
 console.log('🧩 API Base URL (Pré-Diagnóstico):', API_BASE_URL)
 
@@ -36,15 +34,15 @@ class PreDiagnosisService {
   /** Carrega perguntas do formulário (default: mchat-rf pt-BR) */
   GetQuestions(formKey = 'mchat-rf', locale = 'pt-BR') {
     const params = { formKey, locale }
-    console.log('📥  Buscando perguntas...', params)
+    console.log('📥 Buscando perguntas...', params)
     return axios
       .get(`${API_BASE_URL}/PreDiagnosis/questions`, { params })
       .then((res) => {
-        console.log(' ✅  GetQuestions OK:', res.data?.length || 0)
+        console.log('✅ GetQuestions OK:', res.data?.length || 0)
         return res
       })
       .catch((err) => {
-        console.error(' ❌  Erro em GetQuestions:', err.response?.data || err.message)
+        console.error('❌ Erro em GetQuestions:', err.response?.data || err.message)
         throw err
       })
   }
@@ -61,12 +59,12 @@ class PreDiagnosisService {
     userEmail = null,
   ) {
     const payload = { formKey, locale, acceptedPrivacy, agreedShareWithCircle }
-    console.log('📝  Salvando consentimento...', payload)
+    console.log('📝 Salvando consentimento...', payload)
     return axios
       .post(`${API_BASE_URL}/PreDiagnosis/consent`, payload, authConfig(userEmail))
       .then((res) => res)
       .catch((err) => {
-        console.error(' ❌ Erro em SaveConsent:', err.response?.data || err.message)
+        console.error('❌ Erro em SaveConsent:', err.response?.data || err.message)
         throw err
       })
   }
@@ -78,7 +76,7 @@ class PreDiagnosisService {
    */
   Submit(answers, { formKey = 'mchat-rf', locale = 'pt-BR', userEmail = null } = {}) {
     const params = { formKey, locale }
-    console.log(' 🚀  Enviando submissão...', { total: answers?.length || 0, ...params })
+    console.log('🚀 Enviando submissão...', { total: answers?.length || 0, ...params })
     return axios
       .post(
         `${API_BASE_URL}/PreDiagnosis/submit`,
@@ -86,7 +84,7 @@ class PreDiagnosisService {
         { params, ...authConfig(userEmail) },
       )
       .then((res) => {
-        console.log(' ✅  Submit OK:', {
+        console.log('✅ Submit OK:', {
           id: res.data?.id,
           score: res.data?.score,
           level: res.data?.level,
@@ -94,7 +92,7 @@ class PreDiagnosisService {
         return res
       })
       .catch((err) => {
-        console.error(' ❌ Erro em Submit:', err.response?.data || err.message)
+        console.error('❌ Erro em Submit:', err.response?.data || err.message)
         throw err
       })
   }
@@ -102,48 +100,48 @@ class PreDiagnosisService {
   // ----------------- HISTÓRICO -----------------
   /** Lista submissões (requer auth) */
   GetMySubmissions(userEmail = null) {
-    console.log(' 🗂 Buscando histórico do usuário...')
+    console.log('🗂️ Buscando histórico do usuário...')
     return axios
       .get(`${API_BASE_URL}/PreDiagnosis/my`, authConfig(userEmail))
       .then((res) => res)
       .catch((err) => {
-        console.error(' ❌ Erro em GetMySubmissions:', err.response?.data || err.message)
+        console.error('❌ Erro em GetMySubmissions:', err.response?.data || err.message)
         throw err
       })
   }
 
   /** Última submissão do usuário (requer auth) */
   GetMyLatest(userEmail = null) {
-    console.log(' 🕒 Buscando última submissão...')
+    console.log('🕒 Buscando última submissão...')
     return axios
       .get(`${API_BASE_URL}/PreDiagnosis/my/latest`, authConfig(userEmail))
       .then((res) => res)
       .catch((err) => {
-        console.error(' ❌ Erro em GetMyLatest:', err.response?.data || err.message)
+        console.error('❌ Erro em GetMyLatest:', err.response?.data || err.message)
         throw err
       })
   }
 
   /** Busca submissão específica (requer auth) */
   GetMySubmissionById(id, userEmail = null) {
-    console.log(` 🔎 Buscando submissão ${id}...`)
+    console.log(`🔎 Buscando submissão ${id}...`)
     return axios
       .get(`${API_BASE_URL}/PreDiagnosis/my/${id}`, authConfig(userEmail))
       .then((res) => res)
       .catch((err) => {
-        console.error(' ❌ Erro em GetMySubmissionById:', err.response?.data || err.message)
+        console.error('❌ Erro em GetMySubmissionById:', err.response?.data || err.message)
         throw err
       })
   }
 
   /** Exclui submissão do usuário (requer auth) */
   DeleteMySubmission(id, userEmail = null) {
-    console.log(` 🗑 Excluindo submissão ${id}...`)
+    console.log(`🗑️ Excluindo submissão ${id}...`)
     return axios
       .delete(`${API_BASE_URL}/PreDiagnosis/my/${id}`, authConfig(userEmail))
       .then((res) => res)
       .catch((err) => {
-        console.error(' ❌ Erro em DeleteMySubmission:', err.response?.data || err.message)
+        console.error('❌ Erro em DeleteMySubmission:', err.response?.data || err.message)
         throw err
       })
   }
@@ -151,13 +149,13 @@ class PreDiagnosisService {
   // --------------- (Opcional Admin) Seed/Bulk ---------------
   /** Upsert em lote de perguntas (admin) */
   UpsertQuestionsBulk(payloadArrayOrWrapper, adminToken = null) {
-    console.log(' ⚙ UpsertQuestionsBulk...')
+    console.log('⚙️ UpsertQuestionsBulk...')
     const headers = adminToken ? { headers: { Authorization: `Bearer ${adminToken}` } } : {}
     return axios
       .post(`${API_BASE_URL}/PreDiagnosis/questions/bulk`, payloadArrayOrWrapper, headers)
       .then((res) => res)
       .catch((err) => {
-        console.error(' ❌ Erro em UpsertQuestionsBulk:', err.response?.data || err.message)
+        console.error('❌ Erro em UpsertQuestionsBulk:', err.response?.data || err.message)
         throw err
       })
   }

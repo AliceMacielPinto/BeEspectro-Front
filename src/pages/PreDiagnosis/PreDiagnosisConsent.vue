@@ -80,17 +80,18 @@
 
         <!-- Rodapé legal M-CHAT-R/F -->
         <q-separator class="q-my-md" />
-        <div class="text-caption text-grey-7 legal-footer">
-          <div>
-            <b
-              >Baseado no M-CHAT-R/F (Modified Checklist for Autism in Toddlers, Revised, with
-              Follow-Up)</b
-            ><br />
-            © 2009 <b>Diana Robins, Deborah Fein &amp; Marianne Barton</b>. Usado com permissão
-            para fins <b>educacionais e de triagem</b>. O M-CHAT-R/F é uma ferramenta de triagem e
-            <b>não substitui avaliação clínica profissional</b>. Todos os direitos reservados. Mais
-            informações em <u>www.mchatscreen.com</u>.
-          </div>
+        <div class="text-caption text-grey-7 legal-footer text-center">
+          <b
+            >Baseado no M-CHAT-R/F (Modified Checklist for Autism in Toddlers, Revised, with
+            Follow-Up)</b
+          ><br />
+          © 2009 <b>Diana Robins, Deborah Fein &amp; Marianne Barton</b>. Usado com permissão para
+          fins <b>educacionais e de triagem</b>. O M-CHAT-R/F é uma ferramenta de triagem e
+          <b>não substitui avaliação clínica profissional</b>. Todos os direitos reservados. Mais
+          informações em
+          <a href="https://www.mchatscreen.com" target="_blank" rel="noopener"
+            >www.mchatscreen.com</a
+          >.
         </div>
       </q-card>
     </div>
@@ -182,7 +183,12 @@ async function confirmAndGo() {
 .q-item {
   min-height: 46px;
 }
+
+/* === Rodapé padronizado com a tela de resultado === */
 .legal-footer {
-  line-height: 1.35;
+  line-height: 1.45;
+  max-width: 720px; /* mesma largura dos dois */
+  margin: 0 auto; /* centraliza o bloco */
+  text-align: center; /* centraliza o texto */
 }
 </style>

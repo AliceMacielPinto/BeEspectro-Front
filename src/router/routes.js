@@ -144,11 +144,11 @@ const routes = [
       },
 
       // Moderação de notícias (admin)
-      {
+      /*   {
         path: '/noticias/moderar',
         component: () => import('pages/Notices/NoticiasModeracao.vue'),
         meta: { requiresAuth: true },
-      },
+      },*/
       {
         path: '/tratamentos',
         component: () => import('src/pages/Treatments/TreatmentsListPage.vue'),

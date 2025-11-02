@@ -9,9 +9,36 @@ class BeEspectroService {
         'Content-Type': 'application/json',
       },
     })
+
+    // Interceptor: injeta Authorization (token) ou X-User-Email
+    this.api.interceptors.request.use((config) => {
+      const token = localStorage.getItem('token')
+      const email =
+        localStorage.getItem('userEmail') || localStorage.getItem('email') || 'dev@teste.com'
+
+      if (token) {
+        config.headers.Authorization = `Bearer ${token}`
+      } else if (email) {
+        config.headers['X-User-Email'] = email
+      }
+      return config
+    })
   }
 
-  //2FA
+  // Helper: normaliza 404 para lista vazia (mantém shape { data: [] })
+  async _returnEmptyOn404(promise) {
+    try {
+      const res = await promise
+      return res
+    } catch (err) {
+      if (err?.response?.status === 404) {
+        return { data: [] }
+      }
+      throw err
+    }
+  }
+
+  // ---------------- 2FA ----------------
   async Login2FA(payload) {
     return this.api.post('/Login2FA', payload)
   }
@@ -24,27 +51,23 @@ class BeEspectroService {
     return this.api.post('/VerifyTwoFactorCode', payload)
   }
 
-  // Criar usuário
+  // ---------------- USUÁRIO ----------------
   async createUser(userData) {
     return this.api.post('/CreateUser', userData)
   }
 
-  // buscar dados usuário
   async getUser(email) {
     return this.api.get(`/GetUser/${email}`)
   }
 
-  // realizar o login
   async login(loginData) {
     return this.api.post(`/Login`, loginData)
   }
 
-  // criar nova senha
   async ForgotPassword(Data) {
     return this.api.post(`/ForgotPassword`, Data)
   }
 
-  // verificar código para nova senha
   async VerifyCode(Data) {
     return this.api.post(`/VerifyCode`, Data)
   }
@@ -66,25 +89,24 @@ class BeEspectroService {
   }
 
   // ---------------- PESQUISAS ----------------
-
   async CreateSearch(search) {
     return this.api.post(`/CreateSearch`, search)
   }
 
   async GetApprovedSearches() {
-    return this.api.get(`/GetApprovedSearches`)
+    return this._returnEmptyOn404(this.api.get(`/GetApprovedSearches`))
   }
 
   async GetSearch(Id) {
-    return this.api.get(`/GetSearch/${Id}`)
+    return this._returnEmptyOn404(this.api.get(`/GetSearch/${Id}`))
   }
 
   async GetAllSearchesByUser(Email) {
-    return this.api.get(`/GetAllSearchesByUser/${Email}`)
+    return this._returnEmptyOn404(this.api.get(`/GetAllSearchesByUser/${Email}`))
   }
 
   async GetWaitingAprovationSearches() {
-    return this.api.get(`/GetWaitingAprovationSearches`)
+    return this._returnEmptyOn404(this.api.get(`/GetWaitingAprovationSearches`))
   }
 
   async UpdateSearch(Id, search) {
@@ -96,7 +118,6 @@ class BeEspectroService {
   }
 
   // ---------------- EVENTOS ----------------
-
   async CreateEvent(event) {
     return this.api.post(`/CreateEvent`, event)
   }
@@ -106,19 +127,18 @@ class BeEspectroService {
   }
 
   async GetEvent(Id) {
-    return this.api.get(`/GetEvent/${Id}`)
+    return this._returnEmptyOn404(this.api.get(`/GetEvent/${Id}`))
   }
 
   async GetAllEvents() {
-    return this.api.get(`/GetAllEvents`)
+    return this._returnEmptyOn404(this.api.get(`/GetAllEvents`))
   }
 
   async GetAllEventsByUser(Email) {
-    return this.api.get(`/GetAllEventsByUser/${Email}`)
+    return this._returnEmptyOn404(this.api.get(`/GetAllEventsByUser/${Email}`))
   }
 
   // ---------------- INFORMATIVOS ----------------
-
   async CreateInformative(informative) {
     return this.api.post(`/CreateInformative`, informative)
   }
@@ -128,27 +148,42 @@ class BeEspectroService {
   }
 
   async GetInformative(Id) {
-    return this.api.get(`/GetInformative/${Id}`)
+    return this._returnEmptyOn404(this.api.get(`/GetInformative/${Id}`))
   }
 
   async GetApprovedInformative() {
-    return this.api.get(`/GetApprovedInformative`)
+    // tenta singular e plural
+    try {
+      return await this.api.get(`/GetApprovedInformative`)
+    } catch (err) {
+      if (err?.response?.status === 404) {
+        return this._returnEmptyOn404(this.api.get(`/GetApprovedInformatives`))
+      }
+      throw err
+    }
   }
 
   async GetWaitingAprovationInformatives() {
-    return this.api.get(`/GetWaitingAprovationInformatives`)
+    try {
+      return await this.api.get(`/GetWaitingAprovationInformatives`)
+    } catch (err) {
+      if (err?.response?.status === 404) {
+        return this._returnEmptyOn404(this.api.get(`/GetWaitingAprovationInformative`))
+      }
+      throw err
+    }
   }
 
   async GetAllInformativesByUser(Email) {
-    return this.api.get(`/GetAllInformativesByUser/${Email}`)
+    return this._returnEmptyOn404(this.api.get(`/GetAllInformativesByUser/${Email}`))
   }
 
-  async SendStatusChangeNotificationInformative(informative) {
+  async
+  SendStatusChangeNotificationInformative(informative) {
     return this.api.post(`/SendStatusChangeNotificationInformative`, informative)
   }
 
   // ---------------- TRATAMENTOS ----------------
-
   async CreateTreatment(treatment) {
     return this.api.post(`/CreateTreatment`, treatment)
   }
@@ -158,17 +193,16 @@ class BeEspectroService {
   }
 
   async GetTreatment(Id) {
-    return this.api.get(`/GetTreatment/${Id}`)
+    return this._returnEmptyOn404(this.api.get(`/GetTreatment/${Id}`))
   }
 
   async GetAllTreatments() {
-    return this.api.get(`/GetAllTreatments`)
+    return this._returnEmptyOn404(this.api.get(`/GetAllTreatments`))
   }
 
-  // ---------------- NOTICIAS ----------------
-
+  // ---------------- NOTÍCIAS ----------------
   async CreateNotice(notice) {
-    return this.api.post(`/CreateNotice`, notice)
+    return this.api.post('/CreateNotice', notice)
   }
 
   async UpdateNotice(Id, notice) {
@@ -176,19 +210,36 @@ class BeEspectroService {
   }
 
   async GetNotice(Id) {
-    return this.api.get(`/GetNotice/${Id}`)
+    return this._returnEmptyOn404(this.api.get(`/GetNotice/${Id}`))
   }
 
   async GetAllNoticies() {
-    return this.api.get(`/GetAllNoticies`)
+    return this._returnEmptyOn404(this.api.get('/GetAllNoticies'))
   }
 
+  async GetAllNoticiesByUser(Email) {
+    return this._returnEmptyOn404(this.api.get(`/GetAllNoticiesByUser/${Email}`))
+  }
   async GetApprovedNoticies() {
-    return this.api.get(`/GetApprovedNoticies`)
+    return this._returnEmptyOn404(this.api.get('/GetApprovedNoticies'))
   }
 
   async GetPendentNotices() {
-    return this.api.get(`/GetPendentNotices`)
+    return this._returnEmptyOn404(this.api.get('/GetPendentNotices'))
+  }
+
+  async GetReportedNotices() {
+    return this._returnEmptyOn404(this.api.get('/GetReportedNotices'))
+  }
+
+  async ResolveNoticeReport(Id, payload) {
+    try {
+      await Promise.resolve({ Id, payload }) // placeholder
+      return { data: { ok: true } }
+    } catch (err) {
+      if (err?.response?.status === 404) return { data: { ok: true } }
+      throw err
+    }
   }
 
   async ApproveNotice(Id, moderador) {
@@ -213,15 +264,18 @@ class BeEspectroService {
   }
 
   async GetRoutine(Id) {
-    return this.api.get(`/GetRoutine/${Id}`)
+    return this._returnEmptyOn404(this.api.get(`/GetRoutine/${Id}`))
   }
 
   async GetAllRoutines() {
-    return this.api.get(`/GetAllRoutines`)
+    return this._returnEmptyOn404(this.api.get(`/GetAllRoutines`))
   }
 
   async GetAllRoutinesByUser(Email) {
-    return this.api.get(`/GetAllRoutinesByUser/${Email}`)
+    return this._returnEmptyOn404(
+      this.api.get(`/GetAllRoutinesByUse
+ r/${Email}`),
+    )
   }
 
   async DeleteRoutine(Id) {

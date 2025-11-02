@@ -5,16 +5,16 @@
       <q-btn flat round dense icon="arrow_back" @click="$router.back()" />
       <div class="text-h6 text-primary">NOTÍCIAS</div>
       <q-btn
-        label="Nova Notícia"
+        label="NOVA NOTÍCIA"
         color="primary"
-        rounded
         unelevated
         class="text-bold"
+        style="min-width: 140px; height: 36px; border-radius: 4px"
         @click="novaNoticia"
       />
     </div>
 
-    <!-- Campo de busca -->
+    <!-- Busca -->
     <div class="q-mb-md">
       <q-input
         outlined
@@ -45,7 +45,7 @@
       <q-spinner-dots color="primary" size="40px" />
     </div>
 
-    <!-- Lista de notícias -->
+    <!-- Lista -->
     <div v-else>
       <div v-if="noticiasFiltradas.length === 0" class="text-grey text-center q-my-lg">
         Nenhuma notícia encontrada.
@@ -61,13 +61,34 @@
           style="border-radius: 12px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1)"
         >
           <q-item>
-            <!-- Imagem -->
+            <!-- Imagem com fallback -->
             <q-item-section avatar top>
-              <q-img
-                :src="noticia.imagemUrl || 'https://via.placeholder.com/120x120?text=Sem+Imagem'"
-                style="width: 120px; height: 120px; border-radius: 8px"
-                fit="cover"
-              />
+              <div
+                style="
+                  width: 120px;
+                  height: 120px;
+                  border-radius: 8px;
+                  overflow: hidden;
+                  background: #f2f2f2;
+                "
+                class="flex flex-center"
+              >
+                <q-img
+                  v-if="noticia.imagemUrl"
+                  :src="noticia.imagemUrl"
+                  fit="cover"
+                  ratio="1"
+                  style="width: 120px; height: 120px"
+                  loading="lazy"
+                >
+                  <template #error>
+                    <div class="flex flex-center" style="width: 120px; height: 120px">
+                      <q-icon name="article" color="grey-7" size="40px" />
+                    </div>
+                  </template>
+                </q-img>
+                <q-icon v-else name="article" color="grey-7" size="40px" />
+              </div>
             </q-item-section>
 
             <!-- Texto -->
@@ -154,7 +175,7 @@ onMounted(async () => {
   await carregarTodas()
 })
 
-// --- Carregamento de listas ---
+// ---- Carregamento ----
 const carregarTodas = async () => {
   currentTab.value = 'all'
   loading.value = true
@@ -162,8 +183,9 @@ const carregarTodas = async () => {
     const res = await BeEspectroService.GetApprovedNoticies()
     noticias.value = res.data || []
   } catch (err) {
-    $q.notify({ type: 'negative', message: 'Erro ao carregar notícias', position: 'top' })
+    // agora só entra aqui se NÃO for 404
     console.error(err)
+    $q.notify({ type: 'negative', message: 'Erro ao carregar notícias', position: 'top' })
   } finally {
     loading.value = false
   }
@@ -177,8 +199,8 @@ const carregarMinhas = async () => {
     const res = await BeEspectroService.GetAllNoticiesByUser(userEmail)
     noticias.value = res.data || []
   } catch (err) {
-    $q.notify({ type: 'negative', message: 'Erro ao carregar suas notícias', position: 'top' })
     console.error(err)
+    $q.notify({ type: 'negative', message: 'Erro ao carregar suas notícias', position: 'top' })
   } finally {
     loading.value = false
   }
@@ -192,22 +214,21 @@ const carregarPendentes = async () => {
     const res = await BeEspectroService.GetPendentNotices()
     noticias.value = res.data || []
   } catch (err) {
-    $q.notify({ type: 'negative', message: 'Erro ao carregar notícias pendentes', position: 'top' })
     console.error(err)
+    $q.notify({ type: 'negative', message: 'Erro ao carregar notícias pendentes', position: 'top' })
   } finally {
     loading.value = false
   }
 }
 
-// --- Filtro de busca ---
+// ---- Busca ----
 const noticiasFiltradas = computed(() => {
   if (!termoBusca.value) return noticias.value
-  return noticias.value.filter((n) =>
-    n.titulo.toLowerCase().includes(termoBusca.value.toLowerCase()),
-  )
+  const q = termoBusca.value.toLowerCase()
+  return noticias.value.filter((n) => (n.titulo || '').toLowerCase().includes(q))
 })
 
-// --- Ações ---
+// ---- Ações ----
 const novaNoticia = () => router.push('/noticias/nova')
 const editarNoticia = (id) => router.push(`/noticias/editar/${id}`)
 
@@ -222,11 +243,15 @@ const excluirNoticia = async () => {
     noticias.value = noticias.value.filter((n) => n.id !== noticiaIdParaExcluir.value)
     $q.notify({ type: 'positive', message: 'Notícia excluída com sucesso!', position: 'top' })
   } catch (err) {
-    $q.notify({ type: 'negative', message: 'Erro ao excluir notícia', position: 'top' })
     console.error(err)
+    $q.notify({ type: 'negative', message: 'Erro ao excluir notícia', position: 'top' })
   }
 }
 
-// --- Utilitários ---
-const formatarData = (data) => new Date(data).toLocaleDateString('pt-BR')
+// ---- Utils ----
+const formatarData = (data) => {
+  const d = new Date(data)
+  if (Number.isNaN(d.getTime())) return '-'
+  return d.toLocaleDateString('pt-BR')
+}
 </script>

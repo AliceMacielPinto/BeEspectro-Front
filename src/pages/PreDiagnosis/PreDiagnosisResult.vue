@@ -1,6 +1,6 @@
 <template>
   <q-page padding>
-    <!-- Voltar -->
+    <!-- Voltar (não imprime) -->
     <q-btn
       flat
       dense
@@ -8,13 +8,16 @@
       icon="arrow_back"
       label="Voltar"
       no-caps
-      class="q-mb-md"
+      class="q-mb-md no-print"
       @click="$router.push({ name: 'pre-intro' })"
     />
 
-    <h5 class="text-primary text-bold q-mb-lg text-center">PRÉ-DIAGNÓSTICO — RESULTADO</h5>
+    <!-- Título (não imprime) -->
+    <h5 class="text-primary text-bold q-mb-lg text-center no-print">PRÉ-DIAGNÓSTICO — RESULTADO</h5>
 
+    <!-- SOMENTE este card deve aparecer no PDF -->
     <q-card
+      id="print-result-card"
       flat
       bordered
       class="q-pa-xl q-mb-md bg-grey-1"
@@ -51,53 +54,17 @@
         {{ guidanceText }}
       </div>
 
-      <!-- Recomendações -->
-      <div v-if="result.recommendations?.length" class="q-mt-xl">
-        <div class="text-h6 text-bold q-mb-sm text-primary">Recomendações</div>
-        <div v-for="(r, i) in result.recommendations" :key="i" class="q-mb-md">
-          <div class="text-subtitle1 text-bold">{{ r.title }}</div>
-          <div class="text-body1 q-mb-xs">{{ r.body }}</div>
-          <q-btn
-            v-if="r.linkUrl"
-            flat
-            no-caps
-            icon="link"
-            color="primary"
-            :label="r.linkLabel || 'Saiba mais'"
-            :href="r.linkUrl"
-            target="_blank"
-          />
-        </div>
-      </div>
-
-      <!-- Recursos úteis -->
-      <div v-if="result.resources?.length" class="q-mt-xl">
-        <div class="text-h6 text-bold q-mb-sm text-primary">Recursos úteis</div>
-        <div v-for="(res, i) in result.resources" :key="i" class="q-mb-md">
-          <div class="text-subtitle1 text-bold">{{ res.title }}</div>
-          <div class="text-body1 q-mb-xs">{{ res.description }}</div>
-          <q-btn
-            flat
-            no-caps
-            color="primary"
-            icon="open_in_new"
-            label="Acessar"
-            :href="res.url"
-            target="_blank"
-          />
-        </div>
-      </div>
-
-      <!-- Ações -->
-      <q-separator class="q-my-lg" />
-      <div class="row q-gutter-sm justify-center">
+      <!-- Ações (não imprime) -->
+      <q-separator class="q-my-lg no-print" />
+      <div class="row q-gutter-sm justify-center no-print">
         <q-btn
           no-caps
           color="primary"
           unelevated
           text-color="white"
           icon="picture_as_pdf"
-          label="Exportar PDF"
+          label="Exportar
+PDF"
           @click="exportPdf"
         />
         <q-btn
@@ -145,15 +112,17 @@
         © 2009 <b>Diana Robins, Deborah Fein &amp; Marianne Barton</b>. Usado com permissão para
         fins <b>educacionais e de triagem</b>. O M-CHAT-R/F é uma ferramenta de triagem e
         <b>não substitui avaliação clínica profissional</b>. Todos os direitos reservados. Mais
-        informações em <u>www.mchatscreen.com</u>.
+        informações em
+        <a href="https://www.mchatscreen.com" target="_blank" rel="noopener">www.mchatscreen.com</a
+        >.
       </div>
     </q-card>
 
     <!-- Erro -->
-    <div v-if="errorMsg" class="text-negative q-mt-md">{{ errorMsg }}</div>
+    <div v-if="errorMsg" class="text-negative q-mt-md no-print">{{ errorMsg }}</div>
 
     <!-- Skeleton -->
-    <q-skeleton v-if="loading" type="rect" height="160px" />
+    <q-skeleton v-if="loading" type="rect" height="160px" class="no-print" />
   </q-page>
 </template>
 
@@ -163,7 +132,6 @@ import { useRoute, useRouter } from 'vue-router'
 import { useQuasar } from 'quasar'
 import PreDiagnosisService from 'src/services/PreDiagnosisService'
 
-// Estado
 const route = useRoute()
 const router = useRouter()
 const $q = useQuasar()
@@ -171,18 +139,16 @@ const $q = useQuasar()
 const loading = ref(false)
 const errorMsg = ref('')
 
-// Estrutura do resultado exibido
 const result = ref({
   id: null,
   createdAt: null,
   score: null,
-  level: null, // ← vem do back
-  guidance: '', // ← vem do back
+  level: null,
+  guidance: '',
   recommendations: [],
   resources: [],
 })
 
-// Exibição
 const hasScore = computed(
   () =>
     result.value.score !== null && result.value.score !== undefined && result.value.score !== '',
@@ -205,16 +171,13 @@ function formatDate(iso) {
   }
 }
 
-// Guidance: usa só o que vier do back; se vier vazio, fallback genérico (sem regras).
 const guidanceText = computed(() => {
   const g = (result.value.guidance || '').trim()
   if (g) return g
   return 'Triagem concluída. Este resultado não substitui avaliação clínica. Em caso de dúvidas, procure um profissional de saúde.'
 })
 
-// Carrega resultado
 onMounted(async () => {
-  // 1) Veio da navegação pós-submit com payload completo (state)
   const state = route?.state || {}
   if (state?.submitResponse) {
     const r = state.submitResponse
@@ -223,29 +186,27 @@ onMounted(async () => {
       id: r.Id ?? r.id ?? null,
       createdAt: r.CreatedAt ?? r.createdAt ?? null,
       score: scoreVal,
-      level: r.Level ?? r.level ?? null, // ← usar do back
-      guidance: r.Guidance ?? r.guidance ?? '', // ← usar do back
+      level: r.Level ?? r.level ?? null,
+      guidance: r.Guidance ?? r.guidance ?? '',
       recommendations: r.Recommendations ?? r.recommendations ?? [],
       resources: r.Resources ?? r.resources ?? [],
     }
     return
   }
 
-  // 2) Aberto direto pela URL: busca no /my/{id}
   const id = route.params.id
   if (!id) return
   loading.value = true
   try {
     const userEmail = localStorage.getItem('userEmail') || null
     const { data } = await PreDiagnosisService.GetMySubmissionById(id, userEmail)
-
     const score = data.ScoreYes ?? data.Score ?? data.score ?? data.scoreYes ?? null
 
     result.value = {
       id: data.Id ?? data.id ?? null,
       createdAt: data.CreatedAt ?? data.createdAt ?? null,
       score,
-      level: data.Level ?? data.level ?? null, // ← usar do back
+      level: data.Level ?? data.level ?? null,
       guidance: data.Guidance ?? data.guidance ?? '',
       recommendations: [],
       resources: [],
@@ -258,24 +219,33 @@ onMounted(async () => {
   }
 })
 
-// Ações
 function exportPdf() {
   window.print()
 }
 
 async function share() {
   const text = `Resultado do Pré-Diagnóstico
-Pontuação: ${hasScore.value ? result.value.score : '-'} • Nível: ${result.value.level ?? '-'}
+Pontuação: ${hasScore.value ? result.value.score : '-'} •
+Nível: ${result.value.level ?? '-'}
 ${guidanceText.value ?? ''}`
+
   if (navigator.share) {
     try {
       await navigator.share({ title: 'Pré-Diagnóstico', text })
+      return
     } catch (err) {
-      console.warn('Compartilhamento cancelado ou não suportado:', err)
+      console.warn('Compartilhamento nativo indisponível/recusado:', err)
     }
-  } else {
-    await navigator.clipboard.writeText(text)
-    $q.notify({ type: 'positive', message: 'Resumo copiado para a área de transferência.' })
+  }
+  const whatsappUrl = 'https://wa.me/?text=' + encodeURIComponent(text)
+  const win = window.open(whatsappUrl, '_blank')
+  if (!win) {
+    try {
+      await navigator.clipboard.writeText(text)
+      $q.notify({ type: 'positive', message: 'Resumo copiado. Abra o WhatsApp e cole a mensagem.' })
+    } catch {
+      $q.notify({ type: 'warning', message: 'Não foi possível compartilhar automaticamente.' })
+    }
   }
 }
 
@@ -284,9 +254,13 @@ function goProfessionals() {
 }
 </script>
 
+<!-- estilos do componente -->
 <style scoped>
 .legal-footer {
   line-height: 1.45;
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
 }
 .text-h4 {
   font-size: 2.2rem;
@@ -296,5 +270,72 @@ function goProfessionals() {
 }
 .q-card {
   border-radius: 12px;
+}
+</style>
+
+<!-- regras GLOBAIS para impressão (sem scoped) -->
+<style>
+@media print {
+  /* Esconde todo o layout global do Quasar */
+  .q-layout__drawer,
+  .q-drawer,
+  .q-header,
+  .q-footer,
+  .q-page-sticky,
+  .q-toolbar,
+  .q-scrollarea,
+  .q-scrollarea__container {
+    display: none !important;
+  }
+
+  /* Esconde elementos marcados como no-print (botões,
+ícones, título etc.) */
+  .no-print,
+  .no-print * {
+    display: none !important;
+  }
+
+  /* Esconde tudo por padrão */
+  #q-app,
+  #q-app * {
+    visibility: hidden !important;
+  }
+
+  /* Mostra só o card */
+  #print-result-card,
+  #print-result-card * {
+    visibility: visible !important;
+  }
+
+  /* Faz o card ocupar toda a página */
+  #print-result-card {
+    position: fixed !important;
+    inset: 0 !important;
+    margin: auto !important;
+    width: 100% !important;
+    height: 100% !important;
+    background: #fff !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  #print-result-card .q-card__section,
+  #print-result-card .q-pa-xl {
+    height: auto !important;
+  }
+
+  #print-result-card,
+  #print-result-card * {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  @page {
+    size: A4;
+    margin: 0;
+  }
 }
 </style>
