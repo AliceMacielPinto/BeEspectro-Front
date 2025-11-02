@@ -18,8 +18,25 @@
 
         <!-- Pesquisas -->
         <div class="col-12">
-          <q-card class="blog-card bg-primary text-white" clickable flat @click="goTo('/')">
+          <q-card
+            class="blog-card bg-primary text-white"
+            clickable
+            flat
+            @click="goTo('/emotion-stories')"
+          >
             <div class="text-h6 text-center">HISTÓRIAS DE EMOÇÕES</div>
+          </q-card>
+        </div>
+
+        <!-- Comunicação alternativa -->
+        <div class="col-12">
+          <q-card
+            class="blog-card bg-primary text-white"
+            clickable
+            flat
+            @click="goTo('/communication')"
+          >
+            <div class="text-h6 text-center">COMUNICAÇÃO ALTERNATIVA</div>
           </q-card>
         </div>
       </div>

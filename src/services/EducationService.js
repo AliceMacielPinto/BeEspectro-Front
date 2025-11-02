@@ -1,9 +1,8 @@
 import axios from 'axios'
 
 const API_BASE_URL =
-  window.location.hostname === 'localhost'
-    ? 'https://localhost:7238/api'
-    : 'https://beespectro-h6bpbyhah3g3dzhs.brazilsouth-01.azurewebsites.net/api'
+  window.location.hostname ===
+  'https://beespectro-h6bpbyhah3g3dzhs.brazilsouth-01.azurewebsites.net/api'
 
 console.log('📘 API Base URL:', API_BASE_URL)
 

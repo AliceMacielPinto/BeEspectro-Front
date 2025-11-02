@@ -91,6 +91,9 @@ const login = async () => {
       localStorage.setItem('email', response.data.user.email || 'true')
       localStorage.setItem('typeOfUser', response.data.user.typeOfUser || 'true')
 
+      localStorage.setItem('token', response.data.token) // chave que o Pré-Diagnóstico usa
+      localStorage.setItem('userEmail', response.data.user.email) // fallback por header X-User-Email
+      localStorage.setItem('typeOfUser', String(response.data.user.typeOfUser))
       if (response.data.requires2FA) {
         // Verifica se já fez 2FA nas últimas 24h
         const last2FA = localStorage.getItem('last2FA')
