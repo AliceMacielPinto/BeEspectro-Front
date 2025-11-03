@@ -24,11 +24,6 @@
       </div>
 
       <div>
-        <label class="text-black text-bold q-mb-sm">Médico responsável</label>
-        <q-input v-model="form.doctor" outlined dense required />
-      </div>
-
-      <div>
         <label class="text-black text-bold q-mb-sm">Data</label>
         <q-input v-model="form.date" type="date" outlined dense required />
       </div>
@@ -74,7 +69,6 @@
 
 <script setup>
 import HealthHistoryServices from 'src/services/HealthStoryService'
-
 import { ref, onMounted } from 'vue'
 import { useQuasar } from 'quasar'
 import { useRouter, useRoute } from 'vue-router'
@@ -83,20 +77,12 @@ const $q = useQuasar()
 const router = useRouter()
 const route = useRoute()
 
-const token = localStorage.getItem('authToken')
-
-/*const API_URL =
-  window.location.hostname ===
-  'https://beespectro-h6bpbyhah3g3dzhs.brazilsouth-01.azurewebsites.net/api/HealthHistory/Therapies'
-*/
 const form = ref({
   title: '',
   description: '',
-  doctor: '',
   date: '',
   location: '',
   observations: '',
-  userEmail: '',
   file: null,
 })
 
@@ -122,16 +108,14 @@ function onFileChange(event) {
 onMounted(async () => {
   const id = route.params.id
   try {
-    const res = await HealthHistoryServices.GetTherapyById(id, token)
+    const res = await HealthHistoryServices.GetTherapyById(id)
     const data = res.data
 
     form.value.title = data.title
     form.value.description = data.description
-    form.value.doctor = data.doctor
     form.value.date = data.date?.split('T')[0]
     form.value.location = data.location
     form.value.observations = data.observations
-    form.value.userEmail = data.userEmail
     fileName.value = data.file || ''
   } catch {
     $q.notify({ type: 'negative', message: 'Erro ao carregar terapia' })
@@ -142,12 +126,15 @@ onMounted(async () => {
 async function updateTherapy() {
   const id = route.params.id
   try {
-    await HealthHistoryServices.UpdateTherapy(id, form.value, form.value.file, token)
+    await HealthHistoryServices.UpdateTherapy(id, form.value, form.value.file)
 
     $q.notify({ type: 'positive', message: 'Terapia atualizada com sucesso!' })
     router.push('/health-history/therapies')
-  } catch {
-    $q.notify({ type: 'negative', message: 'Erro ao atualizar terapia' })
+  } catch (error) {
+    $q.notify({
+      type: 'negative',
+      message: `Erro ao atualizar terapia: ${error.response?.data?.error || error.message}`,
+    })
   }
 }
 </script>

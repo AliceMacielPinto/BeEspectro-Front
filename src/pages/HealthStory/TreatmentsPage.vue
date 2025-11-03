@@ -12,36 +12,31 @@
       @click="$router.push('/historicoDeSaude')"
     />
 
-    <!-- Título e botões -->
+    <!-- Título e botão -->
     <div class="row items-center justify-between q-mb-md">
       <h5 class="text-primary text-bold">Tratamentos</h5>
-      <div class="row q-gutter-sm">
-        <q-btn
-          color="primary"
-          label="Adicionar Tratamento"
-          no-caps
-          unelevated
-          class="q-px-md q-py-xs"
-          style="border-radius: 8px"
-          @click="$router.push('/health-history/new-treatment')"
-        />
-        <q-btn
-          v-if="isDoctor"
-          color="primary"
-          label="Pendentes de Aprovação"
-          no-caps
-          unelevated
-          class="q-px-md q-py-xs"
-          style="border-radius: 8px"
-          @click="$router.push('/health-history/pending-treatments')"
-        />
-      </div>
+      <q-btn
+        color="primary"
+        label="Adicionar Tratamento"
+        no-caps
+        unelevated
+        class="q-px-md q-py-xs"
+        style="border-radius: 8px"
+        @click="$router.push('/health-history/new-treatment')"
+      />
     </div>
 
+    <!-- Campo de busca -->
+    <q-input outlined dense v-model="search" placeholder="Buscar tratamento..." class="q-mb-lg">
+      <template v-slot:append>
+        <q-icon name="search" />
+      </template>
+    </q-input>
+
     <!-- Lista -->
-    <div v-if="treatments.length > 0">
+    <div v-if="filteredTreatments.length > 0">
       <q-card
-        v-for="t in treatments"
+        v-for="t in filteredTreatments"
         :key="t.healthTreatmentId"
         class="q-mb-lg bg-grey-3"
         style="border-radius: 8px; position: relative; overflow: visible"
@@ -67,7 +62,6 @@
 
         <q-card-section class="q-pt-lg">
           <div class="text-subtitle1 text-bold">{{ t.title }}</div>
-          <div class="text-body2 text-grey-8">Médico: {{ t.doctor || 'Não informado' }}</div>
           <div class="text-body2 text-grey-8 q-mt-sm">
             <strong>Início:</strong> {{ formatDate(t.startDate) }}
           </div>
@@ -79,23 +73,6 @@
             class="text-body2 text-grey-8 q-mt-sm"
           >
             <strong>Observações:</strong> {{ t.observations }}
-          </div>
-
-          <!-- Status -->
-          <div
-            v-if="t.status === 'Ativo' || t.status === 'Aprovado'"
-            class="text-green text-body2 q-mt-sm"
-          >
-            ✅ Ativo (aprovado por {{ t.approvedBy }} em {{ formatDate(t.approvedAt) }})
-          </div>
-          <div v-else-if="t.status === 'Pendente'" class="text-orange text-body2 q-mt-sm">
-            ⏳ Aguardando aprovação
-          </div>
-          <div v-else-if="t.status === 'Rejeitado'" class="text-red text-body2 q-mt-sm">
-            ❌ Rejeitado
-            <div v-if="isDoctor && t.rejectionReason" class="text-caption text-red-8">
-              Motivo: {{ t.rejectionReason }}
-            </div>
           </div>
         </q-card-section>
 
@@ -127,60 +104,22 @@
 
 <script setup>
 import HealthHistoryServices from 'src/services/HealthStoryService'
-
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, computed } from 'vue'
 import { useQuasar } from 'quasar'
-import { jwtDecode } from 'jwt-decode'
 
 const $q = useQuasar()
 const treatments = ref([])
-const isDoctor = ref(false)
+const search = ref('')
+const userEmail = localStorage.getItem('email') || ''
 
-const token = localStorage.getItem('authToken')
-let userEmail = localStorage.getItem('email') || ''
-
-if (token) {
-  try {
-    const decoded = jwtDecode(token)
-    isDoctor.value =
-      decoded.role === 'Doctor' ||
-      decoded.role === 'Admin' ||
-      decoded.TypeOfUser === '3' ||
-      decoded.TypeOfUser === 3
-
-    if (!userEmail) {
-      userEmail = decoded.email || decoded.sub || decoded.unique_name || ''
-      localStorage.setItem('email', userEmail)
-    }
-  } catch {
-    isDoctor.value = false
-  }
-}
-
-if (!userEmail) {
-  console.warn('⚠ Nenhum e-mail encontrado, fallback para doctor@teste.com')
-  userEmail = 'doctor@teste.com'
-}
-
-/*const apiBase =
-  window.location.hostname ===
-  'https://beespectro-h6bpbyhah3g3dzhs.brazilsouth-01.azurewebsites.net/api/HealthHistory/Treatments'
-*/
 onMounted(async () => {
   await loadTreatments()
 })
 
 async function loadTreatments() {
   try {
-    const email = userEmail
-    const res = await HealthHistoryServices.GetTreatmentsByEmail(
-      isDoctor.value ? userEmail : email,
-      token,
-    )
-
-    treatments.value = isDoctor.value
-      ? res.data
-      : res.data.filter((t) => t.status === 'Ativo' || t.status === 'Aprovado')
+    const res = await HealthHistoryServices.GetTreatmentsByEmail(userEmail)
+    treatments.value = res.data
   } catch (error) {
     $q.notify({
       type: 'negative',
@@ -188,6 +127,16 @@ async function loadTreatments() {
     })
   }
 }
+
+// 🔍 Computed para filtrar tratamentos
+const filteredTreatments = computed(() => {
+  if (!search.value) return treatments.value
+  return treatments.value.filter(
+    (t) =>
+      t.title.toLowerCase().includes(search.value.toLowerCase()) ||
+      (t.observations && t.observations.toLowerCase().includes(search.value.toLowerCase())),
+  )
+})
 
 async function deleteTreatment(id) {
   $q.dialog({
@@ -197,7 +146,7 @@ async function deleteTreatment(id) {
     persistent: true,
   }).onOk(async () => {
     try {
-      await HealthHistoryServices.DeleteTreatment(id, token)
+      await HealthHistoryServices.DeleteTreatment(id)
       treatments.value = treatments.value.filter((t) => t.healthTreatmentId !== id)
       $q.notify({ type: 'positive', message: 'Tratamento excluído com sucesso!' })
     } catch {
@@ -209,11 +158,7 @@ async function deleteTreatment(id) {
 function openFile(file) {
   if (!file) return
   const cleanFile = file.replace(/^uploads[\\/]/, '')
-
-  const baseUrl =
-    window.location.hostname ===
-    'https://beespectro-h6bpbyhah3g3dzhs.brazilsouth-01.azurewebsites.net'
-
+  const baseUrl = 'https://beespectro-h6bpbyhah3g3dzhs.brazilsouth-01.azurewebsites.net'
   window.open(`${baseUrl}/uploads/${cleanFile}`, '_blank')
 }
 

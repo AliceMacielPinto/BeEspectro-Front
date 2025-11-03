@@ -42,19 +42,6 @@
         />
       </div>
 
-      <!-- Campo Médico Responsável -->
-      <div>
-        <label class="text-black text-bold">E-mail do Médico Responsável</label>
-        <q-input
-          v-model="form.responsibleDoctorEmail"
-          type="email"
-          outlined
-          dense
-          required
-          style="border-radius: 12px"
-        />
-      </div>
-
       <!-- Campo Data -->
       <div>
         <label class="text-black text-bold">Data</label>
@@ -127,7 +114,6 @@
 
 <script setup>
 import HealthHistoryServices from 'src/services/HealthStoryService'
-
 import { ref } from 'vue'
 import { useQuasar } from 'quasar'
 import { useRouter } from 'vue-router'
@@ -135,16 +121,10 @@ import { useRouter } from 'vue-router'
 const $q = useQuasar()
 const router = useRouter()
 
-// API base correta
-/*const API_URL =
-  window.location.hostname ===
-  'https://beespectro-h6bpbyhah3g3dzhs.brazilsouth-01.azurewebsites.net/api/HealthHistory/Therapies'
-*/
 const form = ref({
   title: '',
   description: '',
   patientEmail: '',
-  responsibleDoctorEmail: '',
   date: '',
   location: '',
   observations: '',
@@ -155,9 +135,7 @@ const fileName = ref('')
 const fileInput = ref(null)
 
 function triggerFileInput() {
-  if (fileInput.value) {
-    fileInput.value.click()
-  }
+  if (fileInput.value) fileInput.value.click()
 }
 
 function onFileChange(event) {
@@ -169,25 +147,17 @@ function onFileChange(event) {
 }
 
 async function saveTherapy() {
+  if (!form.value.title || !form.value.patientEmail || !form.value.date) {
+    $q.notify({
+      type: 'negative',
+      message: 'Preencha todos os campos obrigatórios.',
+      position: 'top',
+    })
+    return
+  }
+
   try {
-    if (
-      !form.value.title ||
-      !form.value.description ||
-      !form.value.patientEmail ||
-      !form.value.responsibleDoctorEmail ||
-      !form.value.date
-    ) {
-      $q.notify({
-        type: 'negative',
-        message: 'Preencha todos os campos obrigatórios.',
-        position: 'top',
-      })
-      return
-    }
-
-    const token = localStorage.getItem('authToken')
-
-    await HealthHistoryServices.CreateTherapy(form.value, form.value.file, token)
+    await HealthHistoryServices.CreateTherapy(form.value, form.value.file)
 
     $q.notify({
       type: 'positive',

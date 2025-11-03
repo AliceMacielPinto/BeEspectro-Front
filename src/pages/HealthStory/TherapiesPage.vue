@@ -12,38 +12,31 @@
       @click="$router.push('/historicoDeSaude')"
     />
 
-    <!-- Título e botões -->
+    <!-- Título e botão -->
     <div class="row items-center justify-between q-mb-md">
       <h5 class="text-primary text-bold">Terapias</h5>
-      <div class="row q-gutter-sm">
-        <!-- Adicionar -->
-        <q-btn
-          color="primary"
-          label="Adicionar Terapia"
-          no-caps
-          unelevated
-          class="q-px-md q-py-xs"
-          style="border-radius: 8px"
-          @click="$router.push('/health-history/new-therapy')"
-        />
-        <!-- Pendentes (só médicos) -->
-        <q-btn
-          v-if="isDoctor"
-          color="primary"
-          label="Pendentes de Aprovação"
-          no-caps
-          unelevated
-          class="q-px-md q-py-xs"
-          style="border-radius: 8px"
-          @click="$router.push('/health-history/pending-therapies')"
-        />
-      </div>
+      <q-btn
+        color="primary"
+        label="Adicionar Terapia"
+        no-caps
+        unelevated
+        class="q-px-md q-py-xs"
+        style="border-radius: 8px"
+        @click="$router.push('/health-history/new-therapy')"
+      />
     </div>
 
+    <!-- Campo de busca -->
+    <q-input outlined dense v-model="search" placeholder="Buscar terapia..." class="q-mb-lg">
+      <template v-slot:append>
+        <q-icon name="search" />
+      </template>
+    </q-input>
+
     <!-- Lista -->
-    <div v-if="therapies.length > 0">
+    <div v-if="filteredTherapies.length > 0">
       <q-card
-        v-for="t in therapies"
+        v-for="t in filteredTherapies"
         :key="t.healthTherapyId"
         class="q-mb-lg bg-grey-3"
         style="border-radius: 8px; position: relative; overflow: visible"
@@ -69,7 +62,6 @@
 
         <q-card-section class="q-pt-lg">
           <div class="text-subtitle1 text-bold">{{ t.title }}</div>
-          <div class="text-body2 text-grey-8">Médico: {{ t.doctor || 'Não informado' }}</div>
           <div class="text-body2 text-grey-8 q-mt-sm">
             <strong>Data:</strong> {{ formatDate(t.date) }}
           </div>
@@ -81,20 +73,6 @@
             class="text-body2 text-grey-8 q-mt-sm"
           >
             <strong>Observações:</strong> {{ t.observations }}
-          </div>
-
-          <!-- Status -->
-          <div v-if="t.status === 'Aprovado'" class="text-green text-body2 q-mt-sm">
-            ✅ Aprovado por {{ t.approvedBy }} em {{ formatDate(t.approvedAt) }}
-          </div>
-          <div v-else-if="t.status === 'Pendente'" class="text-orange text-body2 q-mt-sm">
-            ⏳ Aguardando aprovação
-          </div>
-          <div v-else-if="t.status === 'Rejeitado'" class="text-red text-body2 q-mt-sm">
-            ❌ Rejeitado
-            <div v-if="isDoctor && t.rejectionReason" class="text-caption text-red-8">
-              Motivo: {{ t.rejectionReason }}
-            </div>
           </div>
         </q-card-section>
 
@@ -126,60 +104,22 @@
 
 <script setup>
 import HealthHistoryServices from 'src/services/HealthStoryService'
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, computed } from 'vue'
 import { useQuasar } from 'quasar'
-import { jwtDecode } from 'jwt-decode'
 
 const $q = useQuasar()
 const therapies = ref([])
-const isDoctor = ref(false)
+const search = ref('')
+const userEmail = localStorage.getItem('email') || ''
 
-const token = localStorage.getItem('authToken')
-let userEmail = localStorage.getItem('email') || ''
-
-if (token) {
-  try {
-    const decoded = jwtDecode(token)
-
-    isDoctor.value =
-      decoded.role === 'Doctor' ||
-      decoded.role === 'Admin' ||
-      decoded.TypeOfUser === '3' ||
-      decoded.TypeOfUser === 3
-
-    if (!userEmail) {
-      userEmail = decoded.email || decoded.sub || decoded.unique_name || decoded.name || ''
-      localStorage.setItem('email', userEmail)
-    }
-  } catch {
-    isDoctor.value = false
-  }
-}
-
-if (!userEmail) {
-  console.warn(' ⚠ Nenhum e-mail encontrado, fallback para doctor@teste.com')
-  userEmail = 'doctor@teste.com'
-}
-
-/*const apiBase =
-  window.location.hostname ===
-  'https://beespectro-h6bpbyhah3g3dzhs.brazilsouth-01.azurewebsites.net/api/HealthHistory/Therapies'
-*/
 onMounted(async () => {
   await loadTherapies()
 })
 
 async function loadTherapies() {
   try {
-    const decoded = token ? jwtDecode(token) : {}
-    const email = decoded.email || decoded.sub || decoded.unique_name || userEmail
-
-    const res = await HealthHistoryServices.GetTherapiesByEmail(
-      isDoctor.value ? userEmail : email,
-      token,
-    )
-
-    therapies.value = isDoctor.value ? res.data : res.data.filter((t) => t.status === 'Aprovado')
+    const res = await HealthHistoryServices.GetTherapiesByEmail(userEmail)
+    therapies.value = res.data
   } catch (error) {
     $q.notify({
       type: 'negative',
@@ -196,7 +136,7 @@ const deleteTherapy = async (id) => {
     persistent: true,
   }).onOk(async () => {
     try {
-      await HealthHistoryServices.DeleteTherapy(id, token)
+      await HealthHistoryServices.DeleteTherapy(id)
       therapies.value = therapies.value.filter((t) => t.healthTherapyId !== id)
       $q.notify({ type: 'positive', message: 'Terapia excluída com sucesso!' })
     } catch (error) {
@@ -220,4 +160,14 @@ const formatDate = (dateStr) => {
   const date = new Date(dateStr)
   return date.toLocaleDateString('pt-BR', { timeZone: 'UTC' })
 }
+
+// Filtro para busca
+const filteredTherapies = computed(() => {
+  if (!search.value) return therapies.value
+  return therapies.value.filter(
+    (t) =>
+      t.title?.toLowerCase().includes(search.value.toLowerCase()) ||
+      t.observations?.toLowerCase().includes(search.value.toLowerCase()),
+  )
+})
 </script>

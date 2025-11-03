@@ -42,19 +42,6 @@
         />
       </div>
 
-      <!-- Campo Médico Responsável -->
-      <div>
-        <label class="text-black text-bold">E-mail do Médico Responsável</label>
-        <q-input
-          v-model="form.responsibleDoctorEmail"
-          type="email"
-          outlined
-          dense
-          required
-          style="border-radius: 12px"
-        />
-      </div>
-
       <!-- Campo Data Início -->
       <div>
         <label class="text-black text-bold">Data de Início</label>
@@ -138,7 +125,6 @@ const form = ref({
   title: '',
   description: '',
   patientEmail: '',
-  responsibleDoctorEmail: '',
   startDate: '',
   endDate: '',
   observations: '',
@@ -161,15 +147,7 @@ function onFileChange(event) {
 }
 
 async function saveTreatment() {
-  const token = localStorage.getItem('authToken')
-
-  if (
-    !form.value.title ||
-    !form.value.description ||
-    !form.value.patientEmail ||
-    !form.value.responsibleDoctorEmail ||
-    !form.value.startDate
-  ) {
+  if (!form.value.title || !form.value.patientEmail || !form.value.startDate) {
     $q.notify({
       type: 'negative',
       message: 'Preencha todos os campos obrigatórios.',
@@ -179,7 +157,7 @@ async function saveTreatment() {
   }
 
   try {
-    await HealthHistoryServices.CreateTreatment(form.value, form.value.file, token)
+    await HealthHistoryServices.CreateTreatment(form.value, form.value.file)
 
     $q.notify({
       type: 'positive',

@@ -37,14 +37,11 @@
       </div>
       <q-linear-progress :value="progressValue" color="primary" rounded size="20px" />
 
-      <!--
-�
-�
- Mensagem final -->
+      <!--Mensagem final -->
       <div v-if="progressPercent === 100" class="text-center q-mt-md">
         <q-icon name="emoji_events" color="amber" size="48px" />
         <div class="text-primary text-bold q-mt-sm">
-          � � Parabéns, você concluiu todas as etapas do guia de acolhimento!
+          Parabéns, você concluiu todas as etapas do guia de acolhimento!
         </div>
       </div>
     </div>

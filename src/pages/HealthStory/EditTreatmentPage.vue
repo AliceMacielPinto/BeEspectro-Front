@@ -27,11 +27,6 @@
       </div>
 
       <div>
-        <label class="text-black text-bold q-mb-sm">Médico responsável</label>
-        <q-input v-model="form.doctor" outlined dense required />
-      </div>
-
-      <div>
         <label class="text-black text-bold">Data de Início</label>
         <q-input v-model="form.startDate" type="date" outlined dense required />
       </div>
@@ -79,22 +74,18 @@
 import { ref, onMounted } from 'vue'
 import { useQuasar } from 'quasar'
 import { useRouter, useRoute } from 'vue-router'
-import HealthHistoryServices from 'src/services/HealthHistoryService'
+import HealthStoryService from 'src/services/HealthStoryService' // ✅ Corrigido nome do serviço
 
 const $q = useQuasar()
 const router = useRouter()
 const route = useRoute()
 
-const token = localStorage.getItem('authToken')
-
 const form = ref({
   title: '',
   description: '',
-  doctor: '',
   startDate: '',
   endDate: '',
   observations: '',
-  userEmail: '',
   file: null,
 })
 
@@ -120,16 +111,14 @@ function onFileChange(event) {
 onMounted(async () => {
   const id = route.params.id
   try {
-    const res = await HealthHistoryServices.GetTreatmentById(id, token)
+    const res = await HealthStoryService.GetTreatmentById(id) // ✅ Corrigido
     const data = res.data
 
     form.value.title = data.title
     form.value.description = data.description
-    form.value.doctor = data.doctor
     form.value.startDate = data.startDate?.split('T')[0]
     form.value.endDate = data.endDate?.split('T')[0] || ''
     form.value.observations = data.observations
-    form.value.userEmail = data.userEmail
     fileName.value = data.file || ''
   } catch {
     $q.notify({ type: 'negative', message: 'Erro ao carregar tratamento' })
@@ -140,7 +129,7 @@ onMounted(async () => {
 async function updateTreatment() {
   const id = route.params.id
   try {
-    await HealthHistoryServices.UpdateTreatment(id, form.value, form.value.file, token)
+    await HealthStoryService.UpdateTreatment(id, form.value, form.value.file)
 
     $q.notify({ type: 'positive', message: 'Tratamento atualizado com sucesso!' })
     router.push('/health-history/treatments')
