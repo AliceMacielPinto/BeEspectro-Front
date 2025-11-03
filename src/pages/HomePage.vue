@@ -67,7 +67,7 @@ export default {
         { icon: 'diversity_1', label: 'FÓRUM', route: '/forum' },
         { icon: 'emoji_objects', label: 'ATIVIDADES', route: '/activities' },
         { icon: 'menu_book', label: 'EDUCAÇÃO', route: '/education/menu' },
-        { icon: 'event_available', label: 'DIÁRIO' },
+        { icon: 'event_available', label: 'DIÁRIO', route: '/diario' },
         { icon: 'assignment', label: 'PRÉ-DIAGNÓSTICO', route: '/pre-diagnostico' },
         { icon: 'event_available', label: 'DIÁRIO', route: '/diario' },
         { icon: 'assignment', label: 'PRÉ-DIAGNÓSTICO' },
