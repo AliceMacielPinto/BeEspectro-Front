@@ -408,43 +408,43 @@ const routes = [
       {
         path: '/education',
         name: 'education',
-        component: () => import('src/pages/Education/EducationPage.vue'), // mantém como visão geral (opcional)
+        component: () => import('src/pages/Education/EducationPage.vue') // mantém como visão geral (opcional)
       },
       {
         path: '/education/library',
         name: 'education-library',
-        component: () => import('src/pages/Education/EducationLibrary.vue'),
+        component: () => import('src/pages/Education/EducationLibrary.vue')
       },
       {
         path: '/education/courses',
         name: 'education-courses',
-        component: () => import('src/pages/Education/EducationCourses.vue'),
+        component: () => import('src/pages/Education/EducationCourses.vue')
       },
       {
         path: '/education/events',
         name: 'education-events',
-        component: () => import('src/pages/Education/EducationEvents.vue'),
+        component: () => import('src/pages/Education/EducationEvents.vue')
       },
       {
         path: '/education/certificates',
         name: 'education-certificates',
-        component: () => import('src/pages/Education/EducationCertificates.vue'),
+        component: () => import('src/pages/Education/EducationCertificates.vue')
       },
       {
         path: '/education/register',
         name: 'education-register',
-        component: () => import('src/pages/Education/EducationRegister.vue'),
+        component: () => import('src/pages/Education/EducationRegister.vue')
       },
       {
         path: '/education/moderation',
-        name: 'education-moderation',
-        component: () => import('src/pages/Education/EducationModeration.vue'),
+        redirect: '/moderation',
+        meta: { requiresAuth: true }
       },
       {
         path: '/education/menu',
         name: 'education-menu',
-        component: () => import('src/pages/Education/EducationMenu.vue'),
-      },
+        component: () => import('src/pages/Education/EducationMenu.vue')
+      }, 
       {
         path: '/manual',
         name: 'manualUsuario',
