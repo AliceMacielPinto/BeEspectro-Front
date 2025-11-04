@@ -1,9 +1,6 @@
 <template>
   <q-page padding>
-    <!--
-�
-�
- Botão Voltar -->
+    <!-- 🔙 Botão Voltar -->
     <q-btn
       flat
       dense
@@ -14,17 +11,11 @@
       @click="router.push('/education/menu')"
     />
 
-    <!--
-�
-�
- Cabeçalho -->
+    <!-- 🧭 Cabeçalho -->
     <div class="row items-center justify-between q-mb-md header-container">
       <h5 class="text-bold">Meus Certificados</h5>
 
-      <!--
-�
-�
- Busca -->
+      <!-- 🔍 Busca -->
       <q-input
         v-model="search"
         outlined
@@ -39,22 +30,16 @@
       </q-input>
     </div>
 
-    <!--
-�
-�
- Lista -->
+    <!-- 📜 Lista -->
     <div v-if="filteredCertificates.length > 0">
       <q-card
         v-for="c in filteredCertificates"
         :key="c.fileName"
         class="q-mb-md bg-grey-2"
-        style="border-radius: 10px; overflow: hidden"
+        style="border-radius: 10px; overflow: hidden;"
       >
         <q-card-section class="row items-center justify-between">
-          <!--
-�
-�
- Informações -->
+          <!-- 🎓 Informações -->
           <div>
             <div class="row items-center q-gutter-xs">
               <q-icon name="school" color="primary" size="20px" />
@@ -71,10 +56,7 @@
             </div>
           </div>
 
-          <!--
-�
-�
- Ações -->
+          <!-- 🔹 Ações -->
           <div class="row q-gutter-sm">
             <q-btn
               :style="{ backgroundColor: 'var(--system-color)' }"
@@ -99,10 +81,10 @@
       </q-card>
     </div>
 
-    <!--
-⚠
- Nenhum certificado -->
-    <div v-else class="text-center text-grey q-mt-xl">Nenhum certificado encontrado.</div>
+    <!-- ⚠️ Nenhum certificado -->
+    <div v-else class="text-center text-grey q-mt-xl">
+      Nenhum certificado encontrado.
+    </div>
   </q-page>
 </template>
 
@@ -120,12 +102,12 @@ const search = ref('')
 const userEmail = localStorage.getItem('email') || 'teste@teste.com'
 const courses = ref([])
 
-//  Carregar certificados e cursos para vincular títulos
+// 🔹 Carregar certificados e cursos para vincular títulos
 const loadCertificates = async () => {
   try {
     const [certRes, courseRes] = await Promise.all([
       EducationService.GetCertificatesByUser(userEmail),
-      EducationService.GetCourses(null, userEmail),
+      EducationService.GetCourses(null, userEmail)
     ])
 
     const certs = certRes.data || []
@@ -133,14 +115,14 @@ const loadCertificates = async () => {
     courses.value = courseList
 
     // Mapeia certificados com título e autor
-    certificates.value = certs.map((cert) => {
+    certificates.value = certs.map(cert => {
       const match = matchCourse(cert, courseList)
       return {
         ...cert,
         title: match?.title || 'Curso sem título',
         author: match?.author || '',
         courseName: match?.courseName || '',
-        createdAt: cert.createdAt,
+        createdAt: cert.createdAt
       }
     })
   } catch (err) {
@@ -149,44 +131,43 @@ const loadCertificates = async () => {
   }
 }
 
-//  Localiza curso pelo nome do arquivo
+// 🔍 Localiza curso pelo nome do arquivo
 const matchCourse = (cert, courseList) => {
   const idMatch = cert.fileName?.match(/_(\d+)_certificado/i)
   if (idMatch) {
     const id = parseInt(idMatch[1])
-    return courseList.find((c) => c.id === id)
+    return courseList.find(c => c.id === id)
   }
   return null
 }
 
-//  Filtro de busca
+// 🔍 Filtro de busca
 const filteredCertificates = computed(() => {
   const q = search.value.toLowerCase()
-  return certificates.value.filter(
-    (c) =>
-      (c.title || '').toLowerCase().includes(q) ||
-      (c.courseName || '').toLowerCase().includes(q) ||
-      (c.author || '').toLowerCase().includes(q),
+  return certificates.value.filter(c =>
+    (c.title || '').toLowerCase().includes(q) ||
+    (c.courseName || '').toLowerCase().includes(q) ||
+    (c.author || '').toLowerCase().includes(q)
   )
 })
 
-//  Formata data
+// 🔹 Formata data
 const formatDate = (date) => {
   if (!date) return 'Data indisponível'
   return new Date(date).toLocaleDateString('pt-BR', {
     day: '2-digit',
     month: 'long',
-    year: 'numeric',
+    year: 'numeric'
   })
 }
 
-//  Base URL
+// 🔹 Base URL
 const getBaseUrl = () =>
   window.location.hostname === 'localhost'
     ? 'https://localhost:7238'
     : 'https://beespectro-h6bpbyhah3g3dzhs.brazilsouth-01.azurewebsites.net'
 
-//  Ações
+// 🔹 Ações
 const openCertificate = (url) => {
   if (!url) return $q.notify({ type: 'warning', message: 'Certificado não encontrado.' })
   const fullUrl = `${getBaseUrl()}${url}?v=${Date.now()}`
