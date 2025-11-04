@@ -17,10 +17,11 @@
     <div class="row q-col-gutter-md">
       <div v-for="item in filteredItems" :key="item.label" class="col-6 col-sm-4 col-md-3">
         <q-card
-          class="bg-primary text-white cursor-pointer text-center q-pa-md flex flex-center column card-item"
+          class="text-white cursor-pointer text-center q-pa-md flex flex-center column card-item"
           flat
           bordered
           v-ripple
+          :style="{ backgroundColor: 'var(--system-color)' }"
           @click="goTo(item.route)"
         >
           <q-icon :name="item.icon" size="48px" />

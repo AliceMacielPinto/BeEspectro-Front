@@ -13,10 +13,20 @@
         class="q-pa-md rounded-borders shadow-2 hover-card"
       >
         <div class="row items-center no-wrap">
-          <q-radio v-model="selected" :val="index" color="primary" size="md" class="q-mr-sm" />
+          <q-radio
+            v-model="selected"
+            :val="index"
+            :style="{ backgroundColor: 'var(--system-color)' }"
+            size="md"
+            class="q-mr-sm"
+          />
           <div class="col text-subtitle1">
             {{ activity.name }} por
-            <q-badge color="primary" align="middle" class="q-ml-xs">
+            <q-badge
+              :style="{ backgroundColor: 'var(--system-color)' }"
+              align="middle"
+              class="q-ml-xs"
+            >
               {{ activity.duration }}
             </q-badge>
             min
@@ -27,13 +37,21 @@
 
         <!-- Botões e Timer -->
         <div class="row items-center q-gutter-sm">
-          <q-btn round dense outline size="sm" color="primary" icon="add" @click="addTime(index)" />
           <q-btn
             round
             dense
             outline
             size="sm"
-            color="primary"
+            :style="{ backgroundColor: 'var(--system-color)' }"
+            icon="add"
+            @click="addTime(index)"
+          />
+          <q-btn
+            round
+            dense
+            outline
+            size="sm"
+            :style="{ backgroundColor: 'var(--system-color)' }"
             icon="remove"
             @click="removeTime(index)"
           />
@@ -68,7 +86,7 @@
 
     <!-- Botão Salvar -->
     <q-btn
-      color="primary"
+      :style="{ backgroundColor: 'var(--system-color)' }"
       label="Salvar como rotina"
       class="full-width q-mt-xl"
       size="lg"

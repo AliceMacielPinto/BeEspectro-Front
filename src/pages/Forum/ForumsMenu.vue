@@ -13,16 +13,17 @@
     />
 
     <!-- Título -->
-    <h5 class="text-primary text-bold q-mb-lg">FÓRUNS</h5>
+    <h5 class="text-bold q-mb-lg">FÓRUNS</h5>
 
     <!-- Grid de categorias -->
     <div class="menu-grid">
       <q-card
         v-for="c in categories"
         :key="c.id"
-        class="menu-card bg-primary text-white"
+        class="menu-card text-white"
         :class="{ 'menu-card--wide': isAcolhimento(c.name) }"
         clickable
+        :style="{ backgroundColor: 'var(--system-color)' }"
         @click="$router.push({ name: 'forum-threads', params: { categoryId: c.id } })"
       >
         <q-card-section class="text-center">

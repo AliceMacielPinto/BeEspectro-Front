@@ -8,7 +8,7 @@
 
     <!-- Loader -->
     <div v-if="loading" class="text-center q-my-lg">
-      <q-spinner color="primary" size="40px" />
+      <q-spinner :style="{ backgroundColor: 'var(--system-color)' }" size="40px" />
     </div>
 
     <!-- Conteúdo do tratamento -->

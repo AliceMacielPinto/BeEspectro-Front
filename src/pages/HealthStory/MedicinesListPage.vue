@@ -7,7 +7,7 @@
         <div class="text-h7 q-ml-sm">Medicamentos</div>
       </div>
       <q-btn
-        color="primary"
+        :style="{ backgroundColor: 'var(--system-color)' }"
         label="Adicionar medicamento"
         @click="adicionarMedicamento(userType)"
       />
@@ -50,7 +50,7 @@
           <div class="q-mt-sm text-right">
             <q-btn
               flat
-              color="primary"
+              :style="{ backgroundColor: 'var(--system-color)' }"
               label="Adicionar lembrete"
               @click="abrirPopupLembrete(med)"
             />
@@ -75,7 +75,12 @@
 
         <q-card-actions align="right">
           <q-btn flat label="Cancelar" color="negative" v-close-popup />
-          <q-btn flat label="Salvar" color="primary" @click="salvarLembrete" />
+          <q-btn
+            flat
+            label="Salvar"
+            :style="{ backgroundColor: 'var(--system-color)' }"
+            @click="salvarLembrete"
+          />
         </q-card-actions>
       </q-card>
     </q-dialog>

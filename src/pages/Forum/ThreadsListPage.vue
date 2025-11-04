@@ -30,7 +30,7 @@
           <template #append><q-icon name="search" /></template>
         </q-input>
         <q-btn
-          color="primary"
+          :style="{ backgroundColor: 'var(--system-color)' }"
           unelevated
           no-caps
           icon="add"
@@ -61,7 +61,13 @@
             <div class="row items-center card-title-row">
               <div class="text-body1 text-weight-medium ellipsis">{{ t.title }}</div>
               <q-space />
-              <q-chip dense outline color="primary" text-color="primary" class="q-ml-sm view-chip">
+              <q-chip
+                dense
+                outline
+                :style="{ backgroundColor: 'var(--system-color)' }"
+                text-color="primary"
+                class="q-ml-sm view-chip"
+              >
                 <q-icon name="visibility" size="16px" class="q-mr-xs" /> {{ t.views || 0 }}
               </q-chip>
             </div>
@@ -99,7 +105,7 @@
           crie um novo tópico nesta categoria.
         </div>
         <q-btn
-          color="primary"
+          :style="{ backgroundColor: 'var(--system-color)' }"
           unelevated
           rounded
           no-caps
@@ -149,7 +155,15 @@
               />
             </div>
             <div class="col-auto">
-              <q-btn dense outline color="primary" icon="add" label="Add" no-caps @click="addTag" />
+              <q-btn
+                dense
+                outline
+                :style="{ backgroundColor: 'var(--system-color)' }"
+                icon="add"
+                label="Add"
+                no-caps
+                @click="addTag"
+              />
             </div>
           </div>
 
@@ -160,7 +174,7 @@
               removable
               @remove="removeTag(i)"
               outline
-              color="primary"
+              :style="{ backgroundColor: 'var(--system-color)' }"
               text-color="primary"
               class="q-mr-xs q-mb-xs"
             >
@@ -172,7 +186,7 @@
         <q-card-actions align="right">
           <q-btn flat label="Cancelar" v-close-popup />
           <q-btn
-            color="primary"
+            :style="{ backgroundColor: 'var(--system-color)' }"
             unelevated
             rounded
             no-caps

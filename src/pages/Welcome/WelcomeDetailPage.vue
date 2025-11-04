@@ -15,7 +15,7 @@
     <!-- Detalhes -->
     <div v-if="welcome">
       <div class="row items-center justify-between q-mb-md">
-        <h5 class="text-primary text-bold">{{ welcome.title }}</h5>
+        <h5 class="text-bold">{{ welcome.title }}</h5>
 
         <!--
 ✅
@@ -32,7 +32,7 @@
       <!-- Link -->
       <q-btn
         v-if="welcome.contentType === 'Link' && welcome.url"
-        color="primary"
+        :style="{ backgroundColor: 'var(--system-color)' }"
         label="Abrir Link"
         @click="markAndOpen(welcome.id, () => window.open(welcome.url, '_blank'))"
       />

@@ -2,8 +2,12 @@
   <q-page padding class="bg-grey-2">
     <div class="row items-center justify-between q-mb-md">
       <q-btn flat round dense icon="arrow_back" @click="$router.back()" />
-      <div class="text-h6 text-primary">Histórias de Emoções</div>
-      <q-btn color="primary" label="Nova História" @click="novaHistoria" />
+      <div class="text-h6">Histórias de Emoções</div>
+      <q-btn
+        :style="{ backgroundColor: 'var(--system-color)' }"
+        label="Nova História"
+        @click="novaHistoria"
+      />
     </div>
 
     <q-card v-for="story in stories" :key="story.id" class="q-mb-md">
@@ -14,7 +18,12 @@
 
       <q-card-actions align="right">
         <q-btn flat icon="play_arrow" color="positive" @click="abrirHistoria(story.id)" />
-        <q-btn flat icon="edit" color="primary" @click="editarHistoria(story.id)" />
+        <q-btn
+          flat
+          icon="edit"
+          :style="{ backgroundColor: 'var(--system-color)' }"
+          @click="editarHistoria(story.id)"
+        />
         <q-btn flat icon="delete" color="negative" @click="excluirHistoria(story.id)" />
       </q-card-actions>
     </q-card>

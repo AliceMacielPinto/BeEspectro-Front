@@ -3,7 +3,7 @@
     <!-- Cabeçalho -->
     <div class="row items-center q-mb-md">
       <q-btn flat round dense icon="arrow_back" @click="$router.back()" />
-      <div class="text-h6 text-primary q-ml-sm text-bold">NOVA META</div>
+      <div class="text-h6 q-ml-sm text-bold">NOVA META</div>
       <q-space />
     </div>
 
@@ -52,7 +52,7 @@
         </div>
 
         <q-btn
-          color="primary"
+          :style="{ backgroundColor: 'var(--system-color)' }"
           label="Adicionar opção"
           flat
           icon="add"
@@ -62,7 +62,13 @@
       </div>
 
       <div class="text-center q-mt-md">
-        <q-btn type="submit" color="primary" label="Salvar" rounded class="q-px-xl" />
+        <q-btn
+          type="submit"
+          :style="{ backgroundColor: 'var(--system-color)' }"
+          label="Salvar"
+          rounded
+          class="q-px-xl"
+        />
       </div>
     </q-form>
   </q-page>

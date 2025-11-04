@@ -151,7 +151,7 @@ onMounted(async () => {
 
 <style scoped>
 .top-section {
-  background-color: #4095c6;
+  background-color: var(--system-color);
   height: 25vh;
   border-bottom-left-radius: 40px;
   border-bottom-right-radius: 40px;

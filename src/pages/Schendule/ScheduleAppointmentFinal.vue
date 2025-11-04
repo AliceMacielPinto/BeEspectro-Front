@@ -12,7 +12,7 @@
         v-model="selectedDate"
         minimal
         flat
-        color="primary"
+        :style="{ backgroundColor: 'var(--system-color)' }"
         :options="availableDates"
         class="calendar-clean"
       />

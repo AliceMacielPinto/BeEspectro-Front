@@ -3,7 +3,7 @@
     <!-- Header -->
     <div class="row items-center q-mb-md">
       <q-btn flat round dense icon="arrow_back" @click="$router.back()" />
-      <div class="text-h7 q-ml-sm text-primary">NOVA EMOÇÃO</div>
+      <div class="text-h7 q-ml-sm">NOVA EMOÇÃO</div>
     </div>
 
     <!-- Formulário -->
@@ -41,7 +41,13 @@
           />
         </div>
 
-        <q-btn label="Adicionar" color="primary" outline icon="add" @click="addSituation" />
+        <q-btn
+          label="Adicionar"
+          :style="{ backgroundColor: 'var(--system-color)' }"
+          outline
+          icon="add"
+          @click="addSituation"
+        />
       </div>
 
       <!-- Ações -->
@@ -66,7 +72,13 @@
           />
         </div>
 
-        <q-btn label="Adicionar" color="primary" outline icon="add" @click="addAction" />
+        <q-btn
+          label="Adicionar"
+          :style="{ backgroundColor: 'var(--system-color)' }"
+          outline
+          icon="add"
+          @click="addAction"
+        />
       </div>
 
       <!-- Cor -->
@@ -77,7 +89,13 @@
 
       <!-- Botão salvar -->
       <div class="row justify-center q-mt-lg">
-        <q-btn label="Salvar" color="primary" type="submit" rounded class="q-px-xl" />
+        <q-btn
+          label="Salvar"
+          :style="{ backgroundColor: 'var(--system-color)' }"
+          type="submit"
+          rounded
+          class="q-px-xl"
+        />
       </div>
     </q-form>
   </q-page>

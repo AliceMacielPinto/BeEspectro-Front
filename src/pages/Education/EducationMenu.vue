@@ -8,19 +8,19 @@
       icon="arrow_back"
       label="Voltar"
       no-caps
-      class="q-mb-md"
       @click="router.push('/home')"
     />
 
     <!-- Título -->
-    <h5 class="text-primary text-bold q-mb-lg">Educação</h5>
+    <h5 class="text-bold q-mb-lg">Educação</h5>
 
     <!-- Grid de opções -->
     <div class="menu-grid">
       <!-- Cursos -->
       <q-card
-        class="menu-card bg-primary text-white"
+        class="menu-card text-white"
         clickable
+        :style="{ backgroundColor: 'var(--system-color)' }"
         @click="router.push('/education/courses')"
       >
         <q-card-section class="text-center">
@@ -32,8 +32,9 @@
 
       <!-- Eventos -->
       <q-card
-        class="menu-card bg-primary text-white"
+        class="menu-card text-white"
         clickable
+        :style="{ backgroundColor: 'var(--system-color)' }"
         @click="router.push('/education/events')"
       >
         <q-card-section class="text-center">
@@ -45,8 +46,9 @@
 
       <!-- Certificados -->
       <q-card
-        class="menu-card bg-primary text-white"
+        class="menu-card text-white"
         clickable
+        :style="{ backgroundColor: 'var(--system-color)' }"
         @click="router.push('/education/certificates')"
       >
         <q-card-section class="text-center">
@@ -58,8 +60,9 @@
 
       <!-- Biblioteca -->
       <q-card
-        class="menu-card bg-primary text-white"
+        class="menu-card text-white"
         clickable
+        :style="{ backgroundColor: 'var(--system-color)' }"
         @click="router.push('/education/library')"
       >
         <q-card-section class="text-center">
@@ -71,8 +74,9 @@
 
       <!-- Cadastro -->
       <q-card
-        class="menu-card bg-primary text-white"
+        class="menu-card text-white"
         clickable
+        :style="{ backgroundColor: 'var(--system-color)' }"
         @click="router.push('/education/register')"
       >
         <q-card-section class="text-center">
@@ -85,8 +89,9 @@
       <!-- Moderação (somente admin) -->
       <q-card
         v-if="isAdmin"
-        class="menu-card bg-primary text-white"
+        class="menu-card text-white"
         clickable
+        :style="{ backgroundColor: 'var(--system-color)' }"
         @click="router.push('/education/moderation')"
       >
         <q-card-section class="text-center">

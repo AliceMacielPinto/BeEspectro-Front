@@ -6,7 +6,7 @@
     </div>
 
     <div v-if="loading" class="text-center q-my-lg">
-      <q-spinner color="primary" size="40px" />
+      <q-spinner :style="{ backgroundColor: 'var(--system-color)' }" size="40px" />
     </div>
 
     <div v-else-if="pesquisa">
@@ -21,7 +21,7 @@
 
         <div v-if="pesquisa.file" class="q-mt-md">
           <q-btn
-            color="primary"
+            :style="{ backgroundColor: 'var(--system-color)' }"
             label="Abrir Arquivo"
             @click="abrirArquivo(pesquisa.file, pesquisa.typeOfFile)"
             rounded

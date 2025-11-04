@@ -3,7 +3,7 @@
     <!-- Header -->
     <div class="row items-center q-mb-md">
       <q-btn flat round dense icon="arrow_back" @click="$router.back()" />
-      <div class="text-h7 q-ml-sm text-primary">Consultas</div>
+      <div class="text-h7 q-ml-sm">Consultas</div>
     </div>
 
     <!-- Lista -->
@@ -46,7 +46,10 @@
           </div>
 
           <!-- Data -->
-          <div class="date-box column items-center justify-center text-white bg-primary">
+          <div
+            class="date-box column items-center justify-center text-white"
+            :style="{ backgroundColor: 'var(--system-color)' }"
+          >
             <div class="text-h6">{{ consulta.dia }}</div>
             <div class="text-caption text-uppercase">{{ consulta.mes }}</div>
           </div>

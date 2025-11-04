@@ -15,7 +15,7 @@
 
       <!-- Botão Nova Rotina -->
       <q-btn
-        color="primary"
+        :style="{ backgroundColor: 'var(--system-color)' }"
         icon="add"
         label="Nova Rotina"
         no-caps
@@ -51,7 +51,7 @@
               dense
               flat
               round
-              color="primary"
+              :style="{ backgroundColor: 'var(--system-color)' }"
               icon="edit"
               class="q-mr-sm"
               @click="$router.push(`/editarRotina/${routine.id}`)"

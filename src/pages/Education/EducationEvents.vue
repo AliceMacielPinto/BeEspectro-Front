@@ -11,11 +11,10 @@
       icon="arrow_back"
       label="Voltar"
       no-caps
-      class="q-mb-md"
       @click="router.push('/education/menu')"
     />
 
-    <h5 class="text-primary text-bold q-mb-md">Próximos Eventos</h5>
+    <h5 class="text-bold q-mb-md">Próximos Eventos</h5>
 
     <!--
 �
@@ -83,7 +82,7 @@
               <div class="q-mt-md">
                 <q-btn
                   v-if="e.url"
-                  color="primary"
+                  :style="{ backgroundColor: 'var(--system-color)' }"
                   label="Ver detalhes"
                   no-caps
                   rounded

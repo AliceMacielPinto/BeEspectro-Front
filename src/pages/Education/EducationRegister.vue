@@ -11,7 +11,6 @@
       icon="arrow_back"
       label="Voltar"
       no-caps
-      class="q-mb-md"
       @click="router.push('/education/menu')"
     />
 
@@ -19,7 +18,7 @@
 �
 �
  Título -->
-    <h5 class="text-primary text-bold">Conteúdo</h5>
+    <h5 class="text-bold">Conteúdo</h5>
 
     <!--
 �
@@ -41,7 +40,14 @@
         </q-input>
       </div>
       <div class="col-auto">
-        <q-btn color="primary" flat dense no-caps label="Buscar" @click="searchContent" />
+        <q-btn
+          :style="{ backgroundColor: 'var(--system-color)' }"
+          flat
+          dense
+          no-caps
+          label="Buscar"
+          @click="searchContent"
+        />
       </div>
     </div>
 
@@ -181,7 +187,7 @@
           @click="requestDelete"
         />
         <q-btn
-          color="primary"
+          :style="{ backgroundColor: 'var(--system-color)' }"
           :label="isEditMode ? 'Atualizar' : 'Salvar'"
           type="submit"
           no-caps

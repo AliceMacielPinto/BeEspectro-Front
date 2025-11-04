@@ -89,14 +89,26 @@
                 />
               </q-item-section>
               <q-item-section side>
-                <q-btn dense label="Salvar" color="primary" @click="salvarPessoa" />
+                <q-btn
+                  dense
+                  label="Salvar"
+                  :style="{ backgroundColor: 'var(--system-color)' }"
+                  @click="salvarPessoa"
+                />
               </q-item-section>
             </q-item>
           </q-list>
 
           <!-- Botão adicionar -->
           <div class="botao-adicionar" v-if="estado === 'lista'">
-            <q-btn label="Adicionar" color="primary" rounded dense no-caps @click="novoContato" />
+            <q-btn
+              label="Adicionar"
+              :style="{ backgroundColor: 'var(--system-color)' }"
+              rounded
+              dense
+              no-caps
+              @click="novoContato"
+            />
           </div>
         </q-card>
       </q-page>
@@ -228,7 +240,7 @@ function goToPerfil() {
 
 <style scoped>
 .top-section {
-  background-color: #4095c6;
+  background-color: var(--system-color);
   height: 25vh;
   border-bottom-left-radius: 40px;
   border-bottom-right-radius: 40px;

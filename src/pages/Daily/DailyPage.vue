@@ -3,7 +3,7 @@
     <!-- Barra superior -->
     <div class="row items-center q-mb-md">
       <q-btn flat round dense icon="arrow_back" @click="goBack" />
-      <div class="text-h6 text-primary q-ml-sm">DIÁRIO</div>
+      <div class="text-h6 q-ml-sm">DIÁRIO</div>
       <q-space />
     </div>
 
@@ -63,7 +63,7 @@
                 flat
                 round
                 dense
-                color="primary"
+                :style="{ backgroundColor: 'var(--system-color)' }"
                 icon="edit"
                 @click.stop="openEditTasks"
                 class="q-mr-xs"
@@ -256,7 +256,7 @@
         <div class="text-h6 text-primary">Resumo semanal ({{ weekLabel }})</div>
         <q-btn
           outline
-          color="primary"
+          :style="{ backgroundColor: 'var(--system-color)' }"
           icon="picture_as_pdf"
           label="Exportar PDF"
           @click="exportWeeklyPdf"
@@ -319,10 +319,15 @@
 
     <!-- Botões -->
     <div class="q-mt-lg q-gutter-y-sm">
-      <q-btn color="primary" class="full-width text-white" label="METAS" @click="toggleGoals" />
+      <q-btn
+        :style="{ backgroundColor: 'var(--system-color)' }"
+        class="full-width text-white"
+        label="METAS"
+        @click="toggleGoals"
+      />
       <q-btn
         outline
-        color="primary"
+        :style="{ backgroundColor: 'var(--system-color)' }"
         class="full-width text-primary bg-white"
         label="Nova meta"
         icon="add"
@@ -377,7 +382,13 @@
             <q-btn flat dense color="negative" icon="delete" @click="removeTask(index)" />
           </div>
 
-          <q-btn flat icon="add" color="primary" label="Adicionar tarefa" @click="addTask" />
+          <q-btn
+            flat
+            icon="add"
+            :style="{ backgroundColor: 'var(--system-color)' }"
+            label="Adicionar tarefa"
+            @click="addTask"
+          />
 
           <div class="q-mt-sm">
             <q-btn
@@ -395,7 +406,12 @@
 
         <q-card-actions align="right">
           <q-btn flat label="Cancelar" color="grey" v-close-popup />
-          <q-btn flat label="Salvar" color="primary" @click="saveTasks" />
+          <q-btn
+            flat
+            label="Salvar"
+            :style="{ backgroundColor: 'var(--system-color)' }"
+            @click="saveTasks"
+          />
         </q-card-actions>
       </q-card>
     </q-dialog>

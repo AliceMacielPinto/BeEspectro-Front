@@ -8,12 +8,12 @@
       icon="arrow_back"
       label="Voltar"
       no-caps
-      class="q-mb-md no-print"
+      class="no-print"
       @click="$router.push({ name: 'pre-intro' })"
     />
 
     <!-- Título (não imprime) -->
-    <h5 class="text-primary text-bold q-mb-lg text-center no-print">PRÉ-DIAGNÓSTICO — RESULTADO</h5>
+    <h5 class="text-bold q-mb-lg text-center no-print">PRÉ-DIAGNÓSTICO — RESULTADO</h5>
 
     <!-- SOMENTE este card deve aparecer no PDF -->
     <q-card
@@ -33,7 +33,7 @@
 
         <q-badge
           v-if="result.level"
-          color="primary"
+          :style="{ backgroundColor: 'var(--system-color)' }"
           class="q-mt-sm text-subtitle1 q-px-md q-py-xs"
           style="font-size: 1.1rem; border-radius: 12px"
         >
@@ -59,7 +59,7 @@
       <div class="row q-gutter-sm justify-center no-print">
         <q-btn
           no-caps
-          color="primary"
+          :style="{ backgroundColor: 'var(--system-color)' }"
           unelevated
           text-color="white"
           icon="picture_as_pdf"
@@ -69,7 +69,7 @@ PDF"
         />
         <q-btn
           no-caps
-          color="primary"
+          :style="{ backgroundColor: 'var(--system-color)' }"
           unelevated
           text-color="white"
           icon="share"
@@ -78,7 +78,7 @@ PDF"
         />
         <q-btn
           no-caps
-          color="primary"
+          :style="{ backgroundColor: 'var(--system-color)' }"
           unelevated
           text-color="white"
           icon="medical_information"
@@ -87,7 +87,7 @@ PDF"
         />
         <q-btn
           no-caps
-          color="primary"
+          :style="{ backgroundColor: 'var(--system-color)' }"
           unelevated
           text-color="white"
           icon="history"

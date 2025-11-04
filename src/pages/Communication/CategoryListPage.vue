@@ -2,8 +2,13 @@
   <q-page padding class="bg-grey-2">
     <div class="row items-center justify-between q-mb-md">
       <q-btn flat round dense icon="arrow_back" @click="$router.back()" />
-      <div class="text-h6 text-primary">Categorias</div>
-      <q-btn color="primary" icon="add" label="Nova Categoria" @click="showCreate = true" />
+      <div class="text-h6">Categorias</div>
+      <q-btn
+        :style="{ backgroundColor: 'var(--system-color)' }"
+        icon="add"
+        label="Nova Categoria"
+        @click="showCreate = true"
+      />
     </div>
 
     <!-- Lista de categorias -->
@@ -29,7 +34,7 @@
     <!-- Diálogo de criação -->
     <q-dialog v-model="showCreate" persistent>
       <q-card style="min-width: 350px" class="q-pa-md">
-        <div class="text-h6 text-primary q-mb-md">Nova Categoria</div>
+        <div class="text-h6 q-mb-md">Nova Categoria</div>
 
         <q-input
           v-model="newCategory.name"
@@ -60,7 +65,12 @@
 
         <div class="row justify-end q-gutter-sm">
           <q-btn flat label="Cancelar" color="negative" v-close-popup />
-          <q-btn unelevated label="Salvar" color="primary" @click="createCategory" />
+          <q-btn
+            unelevated
+            label="Salvar"
+            :style="{ backgroundColor: 'var(--system-color)' }"
+            @click="createCategory"
+          />
         </div>
       </q-card>
     </q-dialog>

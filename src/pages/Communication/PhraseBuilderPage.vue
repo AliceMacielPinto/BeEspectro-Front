@@ -22,7 +22,12 @@
       </div>
 
       <div class="row q-gutter-sm justify-end">
-        <q-btn color="primary" icon="volume_up" label="Ouvir" @click="speakPhrase" />
+        <q-btn
+          :style="{ backgroundColor: 'var(--system-color)' }"
+          icon="volume_up"
+          label="Ouvir"
+          @click="speakPhrase"
+        />
         <q-btn color="negative" icon="refresh" label="Limpar" @click="clearPhrase" />
         <q-btn color="accent" icon="star" label="Favoritar" @click="saveFavorite" />
       </div>
@@ -63,7 +68,11 @@
           />
         </div>
         <div class="col-auto">
-          <q-btn color="primary" label="Adicionar" @click="addManualWord" />
+          <q-btn
+            :style="{ backgroundColor: 'var(--system-color)' }"
+            label="Adicionar"
+            @click="addManualWord"
+          />
         </div>
       </div>
     </div>

@@ -1,6 +1,10 @@
 <template>
   <q-layout view="lHh Lpr lFf">
-    <q-header v-if="showHeader" class="bg-primary text-white">
+    <q-header
+      v-if="showHeader"
+      class="text-white"
+      :style="{ backgroundColor: 'var(--system-color)' }"
+    >
       <q-toolbar>
         <!-- Botão menu à esquerda -->
         <q-btn flat dense round icon="menu" @click="toggleLeftDrawer" />
@@ -67,7 +71,7 @@
           </q-item-section>
           <q-item-section>Acolhimento</q-item-section>
         </q-item>
-        <q-item clickable v-ripple to="/">
+        <q-item clickable v-ripple to="/forum">
           <q-item-section avatar>
             <q-icon name="diversity_1" />
           </q-item-section>
@@ -85,13 +89,13 @@
           </q-item-section>
           <q-item-section>Educação</q-item-section>
         </q-item>
-        <q-item clickable v-ripple to="/">
+        <q-item clickable v-ripple to="/diario">
           <q-item-section avatar>
             <q-icon name="event_available" />
           </q-item-section>
           <q-item-section>Diário</q-item-section>
         </q-item>
-        <q-item clickable v-ripple to="/">
+        <q-item clickable v-ripple to="/pre-diagnostico">
           <q-item-section avatar>
             <q-icon name="assignment" />
           </q-item-section>
@@ -166,8 +170,4 @@ export default {
 }
 </script>
 
-<style>
-.bg-primary {
-  background-color: #4095c6 !important;
-}
-</style>
+<style></style>

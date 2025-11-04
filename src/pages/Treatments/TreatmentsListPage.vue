@@ -6,13 +6,17 @@
         <q-btn flat round dense icon="arrow_back" @click="$router.back()" />
         <div class="text-h7 q-ml-sm">TRATAMENTOS</div>
       </div>
-      <q-btn color="primary" label="Novo Tratamento" @click="novoTratamento" />
+      <q-btn
+        :style="{ backgroundColor: 'var(--system-color)' }"
+        label="Novo Tratamento"
+        @click="novoTratamento"
+      />
     </div>
 
     <div class="row q-mb-md q-gutter-sm">
       <q-btn
         :flat="currentTab !== 'all'"
-        color="primary"
+        :style="{ backgroundColor: 'var(--system-color)' }"
         label="Todos os tratamentos"
         @click="carregarTodos"
       />
@@ -20,7 +24,7 @@
 
     <!-- Lista de tratamentos -->
     <div v-if="loading" class="text-center q-my-lg">
-      <q-spinner color="primary" size="40px" />
+      <q-spinner :style="{ backgroundColor: 'var(--system-color)' }" size="40px" />
     </div>
 
     <div v-else>

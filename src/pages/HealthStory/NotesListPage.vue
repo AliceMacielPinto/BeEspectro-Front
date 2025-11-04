@@ -4,7 +4,11 @@
     <div class="row items-center justify-between q-mb-md">
       <q-btn flat round dense icon="arrow_back" @click="$router.back()" />
       <div class="text-h6">Anotações</div>
-      <q-btn color="primary" label="Adicionar" @click="adicionarAnotacao" />
+      <q-btn
+        :style="{ backgroundColor: 'var(--system-color)' }"
+        label="Adicionar"
+        @click="adicionarAnotacao"
+      />
     </div>
 
     <!-- Lista de anotações -->

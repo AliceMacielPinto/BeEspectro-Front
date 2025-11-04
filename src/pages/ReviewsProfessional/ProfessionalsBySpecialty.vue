@@ -11,7 +11,7 @@
     />
 
     <!-- Título -->
-    <h5 class="text-primary text-bold">PROFISSIONAIS</h5>
+    <h5 class="text-bold">PROFISSIONAIS</h5>
 
     <!-- Campo de Busca -->
     <q-input
@@ -87,8 +87,7 @@
             <!-- Botão Avaliar -->
             <q-btn
               label="Avaliar"
-              color="white"
-              text-color="primary"
+              color="black"
               rounded
               unelevated
               class="q-mt-md q-mb-md q-px-md"

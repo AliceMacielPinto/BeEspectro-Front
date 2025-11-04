@@ -34,7 +34,7 @@
       <div class="row q-col-gutter-md q-mt-xl justify-center">
         <div class="col-6">
           <q-card
-            class="bg-primary text-white cursor-pointer flex flex-center q-pa-lg"
+            class="text-white cursor-pointer flex flex-center q-pa-lg"
             flat
             bordered
             style="
@@ -43,6 +43,7 @@
               font-family: 'Arial Rounded MT Bold', sans-serif;
               font-weight: bold;
             "
+            :style="{ backgroundColor: 'var(--system-color)' }"
             @click="$router.push('/lembretes')"
           >
             LEMBRETES
@@ -50,7 +51,7 @@
         </div>
         <div class="col-6">
           <q-card
-            class="bg-primary text-white cursor-pointer flex flex-center q-pa-lg"
+            class="text-white cursor-pointer flex flex-center q-pa-lg"
             flat
             bordered
             style="
@@ -59,6 +60,7 @@
               font-family: 'Arial Rounded MT Bold', sans-serif;
               font-weight: bold;
             "
+            :style="{ backgroundColor: 'var(--system-color)' }"
             @click="$router.push('/rotinas')"
           >
             ROTINAS
@@ -67,7 +69,7 @@
 
         <div class="col-12">
           <q-card
-            class="bg-primary text-white cursor-pointer flex flex-center q-pa-lg q-mt-md"
+            class="text-white cursor-pointer flex flex-center q-pa-lg q-mt-md"
             flat
             bordered
             style="
@@ -76,6 +78,7 @@
               font-family: 'Arial Rounded MT Bold', sans-serif;
               font-weight: bold;
             "
+            :style="{ backgroundColor: 'var(--system-color)' }"
             @click="$router.push('/assistente-virtual')"
           >
             CONVERSA COM A IA

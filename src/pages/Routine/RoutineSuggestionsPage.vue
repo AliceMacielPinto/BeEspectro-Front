@@ -16,13 +16,13 @@
       <div>
         <q-btn
           label="Minhas Rotinas"
-          color="primary"
+          :style="{ backgroundColor: 'var(--system-color)' }"
           class="q-mr-sm text-white"
           @click="$router.push('/rotinas/lista')"
         />
         <q-btn
           label="Nova Rotina"
-          color="primary"
+          :style="{ backgroundColor: 'var(--system-color)' }"
           class="text-white"
           @click="$router.push('/novaRotina')"
         />
@@ -37,7 +37,8 @@
       <!-- Autocuidado -->
       <div class="col-12 col-md-6">
         <q-card
-          class="bg-primary text-white cursor-pointer q-pa-xl flex flex-center"
+          class="text-white cursor-pointer q-pa-xl flex flex-center"
+          :style="{ backgroundColor: 'var(--system-color)' }"
           @click="$router.push('/rotinas/sugestao/autocuidado')"
         >
           <q-icon name="self_improvement" size="64px" class="q-mr-md" />
@@ -48,7 +49,8 @@
       <!-- Atividades Calmas -->
       <div class="col-12 col-md-6">
         <q-card
-          class="bg-primary text-white cursor-pointer q-pa-xl flex flex-center"
+          class="text-white cursor-pointer q-pa-xl flex flex-center"
+          :style="{ backgroundColor: 'var(--system-color)' }"
           @click="$router.push('/rotinas/sugestao/calmas')"
         >
           <q-icon name="spa" size="64px" class="q-mr-md" />
@@ -59,7 +61,8 @@
       <!-- Socialização -->
       <div class="col-12 col-md-6">
         <q-card
-          class="bg-primary text-white cursor-pointer q-pa-xl flex flex-center"
+          class="text-white cursor-pointer q-pa-xl flex flex-center"
+          :style="{ backgroundColor: 'var(--system-color)' }"
           @click="$router.push('/rotinas/sugestao/socializacao')"
         >
           <q-icon name="groups" size="64px" class="q-mr-md" />
@@ -70,7 +73,8 @@
       <!-- Atividades Físicas -->
       <div class="col-12 col-md-6">
         <q-card
-          class="bg-primary text-white cursor-pointer q-pa-xl flex flex-center"
+          class="text-white cursor-pointer q-pa-xl flex flex-center"
+          :style="{ backgroundColor: 'var(--system-color)' }"
           @click="$router.push('/rotinas/sugestao/fisicas')"
         >
           <q-icon name="fitness_center" size="64px" class="q-mr-md" />

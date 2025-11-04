@@ -11,7 +11,6 @@
       icon="arrow_back"
       label="Voltar"
       no-caps
-      class="q-mb-md"
       @click="router.push('/education/menu')"
     />
 
@@ -20,7 +19,7 @@
 �
  Cabeçalho -->
     <div class="row items-center justify-between q-mb-md header-container">
-      <h5 class="text-primary text-bold">Meus Certificados</h5>
+      <h5 class="text-bold">Meus Certificados</h5>
 
       <!--
 �
@@ -78,7 +77,7 @@
  Ações -->
           <div class="row q-gutter-sm">
             <q-btn
-              color="primary"
+              :style="{ backgroundColor: 'var(--system-color)' }"
               label="Abrir"
               no-caps
               unelevated
@@ -87,7 +86,7 @@
               @click="openCertificate(c.url)"
             />
             <q-btn
-              color="primary"
+              :style="{ backgroundColor: 'var(--system-color)' }"
               label="Baixar"
               no-caps
               unelevated

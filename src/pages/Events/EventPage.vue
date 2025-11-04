@@ -8,7 +8,7 @@
 
     <!-- Loader -->
     <div v-if="loading" class="text-center q-my-lg">
-      <q-spinner color="primary" size="40px" />
+      <q-spinner :style="{ backgroundColor: 'var(--system-color)' }" size="40px" />
     </div>
 
     <!-- Conteúdo do evento -->
@@ -27,11 +27,21 @@
           <!-- Local e Data -->
           <div class="row q-col-gutter-md q-mb-md">
             <div class="col-12 col-md-6">
-              <q-icon name="place" color="primary" size="20px" class="q-mr-sm" />
+              <q-icon
+                name="place"
+                :style="{ backgroundColor: 'var(--system-color)' }"
+                size="20px"
+                class="q-mr-sm"
+              />
               <span class="text-body1">{{ evento.localization }}</span>
             </div>
             <div class="col-12 col-md-6">
-              <q-icon name="event" color="primary" size="20px" class="q-mr-sm" />
+              <q-icon
+                name="event"
+                :style="{ backgroundColor: 'var(--system-color)' }"
+                size="20px"
+                class="q-mr-sm"
+              />
               <span class="text-body1">
                 {{ formatarData(evento.startDate) }} - {{ formatarData(evento.endDate) }}
               </span>

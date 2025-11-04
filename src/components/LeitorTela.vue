@@ -6,11 +6,11 @@
     <!-- Botão principal: iniciar leitura -->
     <q-btn
       fab
-      color="primary"
       icon="volume_up"
       @click="lerPagina"
       title="Ler conteúdo da tela"
       class="q-mb-sm"
+      :style="{ backgroundColor: 'var(--system-color)' }"
     />
 
     <!-- Pausar -->

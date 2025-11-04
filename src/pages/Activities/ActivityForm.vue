@@ -13,7 +13,7 @@
     />
 
     <!-- Título -->
-    <h5 class="text-primary text-bold q-mb-lg">
+    <h5 class="text-bold q-mb-lg">
       {{ isEdit ? 'Editar Atividade' : 'Nova Atividade' }}
     </h5>
 
@@ -127,7 +127,7 @@
         <q-btn label="Cancelar" color="grey" flat @click="router.push('/activities')" />
         <q-btn
           label="Salvar"
-          color="primary"
+          :style="{ backgroundColor: 'var(--system-color)' }"
           type="submit"
           class="q-px-md q-py-sm"
           style="border-radius: 20px"

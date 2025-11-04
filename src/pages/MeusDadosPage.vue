@@ -73,7 +73,25 @@
                 </q-item-section>
               </q-item>
 
-              <q-btn label="Salvar" color="primary" class="q-mt-md" @click="updateUser" />
+              <q-item>
+                <q-item-section>
+                  <span><strong>Cor do sistema:</strong></span>
+
+                  <q-color
+                    v-model="user.color"
+                    format-model="hex"
+                    default-view="palette"
+                    class="q-mt-sm"
+                  />
+                </q-item-section>
+              </q-item>
+
+              <q-btn
+                label="Salvar"
+                :style="{ backgroundColor: 'var(--system-color)' }"
+                class="q-mt-md"
+                @click="updateUser"
+              />
             </q-list>
           </div>
         </q-card>
@@ -98,6 +116,7 @@ const user = ref({
   phoneNumber: '',
   legalGuardian: '',
   photo: null,
+  color: '#4095c6',
 })
 
 const circleUsers = ref([]) // Lista do círculo para o select
@@ -184,6 +203,8 @@ const updateUser = async () => {
         ? new Date(user.value.dateOfBirth.split('/').reverse().join('-')).toISOString()
         : null,
     }
+    localStorage.setItem('systemColor', user.value.color)
+
     await BeEspectroService.updateUser(user.value.email, userData)
 
     $q.notify({ type: 'positive', message: 'Dados atualizados com sucesso!' })
@@ -207,7 +228,7 @@ onMounted(async () => {
 
 <style scoped>
 .top-section {
-  background-color: #4095c6;
+  background-color: var(--system-color);
   height: 25vh;
   border-bottom-left-radius: 40px;
   border-bottom-right-radius: 40px;
@@ -292,7 +313,7 @@ onMounted(async () => {
 }
 
 .q-item-section.avatar .q-icon {
-  color: #4095c6;
+  color: var(--system-color);
   font-size: 20px;
 }
 

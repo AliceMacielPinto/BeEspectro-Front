@@ -3,7 +3,8 @@ import axios from 'axios'
 class ForumService {
   constructor() {
     this.api = axios.create({
-      baseURL: 'https://beespectro-h6bpbyhah3g3dzhs.brazilsouth-01.azurewebsites.net/api/forum',
+      baseURL: 'https://beespectro2-amdcc5aba2fqaban.canadacentral-01.azurewebsites.net/api/forum',
+      //'https://beespectro-h6bpbyhah3g3dzhs.brazilsouth-01.azurewebsites.net/api/forum',
       headers: {
         'Content-Type': 'application/json',
       },

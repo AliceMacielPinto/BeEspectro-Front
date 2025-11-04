@@ -6,12 +6,16 @@
         <q-btn flat round dense icon="arrow_back" @click="$router.push('/assistente')" />
         <div class="text-h7 q-ml-sm">LEMBRETES</div>
       </div>
-      <q-btn color="primary" label="Novo Lembrete" @click="novoLembrete" />
+      <q-btn
+        :style="{ backgroundColor: 'var(--system-color)' }"
+        label="Novo Lembrete"
+        @click="novoLembrete"
+      />
     </div>
 
     <!-- Lista de lembretes -->
     <div v-if="loading" class="text-center q-my-lg">
-      <q-spinner color="primary" size="40px" />
+      <q-spinner :style="{ backgroundColor: 'var(--system-color)' }" size="40px" />
     </div>
 
     <div v-else>
@@ -37,7 +41,7 @@
           <div class="row items-center">
             <q-toggle
               v-model="lembrete.active"
-              color="primary"
+              :style="{ backgroundColor: 'var(--system-color)' }"
               @update:model-value="atualizarStatus(lembrete)"
             />
             <q-btn

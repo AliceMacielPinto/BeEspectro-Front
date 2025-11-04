@@ -12,9 +12,10 @@
         <!-- Pesquisas -->
         <div class="col-12">
           <q-card
-            class="blog-card bg-primary text-white"
+            class="blog-card text-white"
             clickable
             flat
+            :style="{ backgroundColor: 'var(--system-color)' }"
             @click="goTo('/pesquisas')"
           >
             <div class="text-h6 text-center">PESQUISAS</div>
@@ -23,12 +24,24 @@
 
         <!-- Eventos / Notícias -->
         <div class="col-6">
-          <q-card class="blog-card bg-primary text-white" clickable flat @click="goTo('/eventos')">
+          <q-card
+            class="blog-card text-white"
+            clickable
+            flat
+            :style="{ backgroundColor: 'var(--system-color)' }"
+            @click="goTo('/eventos')"
+          >
             <div class="text-h6 text-center">EVENTOS</div>
           </q-card>
         </div>
         <div class="col-6">
-          <q-card class="blog-card bg-primary text-white" clickable flat @click="goTo('/noticias')">
+          <q-card
+            class="blog-card text-white"
+            clickable
+            flat
+            :style="{ backgroundColor: 'var(--system-color)' }"
+            @click="goTo('/noticias')"
+          >
             <div class="text-h6 text-center">NOTÍCIAS</div>
           </q-card>
         </div>
@@ -36,9 +49,10 @@
         <!-- Novidades / Tratamentos -->
         <div class="col-6">
           <q-card
-            class="blog-card bg-primary text-white"
+            class="blog-card text-white"
             clickable
             flat
+            :style="{ backgroundColor: 'var(--system-color)' }"
             @click="goTo('/informativos')"
           >
             <div class="text-h6 text-center">INFORMATIVOS</div>
@@ -46,9 +60,10 @@
         </div>
         <div class="col-6">
           <q-card
-            class="blog-card bg-primary text-white"
+            class="blog-card text-white"
             clickable
             flat
+            :style="{ backgroundColor: 'var(--system-color)' }"
             @click="goTo('/tratamentos')"
           >
             <div class="text-h6 text-center">TRATAMENTOS</div>

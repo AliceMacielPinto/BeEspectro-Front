@@ -10,7 +10,11 @@
     <div class="row items-center justify-between q-mb-md">
       <div class="row items-center">
         <q-btn flat dense icon="chevron_left" @click="prevPeriod" />
-        <q-badge color="primary" class="text-subtitle1 q-pa-sm">{{ periodLabel }}</q-badge>
+        <q-badge
+          :style="{ backgroundColor: 'var(--system-color)' }"
+          class="text-subtitle1 q-pa-sm"
+          >{{ periodLabel }}</q-badge
+        >
         <q-btn flat dense icon="chevron_right" @click="nextPeriod" />
       </div>
 
@@ -108,7 +112,14 @@
           <q-icon name="event" size="32px" color="primary" />
           <div class="text-h6 text-primary q-ml-sm">Detalhes do Evento</div>
           <q-space />
-          <q-btn dense flat round icon="close" color="primary" v-close-popup />
+          <q-btn
+            dense
+            flat
+            round
+            icon="close"
+            :style="{ backgroundColor: 'var(--system-color)' }"
+            v-close-popup
+          />
         </q-card-section>
 
         <!-- Corpo -->
@@ -172,7 +183,12 @@
 
         <!-- Rodapé -->
         <q-card-actions align="right" class="q-pt-none">
-          <q-btn label="Fechar" color="primary" rounded v-close-popup />
+          <q-btn
+            label="Fechar"
+            :style="{ backgroundColor: 'var(--system-color)' }"
+            rounded
+            v-close-popup
+          />
         </q-card-actions>
       </q-card>
     </q-dialog>
@@ -181,7 +197,7 @@
     <div class="row justify-center q-mb-lg">
       <q-btn
         label="Adicionar Evento"
-        color="primary"
+        :style="{ backgroundColor: 'var(--system-color)' }"
         rounded
         @click="$router.push('/eventoCalendario')"
       />

@@ -1,6 +1,6 @@
 <template>
   <q-page padding class="bg-grey-2">
-    <div class="text-h6 text-primary q-mb-md">✏️ Criar História de Emoções</div>
+    <div class="text-h6 q-mb-md">Criar História de Emoções</div>
 
     <q-input filled v-model="story.title" label="Título da História" class="q-mb-md" />
     <q-input filled v-model="story.description" label="Descrição" class="q-mb-md" />
@@ -44,11 +44,23 @@
           />
         </div>
 
-        <q-btn flat icon="add" color="primary" label="Adicionar Opção" @click="addChoice(scene)" />
+        <q-btn
+          flat
+          icon="add"
+          :style="{ backgroundColor: 'var(--system-color)' }"
+          label="Adicionar Opção"
+          @click="addChoice(scene)"
+        />
         <q-separator spaced />
       </div>
 
-      <q-btn flat icon="add_circle" color="primary" label="Adicionar Cena" @click="addScene" />
+      <q-btn
+        flat
+        icon="add_circle"
+        :style="{ backgroundColor: 'var(--system-color)' }"
+        label="Adicionar Cena"
+        @click="addScene"
+      />
     </div>
 
     <q-btn color="positive" label="Salvar História" @click="salvarHistoria" />

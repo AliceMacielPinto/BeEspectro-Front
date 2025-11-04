@@ -26,7 +26,7 @@
       <div class="row q-gutter-sm q-mt-md">
         <q-btn
           label="Editar"
-          color="primary"
+          :style="{ backgroundColor: 'var(--system-color)' }"
           @click="$router.push(`/editarRotina/${routine.id}`)"
         />
         <q-btn label="Excluir" color="negative" @click="deleteRoutine" />
@@ -34,7 +34,7 @@
     </div>
 
     <div v-else class="text-center q-pa-md">
-      <q-spinner color="primary" size="40px" />
+      <q-spinner :style="{ backgroundColor: 'var(--system-color)' }" size="40px" />
       <div class="q-mt-md">Carregando rotina...</div>
     </div>
   </q-page>

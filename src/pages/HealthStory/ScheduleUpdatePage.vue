@@ -3,7 +3,7 @@
     <!-- Header -->
     <div class="row items-center q-mb-md">
       <q-btn flat round dense icon="arrow_back" @click="$router.back()" />
-      <div class="text-h7 q-ml-sm text-primary">Detalhes da Consulta</div>
+      <div class="text-h7 q-ml-sm">Detalhes da Consulta</div>
     </div>
 
     <div v-if="loading" class="text-center q-my-lg">
@@ -65,7 +65,7 @@
       <q-btn
         v-if="isMedico"
         label="Salvar"
-        color="primary"
+        :style="{ backgroundColor: 'var(--system-color)' }"
         class="full-width"
         :loading="salvando"
         @click="atualizarStatus"

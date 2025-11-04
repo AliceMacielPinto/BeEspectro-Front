@@ -42,7 +42,11 @@
     <div v-else-if="finished" class="text-center end-screen">
       <div class="text-h5 text-positive q-mb-sm">🎉 Fim da História!</div>
       <div class="text-subtitle2 text-grey q-mb-lg">Você concluiu a história de emoções.</div>
-      <q-btn color="primary" label="Voltar às Histórias" @click="voltar" />
+      <q-btn
+        :style="{ backgroundColor: 'var(--system-color)' }"
+        label="Voltar às Histórias"
+        @click="voltar"
+      />
     </div>
 
     <q-inner-loading :showing="loading" />

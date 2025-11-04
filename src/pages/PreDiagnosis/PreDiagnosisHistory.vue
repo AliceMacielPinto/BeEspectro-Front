@@ -12,7 +12,7 @@
       @click="$router.push({ name: 'pre-intro' })"
     />
 
-    <h6 class="text-primary text-bold q-mb-md">Histórico de Pré-Diagnóstico</h6>
+    <h6 class="text-bold q-mb-md">Histórico de Pré-Diagnóstico</h6>
 
     <q-card flat bordered class="q-pa-md">
       <q-table

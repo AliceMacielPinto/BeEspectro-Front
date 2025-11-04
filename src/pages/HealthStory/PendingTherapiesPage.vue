@@ -13,7 +13,7 @@
     />
 
     <!-- Título -->
-    <h5 class="text-primary text-bold q-mb-md">Terapias Pendentes</h5>
+    <h5 class="text-bold q-mb-md">Terapias Pendentes</h5>
 
     <!-- Lista -->
     <div v-if="therapies.length > 0">
@@ -72,7 +72,7 @@
           <q-btn
             dense
             flat
-            color="primary"
+            :style="{ backgroundColor: 'var(--system-color)' }"
             icon="edit"
             label="Editar"
             @click="$router.push(`/health-history/edit-therapy/${t.healthTherapyId}`)"

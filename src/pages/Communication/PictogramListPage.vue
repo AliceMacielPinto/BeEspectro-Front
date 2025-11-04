@@ -3,7 +3,12 @@
     <div class="row items-center justify-between q-mb-md">
       <q-btn flat round dense icon="arrow_back" @click="$router.back()" />
       <div class="text-h6 text-primary">Pictogramas</div>
-      <q-btn color="primary" icon="add" label="Novo Pictograma" @click="showCreate = true" />
+      <q-btn
+        :style="{ backgroundColor: 'var(--system-color)' }"
+        icon="add"
+        label="Novo Pictograma"
+        @click="showCreate = true"
+      />
     </div>
 
     <!-- Lista de pictogramas -->
@@ -73,7 +78,12 @@
 
         <div class="row justify-end q-gutter-sm">
           <q-btn flat label="Cancelar" color="negative" v-close-popup />
-          <q-btn unelevated label="Salvar" color="primary" @click="createPictogram" />
+          <q-btn
+            unelevated
+            label="Salvar"
+            :style="{ backgroundColor: 'var(--system-color)' }"
+            @click="createPictogram"
+          />
         </div>
       </q-card>
     </q-dialog>

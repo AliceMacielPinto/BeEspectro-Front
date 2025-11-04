@@ -6,7 +6,11 @@
         <q-btn flat round dense icon="arrow_back" @click="$router.back()" />
         <div class="text-h7 q-ml-sm">Exames</div>
       </div>
-      <q-btn color="primary" label="Adicionar exame" @click="novoExame" />
+      <q-btn
+        :style="{ backgroundColor: 'var(--system-color)' }"
+        label="Adicionar exame"
+        @click="novoExame"
+      />
     </div>
 
     <!-- Campo de busca -->
@@ -24,7 +28,7 @@
 
     <!-- Lista de exames -->
     <div v-if="loading" class="text-center q-my-lg">
-      <q-spinner color="primary" size="40px" />
+      <q-spinner :style="{ backgroundColor: 'var(--system-color)' }" size="40px" />
     </div>
 
     <div v-else>
@@ -42,7 +46,7 @@
         >
           <!-- Badge -->
           <q-badge
-            color="primary"
+            :style="{ backgroundColor: 'var(--system-color)' }"
             text-color="white"
             class="q-mb-sm type-badge"
             :label="exame.typeOfFile || 'INFO'"

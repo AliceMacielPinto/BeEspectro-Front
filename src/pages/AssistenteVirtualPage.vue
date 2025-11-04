@@ -2,7 +2,7 @@
   <q-page class="q-pa-md bg-grey-2 flex column">
     <div class="row items-center justify-start q-mb-md">
       <q-btn flat round dense icon="arrow_back" @click="$router.back()" />
-      <div class="text-h6 text-primary q-ml-sm">Assistente Virtual</div>
+      <div class="text-h6 q-ml-sm">Assistente Virtual</div>
     </div>
 
     <!-- Área de mensagens -->
@@ -38,7 +38,7 @@
       <div class="col-auto">
         <q-btn
           icon="send"
-          color="primary"
+          :style="{ backgroundColor: 'var(--system-color)' }"
           round
           dense
           @click="sendMessage"

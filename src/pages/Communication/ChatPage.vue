@@ -22,7 +22,13 @@
 
     <div class="row q-mt-md items-center">
       <q-input v-model="newMessage" label="Digite ou monte sua mensagem" outlined class="col" />
-      <q-btn flat icon="send" color="primary" @click="sendMessage" class="q-ml-sm" />
+      <q-btn
+        flat
+        icon="send"
+        :style="{ backgroundColor: 'var(--system-color)' }"
+        @click="sendMessage"
+        class="q-ml-sm"
+      />
     </div>
   </q-page>
 </template>

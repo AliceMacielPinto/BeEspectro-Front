@@ -99,7 +99,7 @@
         <q-card-actions align="right" class="q-gutter-sm">
           <q-btn
             flat
-            color="primary"
+            :style="{ backgroundColor: 'var(--system-color)' }"
             icon="edit"
             label="EDITAR"
             no-caps

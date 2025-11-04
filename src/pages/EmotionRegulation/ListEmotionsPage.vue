@@ -3,7 +3,7 @@
     <!-- Header -->
     <div class="row items-center q-mb-md">
       <q-btn flat round dense icon="arrow_back" @click="$router.back()" />
-      <div class="text-h6 q-ml-sm text-primary">REGULAÇÃO EMOCIONAL</div>
+      <div class="text-h6 q-ml-sm">REGULAÇÃO EMOCIONAL</div>
     </div>
 
     <!-- Lista de Emojis (sempre visível) -->
@@ -76,7 +76,7 @@
           <div class="row justify-center q-mt-lg">
             <q-btn
               label="Voltar"
-              color="primary"
+              :style="{ backgroundColor: 'var(--system-color)' }"
               rounded
               unelevated
               class="q-px-xl"

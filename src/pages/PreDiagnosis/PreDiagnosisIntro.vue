@@ -60,7 +60,7 @@
           <!-- Ver histórico (primeiro) -->
           <div class="col-12 col-sm-auto">
             <q-btn
-              color="primary"
+              :style="{ backgroundColor: 'var(--system-color)' }"
               unelevated
               text-color="white"
               no-caps
@@ -74,7 +74,7 @@
           <!-- Continuar (depois) -->
           <div class="col-12 col-sm-auto">
             <q-btn
-              color="primary"
+              :style="{ backgroundColor: 'var(--system-color)' }"
               unelevated
               text-color="white"
               no-caps

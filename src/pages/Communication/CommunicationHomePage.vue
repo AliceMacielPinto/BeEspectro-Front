@@ -3,7 +3,7 @@
     <!-- Cabeçalho -->
     <div class="row items-center q-mb-lg">
       <q-btn flat round dense icon="arrow_back" @click="$router.back()" />
-      <div class="text-h6 text-primary q-ml-md">Modo de Comunicação</div>
+      <div class="text-h6 q-ml-md">Modo de Comunicação</div>
     </div>
 
     <!-- Cards de funcionalidades -->

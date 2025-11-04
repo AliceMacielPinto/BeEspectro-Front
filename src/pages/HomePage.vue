@@ -13,10 +13,11 @@
           class="full-width"
         >
           <q-card
-            class="bg-primary text-white cursor-pointer text-center q-pa-lg fit flex flex-center column"
+            class="text-white cursor-pointer text-center q-pa-lg fit flex flex-center column"
             flat
             bordered
             v-ripple
+            :style="{ backgroundColor: 'var(--system-color)' }"
           >
             <q-icon :name="item.icon" size="48px" />
             <div class="text-subtitle1 q-mt-sm">{{ item.label }}</div>
@@ -37,9 +38,10 @@
         <!-- Quando não tiver rota definida -->
         <q-card
           v-else
-          class="bg-primary text-white text-center q-pa-lg fit flex flex-center column opacity-70"
+          class="text-white text-center q-pa-lg fit flex flex-center column opacity-70"
           flat
           bordered
+          :style="{ backgroundColor: 'var(--system-color)' }"
         >
           <q-icon :name="item.icon" size="48px" />
           <div class="text-subtitle1 q-mt-sm">{{ item.label }}</div>
@@ -69,8 +71,6 @@ export default {
         { icon: 'menu_book', label: 'EDUCAÇÃO', route: '/education/menu' },
         { icon: 'event_available', label: 'DIÁRIO', route: '/diario' },
         { icon: 'assignment', label: 'PRÉ-DIAGNÓSTICO', route: '/pre-diagnostico' },
-        { icon: 'event_available', label: 'DIÁRIO', route: '/diario' },
-        { icon: 'assignment', label: 'PRÉ-DIAGNÓSTICO' },
         {
           icon: 'theater_comedy',
           label: 'ESTRATÉGIAS EMOCIONAIS',

@@ -584,6 +584,11 @@ const routes = [
         name: 'criarMeta',
         component: () => import('src/pages/Daily/NewGoal.vue'),
       },
+      {
+        path: '/moderation',
+        component: () => import('src/pages/ModerationPage.vue'),
+        meta: { requiresAuth: true, requiresAdmin: true },
+      },
     ],
   },
 

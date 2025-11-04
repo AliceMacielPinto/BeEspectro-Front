@@ -11,7 +11,6 @@
       icon="arrow_back"
       label="Voltar"
       no-caps
-      class="q-mb-md"
       @click="router.push('/education/menu')"
     />
 
@@ -20,7 +19,7 @@
 �
  Cabeçalho -->
     <div class="row items-center justify-between q-mb-md header-container">
-      <h5 class="text-primary text-bold">{{ pageTitle }}</h5>
+      <h5 class="text-bold">{{ pageTitle }}</h5>
 
       <q-input
         v-model="search"
@@ -92,7 +91,7 @@
             <div class="text-caption text-grey">Emitido em: {{ formatDate(cert.createdAt) }}</div>
           </div>
           <q-btn
-            color="primary"
+            :style="{ backgroundColor: 'var(--system-color)' }"
             label="Abrir"
             no-caps
             rounded

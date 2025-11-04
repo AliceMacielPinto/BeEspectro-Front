@@ -11,7 +11,6 @@
       icon="arrow_back"
       label="Voltar"
       no-caps
-      class="q-mb-md"
       @click="router.push('/education/menu')"
     />
 
@@ -20,7 +19,7 @@
 �
  Cabeçalho -->
     <div class="row items-center justify-between q-mb-md header-container">
-      <h5 class="text-primary text-bold">MODERAÇÃO DE CONTEÚDOS</h5>
+      <h5 class="text-bold">MODERAÇÃO DE CONTEÚDOS</h5>
 
       <!--
 �

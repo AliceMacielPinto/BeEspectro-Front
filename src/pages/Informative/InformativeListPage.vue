@@ -6,7 +6,11 @@
         <q-btn flat round dense icon="arrow_back" @click="$router.back()" />
         <div class="text-h7 q-ml-sm">INFORMATIVOS</div>
       </div>
-      <q-btn color="primary" label="Novo Informativo" @click="novoInformativo" />
+      <q-btn
+        :style="{ backgroundColor: 'var(--system-color)' }"
+        label="Novo Informativo"
+        @click="novoInformativo"
+      />
     </div>
 
     <!-- Campo de busca -->
@@ -26,20 +30,20 @@
     <div class="row q-mb-md q-gutter-sm">
       <q-btn
         :flat="currentTab !== 'all'"
-        color="primary"
+        :style="{ backgroundColor: 'var(--system-color)' }"
         label="Todos os informativos"
         @click="carregarTodas"
       />
       <q-btn
         :flat="currentTab !== 'mine'"
-        color="primary"
+        :style="{ backgroundColor: 'var(--system-color)' }"
         label="Meus informativos"
         @click="carregarMinhas"
       />
       <q-btn
         v-if="userType === 5"
         :flat="currentTab !== 'pending'"
-        color="primary"
+        :style="{ backgroundColor: 'var(--system-color)' }"
         label="Aguardando aprovação"
         @click="carregarPendentes"
       />
@@ -47,7 +51,7 @@
 
     <!-- Lista de informativos -->
     <div v-if="loading" class="text-center q-my-lg">
-      <q-spinner color="primary" size="40px" />
+      <q-spinner :style="{ backgroundColor: 'var(--system-color)' }" size="40px" />
     </div>
 
     <div v-else>
@@ -65,7 +69,7 @@
         >
           <!-- Badge -->
           <q-badge
-            color="primary"
+            :style="{ backgroundColor: 'var(--system-color)' }"
             text-color="white"
             class="q-mb-sm type-badge"
             :label="informativo.typeOfFile || 'INFO'"

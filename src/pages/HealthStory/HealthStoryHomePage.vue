@@ -3,7 +3,7 @@
     <!-- Botão Voltar -->
     <div class="row items-center q-mb-md">
       <q-btn flat round dense icon="arrow_back" @click="$router.back()" />
-      <span class="text-primary text-bold text-h6 q-ml-sm">Histórico de saúde</span>
+      <span class="text-bold text-h6 q-ml-sm">Histórico de saúde</span>
     </div>
 
     <!-- Grid de opções -->
@@ -11,10 +11,11 @@
       <div class="col-6 col-sm-4" v-for="item in items" :key="item.label">
         <router-link :to="item.route" style="text-decoration: none" class="full-width">
           <q-card
-            class="bg-primary text-white cursor-pointer text-center q-pa-lg flex flex-center column"
+            class="text-white cursor-pointer text-center q-pa-lg flex flex-center column"
             flat
             bordered
             v-ripple
+            :style="{ backgroundColor: 'var(--system-color)' }"
           >
             <q-icon :name="item.icon" size="48px" />
             <div class="text-subtitle1 q-mt-sm">{{ item.label }}</div>

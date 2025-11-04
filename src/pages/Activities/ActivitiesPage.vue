@@ -8,16 +8,15 @@
       icon="arrow_back"
       label="Voltar"
       no-caps
-      class="q-mb-md"
       @click="router.push('/home')"
     />
 
     <!-- Título e botões -->
     <div class="row items-center justify-between q-mb-md header-container">
-      <h5 class="text-primary text-bold">ATIVIDADES</h5>
+      <h5 class="text-bold">ATIVIDADES</h5>
       <div class="row q-gutter-sm header-buttons">
         <q-btn
-          color="primary"
+          :style="{ backgroundColor: 'var(--system-color)' }"
           label="Adicionar Atividade"
           no-caps
           unelevated
@@ -26,7 +25,7 @@
           @click="router.push('/activities/form')"
         />
         <q-btn
-          color="primary"
+          :style="{ backgroundColor: 'var(--system-color)' }"
           label="Ver Calendário"
           no-caps
           unelevated
@@ -45,7 +44,12 @@
           {{ progress.completedActivities }}/{{ progress.totalActivities }} concluídas
         </span>
       </div>
-      <q-linear-progress :value="progress.percentage / 100" color="primary" rounded size="20px" />
+      <q-linear-progress
+        :value="progress.percentage / 100"
+        :style="{ backgroundColor: 'var(--system-color)' }"
+        rounded
+        size="20px"
+      />
     </div>
 
     <!-- Filtros -->

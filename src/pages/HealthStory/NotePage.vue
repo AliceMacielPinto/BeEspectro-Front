@@ -15,7 +15,13 @@
 
       <!-- Botão salvar -->
       <div class="row justify-center q-mt-lg">
-        <q-btn label="Salvar" color="primary" type="submit" rounded class="q-px-xl" />
+        <q-btn
+          label="Salvar"
+          :style="{ backgroundColor: 'var(--system-color)' }"
+          type="submit"
+          rounded
+          class="q-px-xl"
+        />
       </div>
     </q-form>
   </q-page>

@@ -6,7 +6,11 @@
         <q-btn flat round dense icon="arrow_back" @click="$router.back()" />
         <div class="text-h7 q-ml-sm">Mapa</div>
       </div>
-      <q-btn color="primary" label="Adicionar Lugar" @click="abrirModalAdicionar = true" />
+      <q-btn
+        :style="{ backgroundColor: 'var(--system-color)' }"
+        label="Adicionar Lugar"
+        @click="abrirModalAdicionar = true"
+      />
     </div>
 
     <!-- Mapa -->
@@ -43,7 +47,11 @@
 
         <q-card-actions align="right">
           <q-btn flat label="Cancelar" color="grey" v-close-popup />
-          <q-btn color="primary" label="Salvar" @click="criarLugar" />
+          <q-btn
+            :style="{ backgroundColor: 'var(--system-color)' }"
+            label="Salvar"
+            @click="criarLugar"
+          />
         </q-card-actions>
       </q-card>
     </q-dialog>
@@ -60,7 +68,11 @@
         </q-card-section>
         <q-card-actions align="right">
           <q-btn flat label="Cancelar" color="grey" v-close-popup />
-          <q-btn color="primary" label="Salvar" @click="criarAvaliacao" />
+          <q-btn
+            :style="{ backgroundColor: 'var(--system-color)' }"
+            label="Salvar"
+            @click="criarAvaliacao"
+          />
         </q-card-actions>
       </q-card>
     </q-dialog>

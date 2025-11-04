@@ -3,7 +3,9 @@ import axios from 'axios'
 class CalendarServices {
   constructor() {
     this.api = axios.create({
-      baseURL: 'https://beespectro-h6bpbyhah3g3dzhs.brazilsouth-01.azurewebsites.net/api/Calendar',
+      baseURL:
+        'https://beespectro2-amdcc5aba2fqaban.canadacentral-01.azurewebsites.net/api/Calendar',
+      //'https://beespectro-h6bpbyhah3g3dzhs.brazilsouth-01.azurewebsites.net/api/Calendar',
       headers: {
         'Content-Type': 'application/json',
       },

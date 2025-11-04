@@ -12,7 +12,7 @@
         @click="$router.push({ name: 'pre-intro' })"
       />
       <div class="header-right">
-        <div class="text-primary text-weight-bold">PRÉ-DIAGNÓSTICO</div>
+        <div class="text-weight-bold">PRÉ-DIAGNÓSTICO</div>
         <div class="text-caption">{{ answeredCount }} / {{ total }}</div>
         <q-linear-progress :value="progress" rounded class="q-mt-xs" />
       </div>
@@ -108,7 +108,7 @@
           <q-btn flat no-caps icon="delete_sweep" label="Limpar rascunho" @click="clearDraft" />
           <q-btn outline no-caps icon="save" label="Salvar rascunho" @click="persistDraft" />
           <q-btn
-            color="primary"
+            :style="{ backgroundColor: 'var(--system-color)' }"
             no-caps
             icon-right="send"
             label="Enviar"

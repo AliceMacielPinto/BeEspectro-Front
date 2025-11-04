@@ -29,7 +29,14 @@
       <q-input v-model="noticia.imagemUrl" label="URL da Imagem" outlined />
 
       <div class="row q-gutter-sm">
-        <q-btn label="Salvar" color="primary" rounded unelevated class="text-bold" type="submit" />
+        <q-btn
+          label="Salvar"
+          :style="{ backgroundColor: 'var(--system-color)' }"
+          rounded
+          unelevated
+          class="text-bold"
+          type="submit"
+        />
         <q-btn flat label="Cancelar" color="grey" rounded @click="$router.back()" />
       </div>
     </q-form>

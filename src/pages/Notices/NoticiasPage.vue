@@ -3,10 +3,10 @@
     <!-- Cabeçalho -->
     <div class="row items-center justify-between q-mb-md">
       <q-btn flat round dense icon="arrow_back" @click="$router.back()" />
-      <div class="text-h6 text-primary">NOTÍCIAS</div>
+      <div class="text-h6">NOTÍCIAS</div>
       <q-btn
         label="NOVA NOTÍCIA"
-        color="primary"
+        :style="{ backgroundColor: 'var(--system-color)' }"
         unelevated
         class="text-bold"
         style="min-width: 140px; height: 36px; border-radius: 4px"
@@ -29,12 +29,22 @@
 
     <!-- Filtro de abas -->
     <div class="row q-mb-md q-gutter-sm">
-      <q-btn :flat="currentTab !== 'all'" color="primary" label="Todas" @click="carregarTodas" />
-      <q-btn :flat="currentTab !== 'mine'" color="primary" label="Minhas" @click="carregarMinhas" />
+      <q-btn
+        :flat="currentTab !== 'all'"
+        :style="{ backgroundColor: 'var(--system-color)' }"
+        label="Todas"
+        @click="carregarTodas"
+      />
+      <q-btn
+        :flat="currentTab !== 'mine'"
+        :style="{ backgroundColor: 'var(--system-color)' }"
+        label="Minhas"
+        @click="carregarMinhas"
+      />
       <q-btn
         v-if="userType === 5"
         :flat="currentTab !== 'pending'"
-        color="primary"
+        :style="{ backgroundColor: 'var(--system-color)' }"
         label="Pendentes"
         @click="carregarPendentes"
       />
@@ -42,7 +52,7 @@
 
     <!-- Spinner -->
     <div v-if="loading" class="flex flex-center q-my-lg">
-      <q-spinner-dots color="primary" size="40px" />
+      <q-spinner-dots :style="{ backgroundColor: 'var(--system-color)' }" size="40px" />
     </div>
 
     <!-- Lista -->
@@ -113,7 +123,7 @@
                   round
                   dense
                   icon="edit"
-                  color="primary"
+                  :style="{ backgroundColor: 'var(--system-color)' }"
                   flat
                   @click.stop="editarNoticia(noticia.id)"
                 />
@@ -143,7 +153,12 @@
           <div>Deseja realmente excluir esta notícia?</div>
         </q-card-section>
         <q-card-actions align="right">
-          <q-btn flat label="Cancelar" color="primary" v-close-popup />
+          <q-btn
+            flat
+            label="Cancelar"
+            :style="{ backgroundColor: 'var(--system-color)' }"
+            v-close-popup
+          />
           <q-btn flat label="Excluir" color="negative" @click="excluirNoticia" v-close-popup />
         </q-card-actions>
       </q-card>

@@ -4,7 +4,8 @@ class ActivityService {
   constructor() {
     this.api = axios.create({
       baseURL:
-        'https://beespectro-h6bpbyhah3g3dzhs.brazilsouth-01.azurewebsites.net/api/Activities',
+        'https://beespectro2-amdcc5aba2fqaban.canadacentral-01.azurewebsites.net/api/Activities',
+      // 'https://beespectro-h6bpbyhah3g3dzhs.brazilsouth-01.azurewebsites.net/api/Activities',
       headers: {
         'Content-Type': 'application/json',
       },

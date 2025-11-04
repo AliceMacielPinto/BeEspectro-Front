@@ -10,7 +10,7 @@
       />
     </div>
 
-    <h6 class="text-primary text-bold q-mb-xl">EDITAR TERAPIA</h6>
+    <h6 class="text-bold q-mb-xl">EDITAR TERAPIA</h6>
 
     <q-form @submit.prevent="updateTherapy" class="q-gutter-md">
       <div>
@@ -57,7 +57,7 @@
       <div class="row justify-end">
         <q-btn
           label="Salvar alterações"
-          color="primary"
+          :style="{ backgroundColor: 'var(--system-color)' }"
           type="submit"
           class="q-px-lg"
           style="border-radius: 20px"

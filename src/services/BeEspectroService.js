@@ -4,7 +4,8 @@ class BeEspectroService {
   constructor() {
     this.api = axios.create({
       baseURL:
-        'https://beespectro-h6bpbyhah3g3dzhs.brazilsouth-01.azurewebsites.net/api/beEspectro',
+        'https://beespectro2-amdcc5aba2fqaban.canadacentral-01.azurewebsites.net/api/beEspectro',
+      //'https://beespectro-h6bpbyhah3g3dzhs.brazilsouth-01.azurewebsites.net/api/beEspectro',
       headers: {
         'Content-Type': 'application/json',
       },

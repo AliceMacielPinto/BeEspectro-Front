@@ -11,7 +11,7 @@
       @click="$router.push('/health-history/treatments')"
     />
 
-    <h5 class="text-primary text-bold q-mb-md">Tratamentos Pendentes</h5>
+    <h5 class="text-bold q-mb-md">Tratamentos Pendentes</h5>
 
     <div v-if="treatments.length > 0">
       <q-card
@@ -72,7 +72,7 @@
           <q-btn
             dense
             flat
-            color="primary"
+            :style="{ backgroundColor: 'var(--system-color)' }"
             icon="edit"
             label="Editar"
             @click="$router.push(`/health-history/edit-treatment/${t.healthTreatmentId}`)"

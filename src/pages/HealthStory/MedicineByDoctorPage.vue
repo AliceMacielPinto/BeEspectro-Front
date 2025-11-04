@@ -24,12 +24,23 @@
 
       <!-- Botão calcular dose -->
       <div class="row justify-center q-mt-md">
-        <q-btn label="Calcular automaticamente" color="primary" rounded @click="calcularDose" />
+        <q-btn
+          label="Calcular automaticamente"
+          :style="{ backgroundColor: 'var(--system-color)' }"
+          rounded
+          @click="calcularDose"
+        />
       </div>
 
       <!-- Botão salvar -->
       <div class="row justify-center q-mt-lg">
-        <q-btn label="Salvar" color="primary" type="submit" rounded class="q-px-xl" />
+        <q-btn
+          label="Salvar"
+          :style="{ backgroundColor: 'var(--system-color)' }"
+          type="submit"
+          rounded
+          class="q-px-xl"
+        />
       </div>
     </q-form>
   </q-page>

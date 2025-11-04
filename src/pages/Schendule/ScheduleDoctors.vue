@@ -9,13 +9,13 @@
     <!-- Botões condicionais -->
     <div class="row q-mb-md q-gutter-sm">
       <q-btn
-        color="primary"
+        :style="{ backgroundColor: 'var(--system-color)' }"
         label="Solicitar cadastro"
         @click="solicitarCadastro"
       /><!--v-if="typeOfUser === 3"-->
       <q-btn
         v-if="typeOfUser === 5"
-        color="primary"
+        :style="{ backgroundColor: 'var(--system-color)' }"
         :label="`Cadastros solicitados (${pendentes})`"
         @click="verCadastrosSolicitados"
       />

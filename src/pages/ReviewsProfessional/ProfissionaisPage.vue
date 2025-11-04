@@ -6,12 +6,12 @@
       dense
       icon="arrow_back"
       label="Voltar"
-      class="q-mt-sm q-mb-md text-subtitle1"
+      class="q-mt-sm text-subtitle1"
       @click="$router.push('/home')"
     />
 
     <!-- Título -->
-    <h5 class="text-primary text-bold">PROFISSIONAIS</h5>
+    <h5 class="text-bold">PROFISSIONAIS</h5>
 
     <!-- Busca -->
     <q-input
@@ -35,11 +35,12 @@
         class="col-xs-4 col-sm-4 col-md-4 col-lg-4 flex flex-center column"
       >
         <q-card
-          class="bg-primary text-white flex flex-center"
+          class="text-white flex flex-center"
           style="width: 100%; height: 120px; border-radius: 12px; cursor: pointer"
           flat
           bordered
           v-ripple
+          :style="{ backgroundColor: 'var(--system-color)' }"
           @click="goToSpecialty(item.label)"
         >
           <q-icon :name="item.icon" size="40px" />

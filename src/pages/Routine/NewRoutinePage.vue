@@ -15,7 +15,7 @@
 
       <!-- Botão Listar Rotinas -->
       <q-btn
-        color="primary"
+        :style="{ backgroundColor: 'var(--system-color)' }"
         icon="list"
         label="Listar Rotinas"
         no-caps
@@ -46,13 +46,17 @@
             dense
             flat
             icon="remove"
-            color="primary"
+            :style="{ backgroundColor: 'var(--system-color)' }"
             class="duration-btn"
             @click="decreaseDuration(index)"
           />
 
           <!-- Chip com tempo -->
-          <q-chip color="primary" text-color="white" class="q-px-md">
+          <q-chip
+            :style="{ backgroundColor: 'var(--system-color)' }"
+            text-color="white"
+            class="q-px-md"
+          >
             {{ activity.duration }} min
           </q-chip>
 
@@ -62,7 +66,7 @@
             dense
             flat
             icon="add"
-            color="primary"
+            :style="{ backgroundColor: 'var(--system-color)' }"
             class="duration-btn"
             @click="increaseDuration(index)"
           />
@@ -72,7 +76,7 @@
       <!-- Botão Nova Atividade -->
       <q-btn
         label="Nova Atividade"
-        color="primary"
+        :style="{ backgroundColor: 'var(--system-color)' }"
         text-color="white"
         rounded
         unelevated
@@ -82,7 +86,12 @@
       />
 
       <!-- Botão Salvar -->
-      <q-btn color="primary" label="Salvar" type="submit" class="full-width q-mt-lg" />
+      <q-btn
+        :style="{ backgroundColor: 'var(--system-color)' }"
+        label="Salvar"
+        type="submit"
+        class="full-width q-mt-lg"
+      />
     </q-form>
   </q-page>
 </template>
