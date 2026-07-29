@@ -15,7 +15,7 @@
 
       <!-- Botão Listar Rotinas -->
       <q-btn
-        :style="{ backgroundColor: 'var(--system-color)' }"
+        :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
         icon="list"
         label="Listar Rotinas"
         no-caps
@@ -87,7 +87,7 @@
 
       <!-- Botão Salvar -->
       <q-btn
-        :style="{ backgroundColor: 'var(--system-color)' }"
+        :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
         label="Salvar"
         type="submit"
         class="full-width q-mt-lg"

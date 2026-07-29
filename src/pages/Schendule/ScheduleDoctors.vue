@@ -3,19 +3,19 @@
     <!-- Botão Voltar -->
     <div class="row items-center q-mb-md">
       <q-btn flat round dense icon="arrow_back" @click="$router.back()" />
-      <span class="text-bold text-primary text-h6 q-ml-sm">{{ especialidade }}</span>
+      <span class="text-bold text-h6 q-ml-sm">{{ especialidade }}</span>
     </div>
 
     <!-- Botões condicionais -->
     <div class="row q-mb-md q-gutter-sm">
       <q-btn
-        :style="{ backgroundColor: 'var(--system-color)' }"
+        :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
         label="Solicitar cadastro"
         @click="solicitarCadastro"
       /><!--v-if="typeOfUser === 3"-->
       <q-btn
         v-if="typeOfUser === 5"
-        :style="{ backgroundColor: 'var(--system-color)' }"
+        :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
         :label="`Cadastros solicitados (${pendentes})`"
         @click="verCadastrosSolicitados"
       />
@@ -113,19 +113,30 @@ export default {
   computed: {
     filteredMedicos() {
       if (!this.search) return this.medicos
-      return this.medicos.filter((m) => m.name.toLowerCase().includes(this.search.toLowerCase()))
+      const term = this.normalizeText(this.search)
+      return this.medicos.filter((m) => this.normalizeText(m.name).includes(term))
     },
   },
   mounted() {
     this.carregarTodosMedicos()
   },
   methods: {
+    // Função para normalizar texto (remove acentos e coloca em minúsculas)
+    normalizeText(text) {
+      return text
+        ? text
+            .toLowerCase()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+        : ''
+    },
+
     async carregarTodosMedicos() {
       this.loading = true
       try {
         const res = await DoctorService.GetAllMedicos()
         this.medicos = res.data.filter(
-          (m) => m.specialty.toLowerCase() === this.especialidade.toLowerCase(),
+          (m) => this.normalizeText(m.specialty) === this.normalizeText(this.especialidade),
         )
       } catch (err) {
         console.error(err)
@@ -134,14 +145,16 @@ export default {
         this.loading = false
       }
     },
+
     async carregarCadastrosPendentes() {
       this.loading = true
       try {
         const res = await DoctorService.GetAllUnApprovedMedicos()
-        this.medicos = res.data.filter(
-          (m) => m.specialty.toLowerCase() === this.especialidade.toLowerCase(),
+        const filtered = res.data.filter(
+          (m) => this.normalizeText(m.specialty) === this.normalizeText(this.especialidade),
         )
-        this.pendentes = res.data.length
+        this.medicos = filtered
+        this.pendentes = filtered.length
       } catch (err) {
         console.error(err)
         this.$q.notify({ type: 'negative', message: 'Erro ao carregar cadastros pendentes.' })
@@ -149,28 +162,29 @@ export default {
         this.loading = false
       }
     },
+
     solicitarCadastro() {
       this.$router.push('/solicitarCadastro')
     },
+
     verCadastrosSolicitados() {
       this.mostrandoPendentes = true
       this.carregarCadastrosPendentes()
     },
+
     selecionarMedico(medico) {
       if (this.mostrandoPendentes) {
-        // Apenas mostra o dialog se estivermos vendo cadastros pendentes
         this.selectedMedico = medico
         this.dialog = true
       } else {
-        // Caso contrário, redireciona para agendar consulta
         this.$router.push(`/agendar/${medico.id}`)
       }
     },
+
     async aprovarMedico(id) {
       try {
         await DoctorService.AprovarMedico(id)
         this.$q.notify({ type: 'positive', message: 'Médico aprovado!' })
-        // atualiza a lista de cadastros pendentes
         if (this.mostrandoPendentes) this.carregarCadastrosPendentes()
       } catch (err) {
         console.error(err)

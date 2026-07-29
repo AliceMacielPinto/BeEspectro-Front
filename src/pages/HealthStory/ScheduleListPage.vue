@@ -80,7 +80,7 @@ export default {
     async carregarConsultas() {
       this.loading = true
       try {
-        if (this.userType === 5) {
+        if (this.userType === 3) {
           // Usuário é médico
           const medicoResp = await BeEspectroService.getUser(this.userEmail)
           const medicoId = medicoResp.data?.id

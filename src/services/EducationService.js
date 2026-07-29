@@ -1,6 +1,7 @@
 import axios from 'axios'
-
-const API_BASE_URL = 'https://beespectro2-amdcc5aba2fqaban.canadacentral-01.azurewebsites.net/api'
+import { API_LOCAL } from './apiConfig' //API_LOCAL,
+const API_BASE_URL = API_LOCAL
+//'https://beespectro2-amdcc5aba2fqaban.canadacentral-01.azurewebsites.net/api'
 //'https://beespectro-h6bpbyhah3g3dzhs.brazilsouth-01.azurewebsites.net/api'
 
 console.log('📘 API Base URL:', API_BASE_URL)

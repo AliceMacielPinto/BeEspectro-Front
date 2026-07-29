@@ -7,7 +7,7 @@
         <div class="text-h7 q-ml-sm">Medicamentos</div>
       </div>
       <q-btn
-        :style="{ backgroundColor: 'var(--system-color)' }"
+        :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
         label="Adicionar medicamento"
         @click="adicionarMedicamento(userType)"
       />
@@ -50,7 +50,7 @@
           <div class="q-mt-sm text-right">
             <q-btn
               flat
-              :style="{ backgroundColor: 'var(--system-color)' }"
+              :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
               label="Adicionar lembrete"
               @click="abrirPopupLembrete(med)"
             />

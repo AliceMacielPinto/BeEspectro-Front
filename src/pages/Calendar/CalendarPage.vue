@@ -3,7 +3,7 @@
     <!-- Cabeçalho -->
     <div class="row items-center q-mb-md">
       <q-btn flat round dense icon="arrow_back" @click="$router.push('/home')" />
-      <div class="text-h6 text-primary q-ml-sm">CALENDÁRIO</div>
+      <div class="text-h6 q-ml-sm">CALENDÁRIO</div>
     </div>
 
     <!-- Navegação de Mês/Dia/Semana -->
@@ -117,7 +117,7 @@
             flat
             round
             icon="close"
-            :style="{ backgroundColor: 'var(--system-color)' }"
+            :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
             v-close-popup
           />
         </q-card-section>
@@ -185,7 +185,7 @@
         <q-card-actions align="right" class="q-pt-none">
           <q-btn
             label="Fechar"
-            :style="{ backgroundColor: 'var(--system-color)' }"
+            :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
             rounded
             v-close-popup
           />
@@ -197,7 +197,7 @@
     <div class="row justify-center q-mb-lg">
       <q-btn
         label="Adicionar Evento"
-        :style="{ backgroundColor: 'var(--system-color)' }"
+        :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
         rounded
         @click="$router.push('/eventoCalendario')"
       />

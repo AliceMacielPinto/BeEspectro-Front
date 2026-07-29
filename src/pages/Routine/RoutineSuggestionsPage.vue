@@ -16,13 +16,13 @@
       <div>
         <q-btn
           label="Minhas Rotinas"
-          :style="{ backgroundColor: 'var(--system-color)' }"
+          :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
           class="q-mr-sm text-white"
           @click="$router.push('/rotinas/lista')"
         />
         <q-btn
           label="Nova Rotina"
-          :style="{ backgroundColor: 'var(--system-color)' }"
+          :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
           class="text-white"
           @click="$router.push('/novaRotina')"
         />

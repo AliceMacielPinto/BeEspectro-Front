@@ -7,7 +7,7 @@
         <div class="text-h7 q-ml-sm">LEMBRETES</div>
       </div>
       <q-btn
-        :style="{ backgroundColor: 'var(--system-color)' }"
+        :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
         label="Novo Lembrete"
         @click="novoLembrete"
       />
@@ -15,7 +15,7 @@
 
     <!-- Lista de lembretes -->
     <div v-if="loading" class="text-center q-my-lg">
-      <q-spinner :style="{ backgroundColor: 'var(--system-color)' }" size="40px" />
+      <q-spinner color="primary" size="40px" />
     </div>
 
     <div v-else>
@@ -41,7 +41,7 @@
           <div class="row items-center">
             <q-toggle
               v-model="lembrete.active"
-              :style="{ backgroundColor: 'var(--system-color)' }"
+              color="primary"
               @update:model-value="atualizarStatus(lembrete)"
             />
             <q-btn

@@ -114,70 +114,28 @@
                   >
                     {{ r.emoji }} <small>{{ r.count }}</small>
                   </span>
-                  <span v-if="!reactionSummary(p).length" class="summary-empty">Reaja � � </span>
+                  <span v-if="!reactionSummary(p).length" class="summary-empty">Reaja 😊</span>
                 </div>
 
                 <!-- Flyout -->
                 <div class="emoji-flyout">
-                  <button
-                    class="emoji-chip"
-                    @click.stop="react(p, 'like')"
-                    title="Curtir (
- 👍
- )"
-                  >
-                    � �
-                    <span>{{ getCount(p, 'like') }}</span>
+                  <button class="emoji-chip" @click.stop="react(p, 'like')" title="Curtir (👍)">
+                    👍 <span>{{ getCount(p, 'like') }}</span>
                   </button>
-                  <button
-                    class="emoji-chip"
-                    @click.stop="react(p, 'smile')"
-                    title="Sorriso (
- 😊
- )"
-                  >
-                    � �
-                    <span>{{ getCount(p, 'smile') }}</span>
+                  <button class="emoji-chip" @click.stop="react(p, 'smile')" title="Sorriso (😊)">
+                    😊 <span>{{ getCount(p, 'smile') }}</span>
                   </button>
-                  <button
-                    class="emoji-chip"
-                    @click.stop="react(p, 'heart')"
-                    title="Amei (
- ❤
- )"
-                  >
-                    ❤
-                    <span>{{ getCount(p, 'heart') }}</span>
+                  <button class="emoji-chip" @click.stop="react(p, 'heart')" title="Amei (❤️)">
+                    ❤️ <span>{{ getCount(p, 'heart') }}</span>
                   </button>
-                  <button
-                    class="emoji-chip"
-                    @click.stop="react(p, 'joy')"
-                    title="Risos (
- 😂
- )"
-                  >
-                    � �
-                    <span>{{ getCount(p, 'joy') }}</span>
+                  <button class="emoji-chip" @click.stop="react(p, 'joy')" title="Risos (😂)">
+                    😂 <span>{{ getCount(p, 'joy') }}</span>
                   </button>
-                  <button
-                    class="emoji-chip"
-                    @click.stop="react(p, 'wow')"
-                    title="Uau (
- 😮
- )"
-                  >
-                    � �
-                    <span>{{ getCount(p, 'wow') }}</span>
+                  <button class="emoji-chip" @click.stop="react(p, 'wow')" title="Uau (😮)">
+                    😮 <span>{{ getCount(p, 'wow') }}</span>
                   </button>
-                  <button
-                    class="emoji-chip"
-                    @click.stop="react(p, 'love')"
-                    title="Apaixonado (
- 😍
- )"
-                  >
-                    � �
-                    <span>{{ getCount(p, 'love') }}</span>
+                  <button class="emoji-chip" @click.stop="react(p, 'love')" title="Apaixonado (😍)">
+                    😍 <span>{{ getCount(p, 'love') }}</span>
                   </button>
                 </div>
               </div>
@@ -378,7 +336,7 @@ const total = ref(0)
 const loading = ref(true)
 const newPost = ref('')
 const posting = ref(false)
-const subscribed = ref(false)
+const subscribed = ref(readSubCache(props.threadId)) // inicia do cache
 const files = ref([])
 const fileInput = ref(null)
 
@@ -390,7 +348,8 @@ function loadForumAvatars() {
   try {
     const raw = localStorage.getItem('forumAvatars')
     return raw ? JSON.parse(raw) : {}
-  } catch {
+  } catch (err) {
+    void err
     return {}
   }
 }
@@ -481,11 +440,8 @@ function formatDateTime(dt) {
   }
 }
 
-/* ===== Reações (inclui Curtir
-�
-�
- ) ===== */
-const emojiMap = { like: '👍', smile: '😊', heart: '❤', joy: '😂', wow: '😮', love: '😍' }
+/* ===== Reações (inclui Curtir 👍) ===== */
+const emojiMap = { like: '👍', smile: '😊', heart: '❤️', joy: '😂', wow: '😮', love: '😍' }
 const summaryTitle = {
   like: 'Curtidas',
   smile: 'Sorrisos',
@@ -558,6 +514,39 @@ async function fetchPosts(p = page.value) {
   }
 }
 
+/* ===== Helpers de cache do "Seguir" ===== */
+function readSubCache(threadId) {
+  try {
+    return localStorage.getItem(`thread:sub:${threadId}`) === '1'
+  } catch (err) {
+    void err
+    return false
+  }
+}
+function writeSubCache(threadId, val) {
+  try {
+    localStorage.setItem(`thread:sub:${threadId}`, val ? '1' : '0')
+  } catch (err) {
+    // ignora falhas de storage (modo privado, quota, etc.)
+    void err
+  }
+}
+
+/* ===== Status "Seguir" ===== */
+async function loadSubscribedStatus() {
+  try {
+    const res = await ForumService.isSubscribed(props.threadId)
+    const serverVal = !!res?.subscribed
+    if (serverVal !== subscribed.value) {
+      subscribed.value = serverVal
+      writeSubCache(props.threadId, serverVal)
+    }
+  } catch (err) {
+    console.warn('Erro ao verificar inscrição:', err)
+    // mantém valor do cache para não piscar
+  }
+}
+
 async function bootstrap() {
   try {
     if (typeof ForumService.increaseView === 'function') {
@@ -567,16 +556,21 @@ async function bootstrap() {
     /* ignora falha de contagem */
   }
   await fetchPosts()
+  // botão já veio do cache; agora confirma com o servidor
+  loadSubscribedStatus()
 }
 
 /* ===== Reagir ===== */
 async function react(p, type) {
   try {
-    p.reactions = ensureReactions(p.reactions)
     if (typeof ForumService.react === 'function') {
-      await ForumService.react(p.id, type)
+      const dict = await ForumService.react(p.id, type)
+      p.reactions = ensureReactions(dict)
+      return
     }
-    p.reactions[type] = (p.reactions[type] || 0) + 1
+    // fallback
+    p.reactions = ensureReactions(p.reactions)
+    p.reactions[type] = Math.max(0, (p.reactions[type] || 0) + 1)
   } catch {
     Notify.create({ type: 'negative', message: 'Não foi possível reagir.' })
   }
@@ -670,16 +664,24 @@ async function send() {
 
 /* ===== Seguir tópico ===== */
 async function toggleSubscribe() {
+  // UI otimista + cache imediato
+  const prev = subscribed.value
+  subscribed.value = !prev
+  writeSubCache(props.threadId, subscribed.value)
+
   try {
     const res = await ForumService.toggleSubscribe(props.threadId)
-    subscribed.value = !!res.subscribed
+    const serverVal = !!res.subscribed
+    subscribed.value = serverVal
+    writeSubCache(props.threadId, serverVal)
     Notify.create({
-      type: 'info',
-      message: subscribed.value
-        ? 'Você está seguindo este tópico.'
-        : 'Você deixou de seguir este tópico.',
+      type: serverVal ? 'positive' : 'info',
+      message: serverVal ? 'Você está seguindo este tópico.' : 'Você deixou de seguir este tópico.',
     })
   } catch {
+    // desfaz se der erro
+    subscribed.value = prev
+    writeSubCache(props.threadId, prev)
     Notify.create({ type: 'negative', message: 'Não foi possível alterar a assinatura do tópico.' })
   }
 }
@@ -737,7 +739,9 @@ watch(
   () => {
     page.value = 1
     title.value = props.initialTitle || ''
+    subscribed.value = readSubCache(props.threadId) // pega do cache do novo tópico
     fetchPosts(1)
+    loadSubscribedStatus() // confirma com o servidor
   },
 )
 </script>

@@ -38,7 +38,7 @@
       <div class="col-auto">
         <q-btn
           icon="send"
-          :style="{ backgroundColor: 'var(--system-color)' }"
+          :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
           round
           dense
           @click="sendMessage"

@@ -23,7 +23,7 @@
 
       <div class="row q-gutter-sm justify-end">
         <q-btn
-          :style="{ backgroundColor: 'var(--system-color)' }"
+          :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
           icon="volume_up"
           label="Ouvir"
           @click="speakPhrase"
@@ -32,7 +32,28 @@
         <q-btn color="accent" icon="star" label="Favoritar" @click="saveFavorite" />
       </div>
     </div>
-
+    <!-- 🟨 Adicionar palavra manual -->
+    <div class="q-pa-md bg-white shadow-1 rounded-borders q-mt-md">
+      <div class="text-subtitle1 text-primary q-mb-sm">➕ Adicionar palavra manualmente:</div>
+      <div class="row q-col-gutter-sm">
+        <div class="col">
+          <q-input
+            v-model="manualText"
+            label="Digite uma palavra"
+            outlined
+            dense
+            @keyup.enter="addManualWord"
+          />
+        </div>
+        <div class="col-auto">
+          <q-btn
+            :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
+            label="Adicionar"
+            @click="addManualWord"
+          />
+        </div>
+      </div>
+    </div>
     <!-- 🟩 Área dos pictogramas -->
     <div class="q-pa-md">
       <div class="text-h6 text-primary q-mb-sm">🖼️ Escolha pictogramas:</div>
@@ -50,29 +71,6 @@
             />
             <div class="text-center text-weight-medium">{{ pic.name }}</div>
           </q-card>
-        </div>
-      </div>
-    </div>
-
-    <!-- 🟨 Adicionar palavra manual -->
-    <div class="q-pa-md bg-white shadow-1 rounded-borders q-mt-md">
-      <div class="text-subtitle1 text-primary q-mb-sm">➕ Adicionar palavra manualmente:</div>
-      <div class="row q-col-gutter-sm">
-        <div class="col">
-          <q-input
-            v-model="manualText"
-            label="Digite uma palavra"
-            outlined
-            dense
-            @keyup.enter="addManualWord"
-          />
-        </div>
-        <div class="col-auto">
-          <q-btn
-            :style="{ backgroundColor: 'var(--system-color)' }"
-            label="Adicionar"
-            @click="addManualWord"
-          />
         </div>
       </div>
     </div>

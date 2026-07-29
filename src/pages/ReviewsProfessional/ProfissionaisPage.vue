@@ -1,29 +1,24 @@
 <template>
   <q-page padding>
-    <!-- Voltar -->
-    <q-btn
-      flat
-      dense
-      icon="arrow_back"
-      label="Voltar"
-      class="q-mt-sm text-subtitle1"
-      @click="$router.push('/home')"
-    />
+    <!-- Header igual consultas -->
+    <div class="row items-center q-mb-md">
+      <q-btn flat round dense icon="arrow_back" @click="$router.back()" />
+      <div class="text-h6 q-ml-sm">PROFISSIONAIS</div>
+    </div>
 
-    <!-- Título -->
-    <h5 class="text-bold">PROFISSIONAIS</h5>
-
-    <!-- Busca -->
+    <!-- Campo de busca (cápsula igual consultas) -->
     <q-input
-      filled
+      outlined
+      dense
+      rounded
       v-model="search"
       placeholder="Busque por áreas"
-      class="q-mb-lg"
+      class="q-mb-lg search-pill"
       debounce="300"
       clearable
     >
       <template v-slot:append>
-        <q-icon name="search" />
+        <q-icon name="search" color="grey-7" />
       </template>
     </q-input>
 
@@ -32,23 +27,22 @@
       <div
         v-for="item in filteredSpecialties"
         :key="item.label"
-        class="col-xs-4 col-sm-4 col-md-4 col-lg-4 flex flex-center column"
+        class="col-xs-6 col-sm-4 col-md-3 col-lg-3 flex flex-center"
       >
         <q-card
-          class="text-white flex flex-center"
-          style="width: 100%; height: 120px; border-radius: 12px; cursor: pointer"
+          class="specialty-card column flex flex-center"
           flat
           bordered
           v-ripple
           :style="{ backgroundColor: 'var(--system-color)' }"
           @click="goToSpecialty(item.label)"
         >
-          <q-icon :name="item.icon" size="40px" />
+          <q-icon :name="item.icon" size="40px" class="text-white" />
+
+          <div class="text-white text-center text-bold q-mt-sm text-body2">
+            {{ item.label }}
+          </div>
         </q-card>
-        <!-- Texto abaixo -->
-        <div class="text-center text-bold text-black q-mt-sm text-body2">
-          {{ item.label }}
-        </div>
       </div>
     </div>
   </q-page>
@@ -98,3 +92,27 @@ export default {
   },
 }
 </script>
+
+<style scoped>
+/* Busca igual consultas */
+.search-pill {
+  background: white !important;
+}
+
+.search-pill input {
+  border-radius: 30px !important;
+  background: white !important;
+  padding-left: 14px !important;
+  padding-right: 14px !important;
+  height: 44px !important;
+  font-size: 15px;
+}
+
+/* Cards iguais ao padrão visual */
+.specialty-card {
+  width: 100%;
+  height: 120px;
+  border-radius: 16px;
+  cursor: pointer;
+}
+</style>

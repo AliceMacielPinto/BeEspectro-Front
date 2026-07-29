@@ -118,6 +118,13 @@ const login = async () => {
         router.push({ path: '/2fa', query: { email: form.value.LoginUser } })
       } else {
         // Login sem 2FA
+        localStorage.setItem('authToken', response.data.token || 'true')
+        localStorage.setItem('email', response.data.user.email || 'true')
+        localStorage.setItem('typeOfUser', response.data.user.typeOfUser || 'true')
+
+        localStorage.setItem('token', response.data.token) // chave que o Pré-Diagnóstico usa
+        localStorage.setItem('userEmail', response.data.user.email) // fallback por header X-User-Email
+        localStorage.setItem('typeOfUser', String(response.data.user.typeOfUser))
         $q.notify({ type: 'positive', message: 'Login realizado com sucesso!' })
         router.push('/home')
       }

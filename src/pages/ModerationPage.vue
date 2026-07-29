@@ -17,10 +17,7 @@
       <!-- Cabeçalho -->
       <h5 class="text-primary text-bold title-header">MODERAÇÃO DE CONTEÚDOS</h5>
 
-      <!--
-�
-�
- Filtros -->
+      <!-- 🔹 Filtros -->
       <div class="filters-row q-mb-lg">
         <!-- Tipo -->
         <q-select
@@ -59,17 +56,11 @@
         />
       </div>
 
-      <!--
-�
-�
- Listagens -->
+      <!-- 🔹 Listagens -->
       <div class="list-wrap">
         <!-- PENDENTES -->
         <div v-if="tab === 'pending'">
-          <!--
-�
-�
- Também mostramos denúncias aqui -->
+          <!-- 🚩 Também mostramos denúncias aqui -->
           <div v-if="filteredReported.length">
             <ModerationList
               :contents="filteredReported"
@@ -83,9 +74,7 @@
             <q-separator spaced class="q-my-lg" />
           </div>
 
-          <!--
-✅
- Pendentes “normais” -->
+          <!-- ✅ Pendentes “normais” -->
           <ModerationList
             :contents="filteredPending"
             label-approve="Aprovar"
@@ -98,7 +87,7 @@
 
         <!-- Exclusões -->
         <div v-else-if="tab === 'delete'">
-          <!--  Exclusão pendente (Educação) — com ações -->
+          <!-- 🔸 Exclusão pendente (Educação) — com ações -->
           <div v-if="filteredDelete.length">
             <ModerationList
               :contents="filteredDelete"
@@ -110,11 +99,7 @@
             />
           </div>
 
-          <!--
-�
-�
- Removidos por moderação (Fórum) —
-somente leitura -->
+          <!-- 🔹 Removidos por moderação (Fórum) — somente leitura -->
           <div v-if="filteredRemoved.length">
             <q-separator spaced class="q-my-lg" />
             <ModerationList :contents="filteredRemoved" mode="rejected" @view="openAttachment" />
@@ -302,8 +287,7 @@ const onConfirmDelete = async (id) => {
   }
 }
 
-/* ======= Rejeição padrão (pendentes/exclusões)
-======= */
+/* ======= Rejeição padrão (pendentes/exclusões) ======= */
 const onOpenReject = (id) => {
   const list = [
     ...purePending.value,
@@ -426,10 +410,7 @@ const openAttachment = (c) => {
   }
 }
 
-/*
-�
-�
- Espaço entre busca e cards */
+/* 🔹 Espaço entre busca e cards */
 .list-wrap {
   margin-top: 40px;
 }

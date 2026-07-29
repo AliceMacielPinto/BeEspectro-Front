@@ -92,7 +92,7 @@
                 <q-btn
                   dense
                   label="Salvar"
-                  :style="{ backgroundColor: 'var(--system-color)' }"
+                  :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
                   @click="salvarPessoa"
                 />
               </q-item-section>
@@ -103,7 +103,7 @@
           <div class="botao-adicionar" v-if="estado === 'lista'">
             <q-btn
               label="Adicionar"
-              :style="{ backgroundColor: 'var(--system-color)' }"
+              :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
               rounded
               dense
               no-caps
@@ -121,7 +121,7 @@ import { ref, onMounted, computed } from 'vue'
 import BeEspectroService from 'src/services/BeEspectroService'
 import { useRouter } from 'vue-router'
 const router = useRouter()
-const defaultAvatar = 'https://cdn.quasar.dev/img/avatar.png'
+const defaultAvatar = 'https://cdn-icons-png.flaticon.com/512/149/149071.png'
 
 const user = ref({
   name: '',

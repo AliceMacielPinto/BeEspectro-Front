@@ -3,7 +3,7 @@
     <!-- Botão Voltar -->
     <div class="row items-center q-mb-md" style="margin-left: -16px">
       <q-btn flat round dense icon="arrow_back" @click="$router.back()" />
-      <span class="text-bold text-primary text-h6">Agendamento Consulta</span>
+      <span class="text-bold text-h6">Agendamento Consulta</span>
     </div>
 
     <!-- Calendário -->

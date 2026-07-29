@@ -1,38 +1,31 @@
 <template>
   <q-page padding>
     <!-- Voltar -->
-    <q-btn
-      flat
-      dense
-      icon="arrow_back"
-      label="Voltar"
-      class="q-mb-md text-subtitle1"
-      @click="$router.push('/professionals')"
-    />
-
-    <!-- Título -->
-    <h5 class="text-bold">PROFISSIONAIS</h5>
-
-    <!-- Campo de Busca -->
+    <div class="row items-center q-mb-md">
+      <q-btn flat round dense icon="arrow_back" @click="$router.back()" />
+      <span class="text-bold text-h6 q-ml-sm">{{ specialty }}</span>
+    </div>
+    <!-- Campo de Busca em cápsula -->
     <q-input
       v-model="search"
-      placeholder="Busque por profissionais"
+      placeholder="Busque por profissionais..."
       outlined
       dense
-      class="q-mb-md bg-grey-2"
+      rounded
+      class="q-mb-md search-capsule"
     >
       <template v-slot:append>
         <q-icon name="search" />
       </template>
     </q-input>
 
-    <!-- Especialidade -->
-    <div class="text-body1 text-bold text-black q-mb-md">
-      {{ specialty }}
+    <!-- Lista de profissionais filtrados -->
+    <div v-if="loading" class="text-center q-mt-xl">
+      <q-spinner-dots color="primary" size="50px" />
+      <div>Carregando profissionais...</div>
     </div>
 
-    <!-- Lista de profissionais filtrados -->
-    <div v-if="filteredProfessionals.length > 0">
+    <div v-else-if="filteredProfessionals.length > 0">
       <q-card
         v-for="prof in filteredProfessionals"
         :key="prof.professionalId"
@@ -75,7 +68,7 @@
           <!-- Foto + CRM + Botão Avaliar -->
           <div class="column items-center q-ml-md">
             <!-- Foto -->
-            <q-avatar size="90px" square class="q-mt-md">
+            <q-avatar size="80px" class="q-mt-sm">
               <img :src="prof.photoUrl" />
             </q-avatar>
 
@@ -84,13 +77,13 @@
               <strong>CRM:</strong> {{ prof.crm || 'N/A' }}
             </div>
 
-            <!-- Botão Avaliar -->
+            <!-- Botão Avaliar (clean) -->
             <q-btn
               label="Avaliar"
-              color="black"
-              rounded
+              color="white"
+              text-color="primary"
               unelevated
-              class="q-mt-md q-mb-md q-px-md"
+              class="q-mt-md q-mb-md evaluate-btn"
               @click="openReviewModal(prof)"
             />
           </div>
@@ -123,7 +116,7 @@
             <div class="row items-center q-mb-xs">
               <q-avatar size="32px" color="grey-4" class="q-mr-sm" />
               <div>
-                <div class="text-subtitle2">Usuário {{ review.userId }}</div>
+                <div class="text-subtitle2">{{ review.NameReview }}</div>
                 <q-rating
                   :model-value="review.rating"
                   max="5"
@@ -178,6 +171,7 @@ const $q = useQuasar()
 
 const search = ref('')
 const professionals = ref([])
+const loading = ref(true)
 
 const showReviewModal = ref(false)
 const selectedProfessional = ref(null)
@@ -209,7 +203,6 @@ function calculateAverage(reviews) {
   return total / reviews.length
 }
 
-// Filtragem por especialidade da rota
 const route = useRoute()
 
 function normalize(text) {
@@ -240,10 +233,34 @@ onMounted(async () => {
 
   try {
     const res = await professionalService.GetAllMedicos()
-    const data = Array.isArray(res.data) ? res.data : [] // garante que seja array
-    professionals.value = data.filter((p) => normalize(p.specialty) === normalize(specialty.value))
+    const data = Array.isArray(res.data) ? res.data : []
+
+    const filtered = data.filter((p) => normalize(p.specialty) === normalize(specialty.value))
+    console.log('MEDICOS: ', filtered)
+
+    const professionalsWithReviews = await Promise.all(
+      filtered.map(async (prof) => {
+        try {
+          const reviewRes = await professionalService.GetReviews(prof.id)
+          prof.reviews = Array.isArray(reviewRes.data)
+            ? reviewRes.data.map((r) => ({
+                ...r,
+                NameReview: r.NameReview && r.NameReview.trim() !== '' ? r.NameReview : 'Anônimo',
+              }))
+            : []
+        } catch (err) {
+          console.error(`Erro ao carregar reviews do ${prof.name}:`, err)
+          prof.reviews = []
+        }
+        return prof
+      }),
+    )
+
+    professionals.value = professionalsWithReviews
   } catch (err) {
     console.error('Erro ao carregar profissionais:', err)
+  } finally {
+    loading.value = false
   }
 })
 
@@ -260,26 +277,32 @@ function openReviewModal(prof) {
 
 async function submitReview() {
   try {
-    if (newReview.value.trim()) {
-      await professionalService.AddReview(selectedProfessional.value.id, {
-        userId: 1,
-        rating: newStars.value,
-        comment: newReview.value,
-      })
-      selectedProfessional.value.reviews.push({
-        userId: 1,
-        rating: newStars.value,
-        comment: newReview.value,
-      })
-      $q.notify({
-        type: 'positive',
-        message: 'Avaliação enviada com sucesso!',
-        position: 'top',
-      })
-      newReview.value = ''
-      newStars.value = 0
-      showReviewModal.value = false
+    if (!newReview.value.trim()) return
+
+    const email = localStorage.getItem('email')
+    const user = await BeEspectroService.getUser(email)
+    const userName = user?.Name || 'Usuário'
+
+    const reviewData = {
+      userId: user?.id || 1,
+      NameReview: userName,
+      rating: newStars.value,
+      comment: newReview.value,
     }
+
+    await professionalService.AddReview(selectedProfessional.value.id, reviewData)
+
+    selectedProfessional.value.reviews.push(reviewData)
+
+    $q.notify({
+      type: 'positive',
+      message: 'Avaliação enviada com sucesso!',
+      position: 'top',
+    })
+
+    newReview.value = ''
+    newStars.value = 0
+    showReviewModal.value = false
   } catch (err) {
     console.error('❌  Erro ao salvar avaliação:', err)
     $q.notify({
@@ -290,3 +313,24 @@ async function submitReview() {
   }
 }
 </script>
+
+<style scoped>
+/* busca em formato cápsula */
+.search-capsule :deep(.q-field__control) {
+  border-radius: 999px !important;
+  background: #ffffff !important;
+}
+
+/* botão Avaliar mais clean */
+.evaluate-btn {
+  border-radius: 999px !important;
+  padding: 4px 18px;
+  font-weight: 600;
+  border: 1px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+
+.evaluate-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+</style>

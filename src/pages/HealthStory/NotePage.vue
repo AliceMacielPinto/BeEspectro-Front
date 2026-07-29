@@ -17,7 +17,7 @@
       <div class="row justify-center q-mt-lg">
         <q-btn
           label="Salvar"
-          :style="{ backgroundColor: 'var(--system-color)' }"
+          :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
           type="submit"
           rounded
           class="q-px-xl"

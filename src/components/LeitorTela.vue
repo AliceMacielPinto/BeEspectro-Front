@@ -10,7 +10,7 @@
       @click="lerPagina"
       title="Ler conteúdo da tela"
       class="q-mb-sm"
-      :style="{ backgroundColor: 'var(--system-color)' }"
+      :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
     />
 
     <!-- Pausar -->

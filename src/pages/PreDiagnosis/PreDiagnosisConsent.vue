@@ -66,7 +66,7 @@
 
         <div class="row justify-center q-gutter-sm">
           <q-btn
-            :style="{ backgroundColor: 'var(--system-color)' }"
+            :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
             unelevated
             no-caps
             :disable="!acceptedPrivacy"

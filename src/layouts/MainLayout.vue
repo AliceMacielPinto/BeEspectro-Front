@@ -15,8 +15,14 @@
           <!-- <span class="text-bold">ESPECTRO</span>-->
         </q-toolbar-title>
 
+        <!-- Sininho -->
+        <ForumBell class="q-mr-xs" />
+
         <!-- Ícone perfil à direita -->
-        <q-btn flat dense round icon="account_circle" @click="$router.push('/meuPerfil')" />
+        <!-- <q-btn flat dense round icon="account_circle" @click="$router.push('/meuPerfil')" />-->
+        <q-btn flat dense round @click="$router.push('/meuPerfil')">
+          <img :src="photoSrc" class="user-avatar" alt="Foto do usuário" />
+        </q-btn>
       </q-toolbar>
     </q-header>
 
@@ -124,6 +130,11 @@
     <!-- Botão acessibilidade (fica em todas as páginas) -->
     <LeitorTela />
 
+    <!-- SOS: fica global e fora do fluxo da página -->
+    <div v-if="showSos" class="sos-layer">
+      <SosButton />
+    </div>
+
     <!-- VLibras (visível em todas as páginas) -->
     <div vw class="enabled">
       <div vw-access-button class="active"></div>
@@ -134,40 +145,121 @@
   </q-layout>
 </template>
 
-<script>
+<script setup>
+import { ref, computed, onMounted } from 'vue'
+import { useRoute } from 'vue-router'
+
+/* Serviços */
+import BeEspectroService from 'src/services/BeEspectroService'
+
+/* Componentes */
+import SosButton from 'src/components/SosButton.vue'
 import LeitorTela from 'src/components/LeitorTela.vue'
 
-export default {
-  name: 'MainLayout',
-  components: { LeitorTela },
-  data() {
-    return {
-      leftDrawerOpen: false,
-    }
-  },
-  computed: {
-    showHeader() {
-      return !['/login', '/cadastro', '/forgotPassword'].includes(this.$route.path)
-    },
-  },
-  methods: {
-    toggleLeftDrawer() {
-      this.leftDrawerOpen = !this.leftDrawerOpen
-    },
-  },
-  mounted() {
-    // Evita adicionar o script mais de uma vez
-    if (!document.getElementById('vlibras-script')) {
-      const script = document.createElement('script')
-      script.id = 'vlibras-script'
-      script.src = 'https://vlibras.gov.br/app/vlibras-plugin.js'
-      script.onload = () => {
-        new window.VLibras.Widget('https://vlibras.gov.br/app')
-      }
-      document.body.appendChild(script)
-    }
-  },
+import ForumBell from 'src/components/ForumBell.vue'
+
+/* Drawer */
+const leftDrawerOpen = ref(false)
+
+/* Router */
+const route = useRoute()
+
+/* Usuário no header */
+const user = ref({
+  name: '',
+  email: '',
+  photo: null,
+})
+
+/* Avatar padrão */
+const defaultAvatar = 'https://cdn-icons-png.flaticon.com/512/149/149071.png'
+
+/* Mostra header? */
+const showHeader = computed(() => {
+  return !['/login', '/cadastro', '/forgotPassword'].includes(route.path)
+})
+
+/* Mostra botão SOS? */
+const showSos = computed(() => {
+  const hidden = ['/login', '/cadastro', '/forgotPassword']
+  return !hidden.includes(route.path)
+})
+
+/* Troca drawer */
+function toggleLeftDrawer() {
+  leftDrawerOpen.value = !leftDrawerOpen.value
 }
+
+/* Foto de perfil */
+const photoSrc = computed(() => {
+  return user.value.photo ? `data:image/png;base64,${user.value.photo}` : defaultAvatar
+})
+
+/* Buscar usuário */
+const loadUser = async () => {
+  try {
+    const userEmail = localStorage.getItem('userEmail')
+    if (!userEmail) return
+
+    const response = await BeEspectroService.getUser(userEmail)
+
+    if (response?.data) {
+      const { name, lastName, email, photo } = response.data
+      user.value.name = `${name} ${lastName}`
+      user.value.email = email
+      user.value.photo = photo || null
+    }
+  } catch (err) {
+    console.error('Erro ao carregar usuário:', err)
+  }
+}
+
+/* Quando montar */
+onMounted(() => {
+  loadUser()
+
+  // Evita adicionar o script VLibras mais de uma vez
+  if (!document.getElementById('vlibras-script')) {
+    const script = document.createElement('script')
+    script.id = 'vlibras-script'
+    script.src = 'https://vlibras.gov.br/app/vlibras-plugin.js'
+    script.onload = () => {
+      new window.VLibras.Widget('https://vlibras.gov.br/app')
+    }
+    document.body.appendChild(script)
+  }
+})
 </script>
 
-<style></style>
+<style scooped>
+.user-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+/* Camada para o botão SOS, com z-index maior que
+conteúdos gerais,
+   mas menor que overlays do Quasar (dialogs, menus, etc.)
+*/
+/* substitua a antiga .sos-layer */
+.sos-layer {
+  position: fixed;
+  inset: 0; /* top:0; right:0; bottom:0; left:0 */
+  z-index: 1500;
+  pointer-events: none;
+}
+
+/* o filho continua clicável */
+.sos-layer > * {
+  pointer-events: auto;
+}
+
+/* Se o botão do VLibras estiver sobrepondo, use uma
+dessas opções:
+   1) Suba um pouco o SOS (descomente a linha abaixo)
+   bottom: 96px;
+   2) Ou desloque à esquerda:
+   right: 96px;
+*/
+</style>

@@ -1,6 +1,9 @@
 <template>
   <q-page padding class="bg-grey-2">
-    <div class="text-h6 q-mb-md">Criar História de Emoções</div>
+    <div class="row items-center q-mb-md">
+      <q-btn flat round dense icon="arrow_back" @click="$router.back()" />
+      <div class="text-h6 q-ml-sm">Criar História de Emoções</div>
+    </div>
 
     <q-input filled v-model="story.title" label="Título da História" class="q-mb-md" />
     <q-input filled v-model="story.description" label="Descrição" class="q-mb-md" />
@@ -13,12 +16,12 @@
         class="q-mb-md q-pa-sm bg-white rounded-borders"
       >
         <q-input filled v-model="scene.sceneText" label="Texto da Cena" class="q-mb-sm" />
-        <q-input filled v-model="scene.sceneImage" label="Imagem (URL)" class="q-mb-md" />
+        <q-input filled v-model="scene.sceneImage" label="Imagem" class="q-mb-md" />
 
         <div class="text-subtitle2">Opções</div>
         <div v-for="(choice, cIndex) in scene.emotionChoices" :key="cIndex" class="q-pa-sm">
           <q-input filled v-model="choice.choiceText" label="Texto da Opção" class="q-mb-xs" />
-          <q-input filled v-model="choice.choiceImage" label="Imagem (URL)" class="q-mb-xs" />
+          <q-input filled v-model="choice.choiceImage" label="Imagem" class="q-mb-xs" />
           <q-select
             filled
             v-model="choice.resultType"
@@ -47,7 +50,7 @@
         <q-btn
           flat
           icon="add"
-          :style="{ backgroundColor: 'var(--system-color)' }"
+          :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
           label="Adicionar Opção"
           @click="addChoice(scene)"
         />
@@ -57,7 +60,7 @@
       <q-btn
         flat
         icon="add_circle"
-        :style="{ backgroundColor: 'var(--system-color)' }"
+        :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
         label="Adicionar Cena"
         @click="addScene"
       />

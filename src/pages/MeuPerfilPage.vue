@@ -22,7 +22,7 @@
                 <q-item-section avatar>
                   <q-icon name="person" />
                 </q-item-section>
-                <q-item-section>Dados</q-item-section>
+                <q-item-section>Dados / Personalizações</q-item-section>
               </q-item>
 
               <q-item clickable v-ripple @click="goToMeuCirculo">
@@ -30,6 +30,13 @@
                   <q-icon name="group" />
                 </q-item-section>
                 <q-item-section>Meu Círculo</q-item-section>
+              </q-item>
+
+              <q-item clickable v-ripple @click="goToManual">
+                <q-item-section avatar>
+                  <q-icon name="book" />
+                </q-item-section>
+                <q-item-section>Manual do Usuário</q-item-section>
               </q-item>
 
               <q-item clickable v-ripple @click="logout">
@@ -65,7 +72,7 @@ import BeEspectroService from 'src/services/BeEspectroService'
 
 const router = useRouter()
 const showGuardianPopup = ref(false)
-const defaultAvatar = 'https://cdn.quasar.dev/img/avatar.png'
+const defaultAvatar = 'https://cdn-icons-png.flaticon.com/512/149/149071.png'
 
 const user = ref({
   name: '',
@@ -134,6 +141,10 @@ function goToDados() {
 function goToMeuCirculo() {
   router.push('/meuCirculo')
   showGuardianPopup.value = false
+}
+
+function goToManual() {
+  router.push('/manual')
 }
 
 function logout() {

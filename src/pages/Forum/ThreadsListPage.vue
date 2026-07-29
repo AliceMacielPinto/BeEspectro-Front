@@ -1,7 +1,7 @@
 <template>
   <q-page padding class="threads-page">
-    <!-- L1: Voltar -->
-    <div class="row items-center q-mb-sm">
+    <!-- L1: Voltar + Novo tópico -->
+    <div class="row items-center justify-between q-mb-sm">
       <q-btn
         flat
         dense
@@ -11,9 +11,19 @@
         no-caps
         @click="$router.push({ name: 'forum-menu' })"
       />
+
+      <q-btn
+        :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
+        unelevated
+        no-caps
+        icon="add"
+        label="Novo tópico"
+        class="new-topic-btn"
+        @click="showCreate = true"
+      />
     </div>
 
-    <!-- L2: Título (esq) | Busca + Novo tópico (dir) -->
+    <!-- L2: título + busca -->
     <div class="row items-center q-mb-md header-row card-head">
       <div class="text-h6 text-primary text-bold">{{ categoryTitle }}</div>
       <q-space />
@@ -29,15 +39,6 @@
         >
           <template #append><q-icon name="search" /></template>
         </q-input>
-        <q-btn
-          :style="{ backgroundColor: 'var(--system-color)' }"
-          unelevated
-          no-caps
-          icon="add"
-          label="Novo tópico"
-          class="pill-btn"
-          @click="showCreate = true"
-        />
       </div>
     </div>
 
@@ -53,30 +54,25 @@
         @click="$router.push({ name: 'forum-thread', params: { threadId: t.id } })"
       >
         <q-card-section class="row items-start card-row">
+          <!-- Avatar -->
           <q-avatar size="40px" color="blue-2" text-color="blue-10" class="q-mr-md">
             {{ t.authorEmail?.charAt(0).toUpperCase() }}
           </q-avatar>
 
+          <!-- Conteúdo -->
           <div class="col">
-            <div class="row items-center card-title-row">
-              <div class="text-body1 text-weight-medium ellipsis">{{ t.title }}</div>
-              <q-space />
-              <q-chip
-                dense
-                outline
-                :style="{ backgroundColor: 'var(--system-color)' }"
-                text-color="primary"
-                class="q-ml-sm view-chip"
-              >
+            <!-- Título + visualizações na mesma linha -->
+            <div class="row items-start card-title-row">
+              <div class="text-body1 text-weight-medium card-title">
+                {{ t.title }}
+              </div>
+              <q-chip dense outline color="primary" text-color="primary" class="view-chip">
                 <q-icon name="visibility" size="16px" class="q-mr-xs" /> {{ t.views || 0 }}
               </q-chip>
             </div>
 
-            <div class="text-caption text-grey-7 q-mt-xs">
-              {{ t.authorEmail }} • {{ formatDate(t.createdAt) }}
-            </div>
-
-            <div class="q-mt-sm row q-gutter-xs tags-row">
+            <!-- Tags no meio -->
+            <div class="q-mt-xs row q-gutter-xs tags-row">
               <q-chip
                 v-for="tag in t.tags || []"
                 :key="tag"
@@ -88,6 +84,11 @@
               >
                 {{ tag }}
               </q-chip>
+            </div>
+
+            <!-- Rodapé: email + data/hora -->
+            <div class="text-caption text-grey-7 card-footer">
+              {{ t.authorEmail }} • {{ formatDate(t.createdAt) }}
             </div>
           </div>
         </q-card-section>
@@ -105,7 +106,7 @@
           crie um novo tópico nesta categoria.
         </div>
         <q-btn
-          :style="{ backgroundColor: 'var(--system-color)' }"
+          :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
           unelevated
           rounded
           no-caps
@@ -155,15 +156,7 @@
               />
             </div>
             <div class="col-auto">
-              <q-btn
-                dense
-                outline
-                :style="{ backgroundColor: 'var(--system-color)' }"
-                icon="add"
-                label="Add"
-                no-caps
-                @click="addTag"
-              />
+              <q-btn dense outline color="primary" icon="add" label="Add" no-caps @click="addTag" />
             </div>
           </div>
 
@@ -174,7 +167,7 @@
               removable
               @remove="removeTag(i)"
               outline
-              :style="{ backgroundColor: 'var(--system-color)' }"
+              color="primary"
               text-color="primary"
               class="q-mr-xs q-mb-xs"
             >
@@ -185,8 +178,9 @@
         <q-separator />
         <q-card-actions align="right">
           <q-btn flat label="Cancelar" v-close-popup />
+          <!-- Botão Criar com a MESMA cor do SOS -->
           <q-btn
-            :style="{ backgroundColor: 'var(--system-color)' }"
+            :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
             unelevated
             rounded
             no-caps
@@ -206,7 +200,7 @@
 <script setup>
 import { onMounted, ref, computed } from 'vue'
 import { useRoute } from 'vue-router'
-import ForumService from 'src/services/ForumService'
+import { ForumService } from 'src/services/ForumService'
 import { Notify, date } from 'quasar'
 
 const route = useRoute()
@@ -257,7 +251,7 @@ async function fetchThreads(p = page.value) {
   loading.value = true
   page.value = p
   try {
-    const res = await ForumService.GetThreads({
+    const res = await ForumService.getThreads({
       categoryId,
       page: page.value,
       pageSize,
@@ -267,7 +261,7 @@ async function fetchThreads(p = page.value) {
     total.value = res.total || 0
   } catch (e) {
     Notify.create({ type: 'negative', message: 'Falha ao carregar tópicos.' })
-    console.error('GetThreads:', e)
+    console.error('getThreads:', e)
   } finally {
     loading.value = false
   }
@@ -280,7 +274,7 @@ async function create() {
   }
   saving.value = true
   try {
-    await ForumService.CreateThread(form.value)
+    await ForumService.createThread(form.value)
     showCreate.value = false
     form.value = { title: '', firstPostContent: '', tags: [], categoryId }
     await fetchThreads(1)
@@ -300,6 +294,13 @@ onMounted(fetchThreads)
 .threads-page {
   background: #f6f9fc;
   min-height: 100vh;
+}
+
+/* botão Novo tópico retangular */
+.new-topic-btn {
+  border-radius: 8px;
+  padding: 6px 16px;
+  font-weight: 600;
 }
 
 /* =================== HEADER =================== */
@@ -334,29 +335,45 @@ onMounted(fetchThreads)
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
 }
 
-/* linha do card permite quebrar no mobile */
+/* linha do card */
 .card-row {
   display: flex;
   flex-wrap: nowrap;
 }
+
+/* título + visualização */
 .card-title-row {
   display: flex;
-  align-items: center;
-  flex-wrap: nowrap;
-  gap: 8px;
-  min-width: 0; /* habilita ellipsis */
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
 }
+
+.card-title {
+  flex: 1 1 auto;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  word-break: break-word;
+}
+
 .view-chip {
   flex: 0 0 auto;
 }
 
-/* chips/tags */
+/* tags no meio */
 .tags-row {
   flex-wrap: wrap;
+  margin-top: 6px;
 }
 .tag-chip {
   background: #e9eef6 !important;
   border-radius: 6px;
+}
+
+/* rodapé: email + data/hora */
+.card-footer {
+  margin-top: 8px;
 }
 
 /* estado vazio */
@@ -364,7 +381,7 @@ onMounted(fetchThreads)
   min-height: 40vh;
 }
 
-/* botão estilo pílula (reutilizável) */
+/* botão estilo pílula (usado em outros lugares) */
 .pill-btn {
   border-radius: 9999px !important;
   padding: 6px 22px;
@@ -372,7 +389,7 @@ onMounted(fetchThreads)
   transition: all 0.2s ease;
 }
 .pill-btn:hover {
-  box-shadow: 0 2px 10px rgba(33, 150, 243, 0.25);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
 }
 
 /* =================== DIALOG =================== */
@@ -397,9 +414,6 @@ onMounted(fetchThreads)
 
 /* Mobile grande */
 @media (max-width: 760px) {
-  /* header quebra em 2 linhas:
-     - título ocupa a linha de cima,
-     - busca+botão descem e ocupam 100% */
   .card-head .text-h6 {
     flex: 1 0 100%;
     margin-bottom: 6px;
@@ -414,23 +428,15 @@ onMounted(fetchThreads)
     max-width: 100%;
   }
 
-  /* card: avatar sobe, conteúdo quebra para baixo */
   .card-row {
     flex-wrap: wrap;
   }
   .card-row .q-avatar {
     margin-bottom: 8px;
   }
-  .view-chip {
-    margin-left: auto;
-  }
 
-  /* título/chip em linhas separadas para não cortar texto */
   .card-title-row {
-    flex-wrap: wrap;
-  }
-  .card-title-row .text-body1 {
-    flex: 1 1 100%;
+    align-items: flex-start;
   }
 }
 

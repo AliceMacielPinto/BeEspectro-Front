@@ -58,31 +58,74 @@ import ModerationService from 'src/services/ModerationService'
 export default {
   data() {
     return {
+      modulesEnabled: [],
+
       items: [
-        { icon: 'edit', label: 'BLOG', route: '/blog' },
-        { icon: 'smart_toy', label: 'ASSISTENTE VIRTUAL', route: '/assistente' },
-        { icon: 'event', label: 'CALENDÁRIO', route: '/calendario' },
-        { icon: 'medical_services', label: 'CONSULTAS', route: '/agendarConsulta' },
-        { icon: 'history', label: 'HISTÓRICO DE SAÚDE', route: '/historicoDeSaude' },
-        { icon: 'medical_information', label: 'PROFISSIONAIS', route: '/professionals' },
-        { icon: 'volunteer_activism', label: 'ACOLHIMENTO', route: '/welcome' },
-        { icon: 'diversity_1', label: 'FÓRUM', route: '/forum' },
-        { icon: 'emoji_objects', label: 'ATIVIDADES', route: '/activities' },
-        { icon: 'menu_book', label: 'EDUCAÇÃO', route: '/education/menu' },
-        { icon: 'event_available', label: 'DIÁRIO', route: '/diario' },
-        { icon: 'assignment', label: 'PRÉ-DIAGNÓSTICO', route: '/pre-diagnostico' },
+        { icon: 'edit', label: 'BLOG', route: '/blog', module: 'BLOG' },
+        {
+          icon: 'smart_toy',
+          label: 'ASSISTENTE VIRTUAL',
+          route: '/assistente',
+          module: 'ASSISTENTE',
+        },
+        { icon: 'event', label: 'CALENDÁRIO', route: '/calendario', module: 'CALENDARIO' },
+        {
+          icon: 'medical_services',
+          label: 'CONSULTAS',
+          route: '/agendarConsulta',
+          module: 'CONSULTAS',
+        },
+        {
+          icon: 'history',
+          label: 'HISTÓRICO DE SAÚDE',
+          route: '/historicoDeSaude',
+          module: 'HISTORICO_SAUDE',
+        },
+        {
+          icon: 'medical_information',
+          label: 'PROFISSIONAIS',
+          route: '/professionals',
+          module: 'PROFISSIONAIS',
+        },
+        {
+          icon: 'volunteer_activism',
+          label: 'ACOLHIMENTO',
+          route: '/welcome',
+          module: 'ACOLHIMENTO',
+        },
+        { icon: 'diversity_1', label: 'FÓRUM', route: '/forum', module: 'FORUM' },
+        { icon: 'emoji_objects', label: 'ATIVIDADES', route: '/activities', module: 'ATIVIDADES' },
+        { icon: 'menu_book', label: 'EDUCAÇÃO', route: '/education/menu', module: 'EDUCACAO' },
+        { icon: 'event_available', label: 'DIÁRIO', route: '/diario', module: 'DIARIO' },
+        {
+          icon: 'assignment',
+          label: 'PRÉ-DIAGNÓSTICO',
+          route: '/pre-diagnostico',
+          module: 'PREDIAGNOSTICO',
+        },
         {
           icon: 'theater_comedy',
           label: 'ESTRATÉGIAS EMOCIONAIS',
           route: '/estrategiasEmocionais',
+          module: 'EMOCOES',
         },
-        { icon: 'location_on', label: 'MAPA DE LOCAIS ACESSÍVEIS', route: '/mapa' },
-        { icon: 'gavel', label: 'MODERAÇÃO', route: '/moderation', isAdmin: true },
+        { icon: 'location_on', label: 'MAPA DE LOCAIS ACESSÍVEIS', route: '/mapa', module: 'MAPA' },
+        {
+          icon: 'gavel',
+          label: 'MODERAÇÃO',
+          route: '/moderation',
+          module: 'MODERACAO',
+          adminOnly: true,
+        },
       ],
       userType: parseInt(localStorage.getItem('typeOfUser')) || 0,
     }
   },
   async mounted() {
+    const email = localStorage.getItem('email')
+    const res = await BeEspectroService.getUser(email)
+
+    this.modulesEnabled = res.data.modulesEnabled ? res.data.modulesEnabled.split(';') : []
     if (this.isAdmin) {
       try {
         const res = await BeEspectroService.GetPendentNotices()
@@ -111,8 +154,18 @@ export default {
     //Filtra os cards conforme permissão
     visibleItems() {
       return this.items.filter((item) => {
-        if (!item.adminOnly) return true
-        return this.isAdminOrWhitelisted
+        // 🔸 1️⃣ Se for um módulo exclusivo de admin → ignora modulesEnabled
+        if (item.adminOnly) {
+          return this.isAdminOrWhitelisted
+        }
+
+        // 🔸 2️⃣ Se não estiver habilitado pelo usuário → não exibe
+        if (!this.modulesEnabled.includes(item.module)) {
+          return false
+        }
+
+        // 🔸 3️⃣ Caso contrário → exibe normalmente
+        return true
       })
     },
   },

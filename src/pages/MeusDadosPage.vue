@@ -75,20 +75,61 @@
 
               <q-item>
                 <q-item-section>
-                  <span><strong>Cor do sistema:</strong></span>
+                  <q-select
+                    v-model="user.modulesEnabled"
+                    :options="allModules"
+                    multiple
+                    emit-value
+                    map-options
+                    use-chips
+                    filled
+                    dense
+                    label="Módulos habilitados"
+                    class="modules-select"
+                    popup-content-class="modules-select-popup"
+                  >
+                    <template #prepend>
+                      <q-icon name="apps" color="primary" />
+                    </template>
 
+                    <template #selected-item="scope">
+                      <q-chip
+                        removable
+                        @remove="scope.removeAtIndex(scope.index)"
+                        class="module-chip"
+                        color="primary"
+                        text-color="white"
+                      >
+                        {{ scope.opt.label }}
+                      </q-chip>
+                    </template>
+                  </q-select>
+                </q-item-section>
+              </q-item>
+
+              <q-item clickable v-ripple @click="showColorPicker = !showColorPicker">
+                <q-item-section>
+                  <div class="row items-center justify-between">
+                    <span><strong>Cor do sistema</strong></span>
+                    <q-icon :name="showColorPicker ? 'expand_less' : 'expand_more'" />
+                  </div>
+                </q-item-section>
+              </q-item>
+
+              <transition name="fade-slide">
+                <div v-if="showColorPicker" class="q-pa-sm">
                   <q-color
                     v-model="user.color"
                     format-model="hex"
                     default-view="palette"
                     class="q-mt-sm"
                   />
-                </q-item-section>
-              </q-item>
+                </div>
+              </transition>
 
               <q-btn
                 label="Salvar"
-                :style="{ backgroundColor: 'var(--system-color)' }"
+                :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
                 class="q-mt-md"
                 @click="updateUser"
               />
@@ -107,7 +148,7 @@ import { useQuasar } from 'quasar'
 import { useRouter } from 'vue-router'
 const router = useRouter()
 const $q = useQuasar()
-const defaultAvatar = 'https://cdn.quasar.dev/img/avatar.png'
+const defaultAvatar = 'https://cdn-icons-png.flaticon.com/512/149/149071.png'
 const user = ref({
   name: '',
   email: '',
@@ -117,7 +158,26 @@ const user = ref({
   legalGuardian: '',
   photo: null,
   color: '#4095c6',
+  modulesEnabled: [],
 })
+const showColorPicker = ref(false)
+
+const allModules = [
+  { label: 'BLOG', value: 'BLOG' },
+  { label: 'ASSISTENTE VIRTUAL', value: 'ASSISTENTE' },
+  { label: 'CALENDÁRIO', value: 'CALENDARIO' },
+  { label: 'CONSULTAS', value: 'CONSULTAS' },
+  { label: 'HISTÓRICO DE SAÚDE', value: 'HISTORICO_SAUDE' },
+  { label: 'PROFISSIONAIS', value: 'PROFISSIONAIS' },
+  { label: 'ACOLHIMENTO', value: 'ACOLHIMENTO' },
+  { label: 'FÓRUM', value: 'FORUM' },
+  { label: 'ATIVIDADES', value: 'ATIVIDADES' },
+  { label: 'EDUCAÇÃO', value: 'EDUCACAO' },
+  { label: 'DIÁRIO', value: 'DIARIO' },
+  { label: 'PRÉ-DIAGNÓSTICO', value: 'PREDIAGNOSTICO' },
+  { label: 'EMOÇÕES', value: 'EMOCOES' },
+  { label: 'MAPA ACESSÍVEL', value: 'MAPA' },
+]
 
 const circleUsers = ref([]) // Lista do círculo para o select
 const isMinor = computed(() => {
@@ -144,12 +204,16 @@ const loadUser = async () => {
     const response = await BeEspectroService.getUser(email)
     console.log('response: ', response)
     if (response?.data) {
-      const { name, lastName, email: userEmail, dateOfBirth, photo } = response.data
+      const { name, lastName, email: userEmail, dateOfBirth, photo, color } = response.data
 
       // Junta name + lastName antes de setar no objeto reativo
       user.value.name = `${name} ${lastName}`.trim()
       user.value.email = userEmail
       user.value.photo = photo || null
+      user.value.color = color || '#4095c6'
+      user.value.modulesEnabled = response.data.modulesEnabled
+        ? response.data.modulesEnabled.split(';')
+        : []
 
       // Converte data ISO para dd/mm/aaaa
       if (dateOfBirth) {
@@ -199,10 +263,12 @@ const updateUser = async () => {
 
     const userData = {
       ...user.value,
+      modulesEnabled: user.value.modulesEnabled.join(';'),
       dateOfBirth: user.value.dateOfBirth
         ? new Date(user.value.dateOfBirth.split('/').reverse().join('-')).toISOString()
         : null,
     }
+
     localStorage.setItem('systemColor', user.value.color)
 
     await BeEspectroService.updateUser(user.value.email, userData)
@@ -227,6 +293,17 @@ onMounted(async () => {
 </script>
 
 <style scoped>
+.fade-slide-enter-active,
+.fade-slide-leave-active {
+  transition: all 0.25s ease;
+}
+
+.fade-slide-enter-from,
+.fade-slide-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
 .top-section {
   background-color: var(--system-color);
   height: 25vh;
@@ -329,5 +406,43 @@ onMounted(async () => {
   font-size: 14px;
   padding: 12px;
   color: #000;
+}
+.modules-select >>> .q-field__control {
+  border-radius: 12px;
+  background: rgba(64, 149, 198, 0.12);
+  border: 1.5px solid rgba(64, 149, 198, 0.3);
+}
+
+.modules-select >>> .q-field__label {
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.module-chip {
+  border-radius: 14px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.modules-select-popup {
+  border-radius: 16px !important;
+  padding: 4px 0;
+  background: white !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+.modules-select-popup .q-item {
+  border-radius: 10px;
+  margin: 4px 8px;
+}
+
+.modules-select-popup .q-item--active {
+  background-color: var(--system-color) !important;
+  color: white !important;
+}
+
+.modules-select-popup .q-item:hover {
+  background-color: rgba(64, 149, 198, 0.15);
 }
 </style>

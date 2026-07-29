@@ -1,18 +1,9 @@
 <template>
   <q-page padding>
-    <!-- Botão Voltar -->
-    <q-btn
-      flat
-      dense
-      color="black"
-      icon="arrow_back"
-      label="Voltar"
-      no-caps
-      @click="router.push('/home')"
-    />
-
-    <!-- Título -->
-    <h5 class="text-bold q-mb-lg">Educação</h5>
+    <div class="row items-center q-mb-md">
+      <q-btn flat round dense icon="arrow_back" @click="$router.push('/home')" />
+      <div class="text-h6 q-ml-sm">EDUCAÇÃO</div>
+    </div>
 
     <!--Grid de opções -->
     <div class="menu-grid">
@@ -126,7 +117,6 @@ const router = useRouter()
   }
 }
 
-/* Mobile: 1 coluna, tudo já ocupa 100% naturalmente */
 @media (max-width: 600px) {
   .menu-grid {
     grid-template-columns: 1fr;

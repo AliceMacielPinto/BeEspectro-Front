@@ -1,31 +1,31 @@
 import axios from 'axios'
-
+import { API_LOCAL } from './apiConfig' //API_LOCAL,
 class HealthHistoryServices {
   constructor() {
     //    const isLocalhost = window.location.hostname === 'localhost'
 
     this.api = axios.create({
-      baseURL:
-        'https://beespectro2-amdcc5aba2fqaban.canadacentral-01.azurewebsites.net/api/HealthHistory',
+      baseURL: API_LOCAL,
+      // 'https://beespectro2-amdcc5aba2fqaban.canadacentral-01.azurewebsites.net/api/HealthHistory',
       //'https://beespectro-h6bpbyhah3g3dzhs.brazilsouth-01.azurewebsites.net/api/HealthHistory',
     })
   }
 
   // ---------------- EXAMES ----------------
   async CreateExam(exam) {
-    return this.api.post(`/CreateExam`, exam)
+    return this.api.post(`/HealthHistory/CreateExam`, exam)
   }
   async UpdateExam(Id, exam) {
-    return this.api.put(`/UpdateExam/${Id}`, exam)
+    return this.api.put(`/HealthHistory/UpdateExam/${Id}`, exam)
   }
   async GetExamsByUser(Email) {
-    return this.api.get(`/GetExamsByUser/${Email}`)
+    return this.api.get(`/HealthHistory/GetExamsByUser/${Email}`)
   }
   async GetExam(Id) {
-    return this.api.get(`/GetExam/${Id}`)
+    return this.api.get(`/HealthHistory/GetExam/${Id}`)
   }
   async DeleteExam(Id) {
-    return this.api.delete(`/DeleteExam/${Id}`)
+    return this.api.delete(`/HealthHistory/DeleteExam/${Id}`)
   }
 
   // ---------------- TERAPIAS ----------------
@@ -40,15 +40,15 @@ class HealthHistoryServices {
     if (therapy.observations) formData.append('Observations', therapy.observations)
     if (file) formData.append('File', file)
 
-    return this.api.post(`/Therapies`, formData)
+    return this.api.post(`/HealthHistory/Therapies`, formData)
   }
 
   async GetTherapiesByEmail(email) {
-    return this.api.get(`/Therapies/ByEmail/${encodeURIComponent(email)}`)
+    return this.api.get(`/HealthHistory/Therapies/ByEmail/${encodeURIComponent(email)}`)
   }
 
   async GetTherapyById(id) {
-    return this.api.get(`/Therapies/ById/${encodeURIComponent(id)}`)
+    return this.api.get(`/HealthHistory/Therapies/ById/${encodeURIComponent(id)}`)
   }
 
   async UpdateTherapy(id, therapy, file) {
@@ -61,11 +61,11 @@ class HealthHistoryServices {
     if (therapy.observations) formData.append('Observations', therapy.observations)
     if (file) formData.append('File', file)
 
-    return this.api.put(`/Therapies/Update/${encodeURIComponent(id)}`, formData)
+    return this.api.put(`/HealthHistory/Therapies/Update/${encodeURIComponent(id)}`, formData)
   }
 
   async DeleteTherapy(id) {
-    return this.api.delete(`/Therapies/Delete/${encodeURIComponent(id)}`)
+    return this.api.delete(`/HealthHistory/Therapies/Delete/${encodeURIComponent(id)}`)
   }
 
   // ---------------- TRATAMENTOS ----------------
@@ -84,15 +84,15 @@ class HealthHistoryServices {
     if (treatment.observations) formData.append('Observations', treatment.observations)
     if (file) formData.append('File', file)
 
-    return this.api.post(`/Treatments`, formData)
+    return this.api.post(`/HealthHistory/Treatments`, formData)
   }
 
   async GetTreatmentsByEmail(email) {
-    return this.api.get(`/Treatments/ByEmail/${encodeURIComponent(email)}`)
+    return this.api.get(`/HealthHistory/Treatments/ByEmail/${encodeURIComponent(email)}`)
   }
 
   async GetTreatmentById(id) {
-    return this.api.get(`/Treatments/ById/${encodeURIComponent(id)}`)
+    return this.api.get(`/HealthHistory/Treatments/ById/${encodeURIComponent(id)}`)
   }
 
   async UpdateTreatment(id, treatment, file) {
@@ -108,45 +108,45 @@ class HealthHistoryServices {
     if (treatment.observations) formData.append('Observations', treatment.observations)
     if (file) formData.append('File', file)
 
-    return this.api.put(`/Treatments/Update/${encodeURIComponent(id)}`, formData)
+    return this.api.put(`/HealthHistory/Treatments/Update/${encodeURIComponent(id)}`, formData)
   }
 
   async DeleteTreatment(id) {
-    return this.api.delete(`/Treatments/Delete/${encodeURIComponent(id)}`)
+    return this.api.delete(`/HealthHistory/Treatments/Delete/${encodeURIComponent(id)}`)
   }
 
   // ---------------- MEDICAMENTOS ----------------
   async CreateMedicine(medicine) {
-    return this.api.post(`/CreateMedicine`, medicine)
+    return this.api.post(`/HealthHistory/CreateMedicine`, medicine)
   }
   async UpdateMedicine(Id, medicine) {
-    return this.api.put(`/UpdateMedicine/${Id}`, medicine)
+    return this.api.put(`/HealthHistory/UpdateMedicine/${Id}`, medicine)
   }
   async GetMedicinesByUser(Email) {
-    return this.api.get(`/GetMedicinesByUser/${Email}`)
+    return this.api.get(`/HealthHistory/GetMedicinesByUser/${Email}`)
   }
   async GetMedicine(Id) {
-    return this.api.get(`/GetMedicine/${Id}`)
+    return this.api.get(`/HealthHistory/GetMedicine/${Id}`)
   }
   async DeleteMedicine(Id) {
-    return this.api.delete(`/DeleteMedicine/${Id}`)
+    return this.api.delete(`/HealthHistory/DeleteMedicine/${Id}`)
   }
 
   // ---------------- ANOTAÇÕES ----------------
   async CreateNote(note) {
-    return this.api.post(`/CreateNote`, note)
+    return this.api.post(`/HealthHistory/CreateNote`, note)
   }
   async UpdateNote(Id, note) {
-    return this.api.put(`/UpdateNote/${Id}`, note)
+    return this.api.put(`/HealthHistory/UpdateNote/${Id}`, note)
   }
   async GetNotesByUser(Email) {
-    return this.api.get(`/GetNotesByUser/${Email}`)
+    return this.api.get(`/HealthHistory/GetNotesByUser/${Email}`)
   }
   async GetNote(Id) {
-    return this.api.get(`/GetNote/${Id}`)
+    return this.api.get(`/HealthHistory/GetNote/${Id}`)
   }
   async DeleteNote(Id) {
-    return this.api.delete(`/DeleteNote/${Id}`)
+    return this.api.delete(`/HealthHistory/DeleteNote/${Id}`)
   }
 }
 

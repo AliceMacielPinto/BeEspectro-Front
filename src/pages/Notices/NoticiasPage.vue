@@ -6,7 +6,7 @@
       <div class="text-h6">NOTÍCIAS</div>
       <q-btn
         label="NOVA NOTÍCIA"
-        :style="{ backgroundColor: 'var(--system-color)' }"
+        :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
         unelevated
         class="text-bold"
         style="min-width: 140px; height: 36px; border-radius: 4px"
@@ -31,20 +31,20 @@
     <div class="row q-mb-md q-gutter-sm">
       <q-btn
         :flat="currentTab !== 'all'"
-        :style="{ backgroundColor: 'var(--system-color)' }"
+        :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
         label="Todas"
         @click="carregarTodas"
       />
       <q-btn
         :flat="currentTab !== 'mine'"
-        :style="{ backgroundColor: 'var(--system-color)' }"
+        :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
         label="Minhas"
         @click="carregarMinhas"
       />
       <q-btn
         v-if="userType === 5"
         :flat="currentTab !== 'pending'"
-        :style="{ backgroundColor: 'var(--system-color)' }"
+        :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
         label="Pendentes"
         @click="carregarPendentes"
       />
@@ -52,7 +52,7 @@
 
     <!-- Spinner -->
     <div v-if="loading" class="flex flex-center q-my-lg">
-      <q-spinner-dots :style="{ backgroundColor: 'var(--system-color)' }" size="40px" />
+      <q-spinner-dots color="primary" size="40px" />
     </div>
 
     <!-- Lista -->
@@ -123,7 +123,7 @@
                   round
                   dense
                   icon="edit"
-                  :style="{ backgroundColor: 'var(--system-color)' }"
+                  color="primary"
                   flat
                   @click.stop="editarNoticia(noticia.id)"
                 />

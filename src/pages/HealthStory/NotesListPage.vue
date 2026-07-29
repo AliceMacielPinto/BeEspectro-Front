@@ -5,7 +5,7 @@
       <q-btn flat round dense icon="arrow_back" @click="$router.back()" />
       <div class="text-h6">Anotações</div>
       <q-btn
-        :style="{ backgroundColor: 'var(--system-color)' }"
+        :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
         label="Adicionar"
         @click="adicionarAnotacao"
       />

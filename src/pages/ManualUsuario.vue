@@ -1,5 +1,8 @@
 <template>
   <q-page padding class="manual-page">
+    <div class="row items-center q-mb-md">
+      <q-btn flat round dense icon="arrow_back" @click="$router.back()" />
+    </div>
     <div class="text-center q-mb-lg">
       <div class="text-h5 text-primary text-bold">Manual do Usuário</div>
       <div class="text-subtitle2 text-grey-7">Aprenda a usar o ESPECTRO em poucos minutos!</div>

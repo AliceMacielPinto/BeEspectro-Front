@@ -108,7 +108,7 @@
           <q-btn flat no-caps icon="delete_sweep" label="Limpar rascunho" @click="clearDraft" />
           <q-btn outline no-caps icon="save" label="Salvar rascunho" @click="persistDraft" />
           <q-btn
-            :style="{ backgroundColor: 'var(--system-color)' }"
+            :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
             no-caps
             icon-right="send"
             label="Enviar"

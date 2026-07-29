@@ -4,7 +4,7 @@
       <q-btn flat round dense icon="arrow_back" @click="$router.back()" />
       <div class="text-h6">Histórias de Emoções</div>
       <q-btn
-        :style="{ backgroundColor: 'var(--system-color)' }"
+        :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
         label="Nova História"
         @click="novaHistoria"
       />
@@ -18,12 +18,7 @@
 
       <q-card-actions align="right">
         <q-btn flat icon="play_arrow" color="positive" @click="abrirHistoria(story.id)" />
-        <q-btn
-          flat
-          icon="edit"
-          :style="{ backgroundColor: 'var(--system-color)' }"
-          @click="editarHistoria(story.id)"
-        />
+        <q-btn flat icon="edit" color="primary" @click="editarHistoria(story.id)" />
         <q-btn flat icon="delete" color="negative" @click="excluirHistoria(story.id)" />
       </q-card-actions>
     </q-card>

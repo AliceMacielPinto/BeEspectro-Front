@@ -13,7 +13,7 @@
     />
 
     <!-- Título -->
-    <h5 class="text-bold q-mb-lg">
+    <h5 class="text-primary text-bold q-mb-lg">
       {{ isEdit ? 'Editar Atividade' : 'Nova Atividade' }}
     </h5>
 
@@ -91,6 +91,7 @@
         emit-value
         map-options
       >
+        <!-- Opções na lista -->
         <template v-slot:option="scope">
           <q-item clickable v-bind="scope.itemProps">
             <q-item-section avatar>
@@ -105,6 +106,22 @@
             </q-item-section>
             <q-item-section>{{ scope.opt.label }}</q-item-section>
           </q-item>
+        </template>
+
+        <!-- Exibição da cor selecionada -->
+        <template v-slot:selected-item="scope">
+          <div class="row items-center no-wrap">
+            <div
+              :style="{
+                backgroundColor: scope.opt.value,
+                width: '20px',
+                height: '20px',
+                borderRadius: '50%',
+                marginRight: '8px',
+              }"
+            ></div>
+            <span>{{ scope.opt.label }}</span>
+          </div>
         </template>
       </q-select>
 
@@ -127,7 +144,7 @@
         <q-btn label="Cancelar" color="grey" flat @click="router.push('/activities')" />
         <q-btn
           label="Salvar"
-          :style="{ backgroundColor: 'var(--system-color)' }"
+          color="primary"
           type="submit"
           class="q-px-md q-py-sm"
           style="border-radius: 20px"

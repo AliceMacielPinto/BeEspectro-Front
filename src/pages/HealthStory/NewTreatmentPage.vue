@@ -102,7 +102,7 @@
       <div class="row justify-end">
         <q-btn
           label="Salvar"
-          :style="{ backgroundColor: 'var(--system-color)' }"
+          :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
           type="submit"
           class="q-px-lg"
           style="border-radius: 20px"

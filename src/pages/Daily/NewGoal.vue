@@ -52,7 +52,7 @@
         </div>
 
         <q-btn
-          :style="{ backgroundColor: 'var(--system-color)' }"
+          :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
           label="Adicionar opção"
           flat
           icon="add"
@@ -64,7 +64,7 @@
       <div class="text-center q-mt-md">
         <q-btn
           type="submit"
-          :style="{ backgroundColor: 'var(--system-color)' }"
+          :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
           label="Salvar"
           rounded
           class="q-px-xl"

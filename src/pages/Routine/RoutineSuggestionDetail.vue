@@ -13,13 +13,7 @@
         class="q-pa-md rounded-borders shadow-2 hover-card"
       >
         <div class="row items-center no-wrap">
-          <q-radio
-            v-model="selected"
-            :val="index"
-            :style="{ backgroundColor: 'var(--system-color)' }"
-            size="md"
-            class="q-mr-sm"
-          />
+          <q-radio v-model="selected" :val="index" color="primary" size="md" class="q-mr-sm" />
           <div class="col text-subtitle1">
             {{ activity.name }} por
             <q-badge
@@ -86,7 +80,7 @@
 
     <!-- Botão Salvar -->
     <q-btn
-      :style="{ backgroundColor: 'var(--system-color)' }"
+      :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
       label="Salvar como rotina"
       class="full-width q-mt-xl"
       size="lg"

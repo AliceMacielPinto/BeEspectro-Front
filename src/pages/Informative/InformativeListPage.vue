@@ -7,7 +7,7 @@
         <div class="text-h7 q-ml-sm">INFORMATIVOS</div>
       </div>
       <q-btn
-        :style="{ backgroundColor: 'var(--system-color)' }"
+        :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
         label="Novo Informativo"
         @click="novoInformativo"
       />
@@ -30,20 +30,20 @@
     <div class="row q-mb-md q-gutter-sm">
       <q-btn
         :flat="currentTab !== 'all'"
-        :style="{ backgroundColor: 'var(--system-color)' }"
+        :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
         label="Todos os informativos"
         @click="carregarTodas"
       />
       <q-btn
         :flat="currentTab !== 'mine'"
-        :style="{ backgroundColor: 'var(--system-color)' }"
+        :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
         label="Meus informativos"
         @click="carregarMinhas"
       />
       <q-btn
         v-if="userType === 5"
         :flat="currentTab !== 'pending'"
-        :style="{ backgroundColor: 'var(--system-color)' }"
+        :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
         label="Aguardando aprovação"
         @click="carregarPendentes"
       />
@@ -51,7 +51,7 @@
 
     <!-- Lista de informativos -->
     <div v-if="loading" class="text-center q-my-lg">
-      <q-spinner :style="{ backgroundColor: 'var(--system-color)' }" size="40px" />
+      <q-spinner color="primary" size="40px" />
     </div>
 
     <div v-else>

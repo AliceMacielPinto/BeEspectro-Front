@@ -12,7 +12,7 @@
       <q-input v-model="form.PatientEmail" label="Email do Paciente" outlined required />
       <q-input v-model="form.MedicineName" label="Nome do medicamento" outlined required />
       <q-input v-model="form.Description" label="Descrição" outlined required />
-      <q-input v-model="form.Dosage" label="Dosagem (por kg)" outlined required />
+      <q-input v-model="form.Dosage" label="Dosagem (mg por kg))" outlined required />
       <q-input
         v-model="form.PatientWeight"
         label="Peso do paciente (kg)"
@@ -26,7 +26,7 @@
       <div class="row justify-center q-mt-md">
         <q-btn
           label="Calcular automaticamente"
-          :style="{ backgroundColor: 'var(--system-color)' }"
+          :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
           rounded
           @click="calcularDose"
         />
@@ -36,7 +36,7 @@
       <div class="row justify-center q-mt-lg">
         <q-btn
           label="Salvar"
-          :style="{ backgroundColor: 'var(--system-color)' }"
+          :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
           type="submit"
           rounded
           class="q-px-xl"

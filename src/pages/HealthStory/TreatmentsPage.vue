@@ -16,7 +16,7 @@
     <div class="row items-center justify-between q-mb-md">
       <h5 class="text-bold">Tratamentos</h5>
       <q-btn
-        :style="{ backgroundColor: 'var(--system-color)' }"
+        :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
         label="Adicionar Tratamento"
         no-caps
         unelevated
@@ -80,7 +80,7 @@
           <q-btn
             dense
             flat
-            :style="{ backgroundColor: 'var(--system-color)' }"
+            :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
             icon="edit"
             label="Editar"
             @click="$router.push(`/health-history/edit-treatment/${t.healthTreatmentId}`)"

@@ -63,7 +63,7 @@
                 flat
                 round
                 dense
-                :style="{ backgroundColor: 'var(--system-color)' }"
+                color="primary"
                 icon="edit"
                 @click.stop="openEditTasks"
                 class="q-mr-xs"
@@ -409,7 +409,7 @@
           <q-btn
             flat
             label="Salvar"
-            :style="{ backgroundColor: 'var(--system-color)' }"
+            :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
             @click="saveTasks"
           />
         </q-card-actions>

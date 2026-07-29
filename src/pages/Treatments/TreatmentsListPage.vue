@@ -7,7 +7,7 @@
         <div class="text-h7 q-ml-sm">TRATAMENTOS</div>
       </div>
       <q-btn
-        :style="{ backgroundColor: 'var(--system-color)' }"
+        :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
         label="Novo Tratamento"
         @click="novoTratamento"
       />
@@ -16,7 +16,7 @@
     <div class="row q-mb-md q-gutter-sm">
       <q-btn
         :flat="currentTab !== 'all'"
-        :style="{ backgroundColor: 'var(--system-color)' }"
+        :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
         label="Todos os tratamentos"
         @click="carregarTodos"
       />
@@ -24,7 +24,7 @@
 
     <!-- Lista de tratamentos -->
     <div v-if="loading" class="text-center q-my-lg">
-      <q-spinner :style="{ backgroundColor: 'var(--system-color)' }" size="40px" />
+      <q-spinner color="pimary" size="40px" />
     </div>
 
     <div v-else>

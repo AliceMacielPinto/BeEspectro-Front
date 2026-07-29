@@ -16,16 +16,10 @@
 
     <h5 class="text-bold q-mb-md">Próximos Eventos</h5>
 
-    <!--
-�
-�
- Lista de eventos -->
+    <!-- 📅 Lista de eventos -->
     <div v-if="events.length > 0">
       <q-card v-for="e in events" :key="e.id" class="q-mb-lg bg-grey-2 event-card">
-        <!--
-�
-�
- Imagem de capa -->
+        <!-- 🖼️ Imagem de capa -->
         <q-img
           v-if="e.imageFile"
           :src="getImageUrl(e.imageFile)"
@@ -34,55 +28,33 @@
         />
 
         <div class="row no-wrap">
-          <!--
-�
-�
- Conteúdo -->
+          <!-- 📄 Conteúdo -->
           <div class="col-9">
             <q-card-section>
-              <!--
-�
-�
- Título e autor -->
+              <!-- 🏷️ Título e autor -->
               <div class="text-h6 text-primary">{{ e.title }}</div>
               <div class="text-caption text-grey">
                 {{ e.author || 'Organização' }}
               </div>
 
-              <!--
-�
-�
- Local -->
-              <div class="text-body2 q-mt-xs">
-                � �
-                {{ e.eventLocation || 'Online' }}
-              </div>
+              <!-- 🏛️ Local -->
+              <div class="text-body2 q-mt-xs">📍 {{ e.eventLocation || 'Online' }}</div>
 
-              <!--
-�
-�
- Data e hora -->
+              <!-- 📆 Data e hora -->
               <div class="text-body2 q-mt-xs text-weight-medium text-primary">
-                � �
-                {{ formatFullDateTime(e.eventDate, e.eventTime) }}
+                📅 {{ formatFullDateTime(e.eventDate, e.eventTime) }}
               </div>
 
-              <!--
-�
-�
- Descrição -->
+              <!-- 📝 Descrição -->
               <div class="q-mt-sm text-grey">
                 {{ e.description }}
               </div>
 
-              <!--
-�
-�
- Botão -->
+              <!-- 🔗 Botão -->
               <div class="q-mt-md">
                 <q-btn
                   v-if="e.url"
-                  :style="{ backgroundColor: 'var(--system-color)' }"
+                  color="primary"
                   label="Ver detalhes"
                   no-caps
                   rounded
@@ -93,10 +65,7 @@
             </q-card-section>
           </div>
 
-          <!--
-�
-�
- Cartela de data -->
+          <!-- 📆 Cartela de data -->
           <div class="col-3 flex flex-center">
             <div class="calendar-large">
               <div class="month">{{ formatMonth(e.eventDate) }}</div>
@@ -108,9 +77,7 @@
       </q-card>
     </div>
 
-    <!--
-⚠
- Nenhum evento -->
+    <!-- ⚠️ Nenhum evento -->
     <div v-else class="text-center text-grey q-mt-xl">Nenhum evento futuro encontrado.</div>
   </q-page>
 </template>
@@ -125,18 +92,18 @@ const router = useRouter()
 const $q = useQuasar()
 const events = ref([])
 
-//  Carregar eventos
+// 🧩 Carregar eventos
 const loadEvents = async () => {
   try {
     const response = await EducationService.GetUpcomingEducations()
     events.value = response.data || []
   } catch (err) {
-    console.error(' ❌ Erro ao carregar eventos:', err)
+    console.error('❌ Erro ao carregar eventos:', err)
     $q.notify({ type: 'negative', message: 'Erro ao carregar eventos.' })
   }
 }
 
-//  Abrir link externo (corrigido)
+// 🌐 Abrir link externo (corrigido)
 const openLink = (url) => {
   if (!url) {
     $q.notify({ type: 'warning', message: 'Nenhum link disponível para este evento.' })
@@ -162,7 +129,7 @@ const openLink = (url) => {
   }
 }
 
-//  Formatações de data
+// 📅 Formatações de data
 const formatMonth = (date) => {
   if (!date) return ''
   const d = new Date(date)
@@ -179,7 +146,7 @@ const formatYear = (date) => {
   return isNaN(d) ? '' : d.getFullYear()
 }
 
-//  Exibe data + hora em formato amigável
+// 🕒 Exibe data + hora em formato amigável
 const formatFullDateTime = (date, time) => {
   if (!date) return ''
   try {
@@ -195,7 +162,7 @@ const formatFullDateTime = (date, time) => {
   }
 }
 
-//  Caminho completo da imagem
+// 🖼️ Caminho completo da imagem
 const getImageUrl = (path) => {
   if (!path) return ''
   const baseUrl =

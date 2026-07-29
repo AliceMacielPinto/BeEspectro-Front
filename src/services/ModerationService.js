@@ -1,6 +1,6 @@
 import BeEspectroService from 'src/services/BeEspectroService' // notícias
 import EducationService from 'src/services/EducationService' // educação
-import ForumService from 'src/services/ForumService' // fórum
+import { ForumService } from 'src/services/ForumService' // fórum
 
 /* ---------------- base normalizers ---------------- */
 const baseNormalizeEducation = (c) => ({

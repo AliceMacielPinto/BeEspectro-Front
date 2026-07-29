@@ -76,7 +76,7 @@
           <div class="row justify-center q-mt-lg">
             <q-btn
               label="Voltar"
-              :style="{ backgroundColor: 'var(--system-color)' }"
+              :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
               rounded
               unelevated
               class="q-px-xl"

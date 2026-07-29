@@ -16,7 +16,7 @@
       <h5 class="text-bold">ATIVIDADES</h5>
       <div class="row q-gutter-sm header-buttons">
         <q-btn
-          :style="{ backgroundColor: 'var(--system-color)' }"
+          :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
           label="Adicionar Atividade"
           no-caps
           unelevated
@@ -25,7 +25,7 @@
           @click="router.push('/activities/form')"
         />
         <q-btn
-          :style="{ backgroundColor: 'var(--system-color)' }"
+          :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
           label="Ver Calendário"
           no-caps
           unelevated
@@ -44,12 +44,7 @@
           {{ progress.completedActivities }}/{{ progress.totalActivities }} concluídas
         </span>
       </div>
-      <q-linear-progress
-        :value="progress.percentage / 100"
-        :style="{ backgroundColor: 'var(--system-color)' }"
-        rounded
-        size="20px"
-      />
+      <q-linear-progress :value="progress.percentage / 100" color="primary" rounded size="20px" />
     </div>
 
     <!-- Filtros -->

@@ -7,7 +7,7 @@
         <div class="text-h7 q-ml-sm">Mapa</div>
       </div>
       <q-btn
-        :style="{ backgroundColor: 'var(--system-color)' }"
+        :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
         label="Adicionar Lugar"
         @click="abrirModalAdicionar = true"
       />
@@ -36,8 +36,8 @@
           />
           <q-input v-model="novoLugar.phone" label="Telefone" />
           <q-input v-model="novoLugar.openingHours" label="Horário de Funcionamento" />
-          <q-input v-model="novoLugar.latitude" label="Latitude" />
-          <q-input v-model="novoLugar.longitude" label="Longitude" />
+          <q-input v-model="novoLugar.latitude" label="Latitude" readonly />
+          <q-input v-model="novoLugar.longitude" label="Longitude" readonly />
           <q-input
             v-model="novoLugar.PlacesCharacteristics"
             label="Características (separe por vírgula)"
@@ -48,7 +48,7 @@
         <q-card-actions align="right">
           <q-btn flat label="Cancelar" color="grey" v-close-popup />
           <q-btn
-            :style="{ backgroundColor: 'var(--system-color)' }"
+            :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
             label="Salvar"
             @click="criarLugar"
           />
@@ -468,6 +468,16 @@ const carregarAvaliacoes = async (placeId) => {
 // -------------------- INICIALIZAÇÃO DO MAPA --------------------
 onMounted(async () => {
   await nextTick()
+  window.addEventListener('abrirAvaliacao', (e) => {
+    const id = e.detail
+    const lugar = lugares.value.find((x) => x.id == id)
+
+    if (lugar) {
+      lugarSelecionado.value = lugar
+      novaAvaliacao.value.placeId = id
+      abrirModalAvaliacao.value = true // ✅ agora abre!
+    }
+  })
   map.value = L.map('map').setView([-29.1678, -51.1792], 13)
 
   map.value.on('click', (e) => {

@@ -1,19 +1,10 @@
 <template>
   <q-page padding>
-    <!-- Botão Voltar -->
-    <q-btn
-      flat
-      dense
-      color="black"
-      icon="arrow_back"
-      label="Voltar"
-      no-caps
-      class="q-mb-md"
-      @click="$router.push('/home')"
-    />
-
-    <!-- Título -->
-    <h5 class="text-bold q-mb-lg">FÓRUNS</h5>
+    <!-- Cabeçalho -->
+    <div class="row items-center q-mb-md">
+      <q-btn flat round dense icon="arrow_back" @click="$router.push('/home')" />
+      <div class="text-h6 q-ml-sm">FÓRUNS</div>
+    </div>
 
     <!-- Grid de categorias -->
     <div class="menu-grid">
@@ -23,12 +14,11 @@
         class="menu-card text-white"
         :class="{ 'menu-card--wide': isAcolhimento(c.name) }"
         clickable
-        :style="{ backgroundColor: 'var(--system-color)' }"
         @click="$router.push({ name: 'forum-threads', params: { categoryId: c.id } })"
       >
         <q-card-section class="text-center">
-          <q-icon :name="getIcon(c.name)" size="56px" color="white" class="q-mb-sm" />
-          <div class="text-h6">{{ c.name }}</div>
+          <q-icon :name="getIcon(c.name)" size="48px" color="white" class="q-mb-sm" />
+          <div class="text-subtitle1 text-weight-bold">{{ c.name }}</div>
           <div class="text-caption">{{ getDescription(c.name) }}</div>
         </q-card-section>
       </q-card>
@@ -42,7 +32,7 @@
 
 <script setup>
 import { onMounted, ref } from 'vue'
-import ForumService from 'src/services/ForumService'
+import { ForumService } from 'src/services/ForumService'
 
 const categories = ref([])
 const loading = ref(true)
@@ -73,7 +63,7 @@ function isAcolhimento(name) {
 
 onMounted(async () => {
   try {
-    categories.value = await ForumService.GetCategories() // agora retorna só o array
+    categories.value = await ForumService.getCategories()
   } catch (e) {
     console.error('Erro ao carregar categorias do fórum:', e)
   } finally {
@@ -83,19 +73,22 @@ onMounted(async () => {
 </script>
 
 <style scoped>
+/* GRID */
 .menu-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(260px, 1fr));
-  gap: 24px;
+  grid-template-columns: 1fr; /* mobile */
+  gap: 12px;
   width: 100%;
-  max-width: 1000px;
   margin: 0 auto;
 }
 
+/* CARD – azul igual ao SOS */
 .menu-card {
-  height: 180px;
-  border-radius: 12px;
+  height: 120px;
+  border-radius: 14px;
   cursor: pointer;
+  background-color: #4da3d9; /* 🔵 mesma cor do botão SOS */
+  color: white;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -103,23 +96,29 @@ onMounted(async () => {
     transform 0.2s ease,
     box-shadow 0.2s ease;
 }
+
 .menu-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.18);
 }
 
-/* Faz o "Acolhimento" ocupar 2 colunas */
+/* DESKTOP */
 @media (min-width: 601px) {
+  .menu-grid {
+    grid-template-columns: repeat(2, minmax(150px, 1fr));
+    max-width: 900px;
+    gap: 16px;
+  }
+
   .menu-card--wide {
     grid-column: 1 / -1;
   }
 }
 
-/* Responsivo para mobile */
+/* MOBILE */
 @media (max-width: 600px) {
-  .menu-grid {
-    grid-template-columns: 1fr;
-    max-width: 560px;
+  .menu-card {
+    height: 110px;
   }
 }
 </style>

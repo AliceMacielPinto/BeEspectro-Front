@@ -3,7 +3,7 @@
     <!-- Botão Voltar -->
     <div class="row items-center q-mb-md">
       <q-btn flat round dense icon="arrow_back" @click="$router.back()" />
-      <span class="text-bold text-primary text-h6 q-ml-sm">CONSULTAS</span>
+      <span class="text-bold text-h6 q-ml-sm">CONSULTAS</span>
     </div>
 
     <!-- Campo de busca -->

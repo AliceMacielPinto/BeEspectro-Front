@@ -4,7 +4,7 @@
       <q-btn flat round dense icon="arrow_back" @click="$router.back()" />
       <div class="text-h6">Categorias</div>
       <q-btn
-        :style="{ backgroundColor: 'var(--system-color)' }"
+        :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
         icon="add"
         label="Nova Categoria"
         @click="showCreate = true"
@@ -68,7 +68,7 @@
           <q-btn
             unelevated
             label="Salvar"
-            :style="{ backgroundColor: 'var(--system-color)' }"
+            :style="{ backgroundColor: 'var(--system-color)', color: 'white' }"
             @click="createCategory"
           />
         </div>

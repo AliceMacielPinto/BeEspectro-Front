@@ -1,101 +1,156 @@
 import axios from 'axios'
+import { API_LOCAL } from './apiConfig' //API_LOCAL,
+// ===================== BASE URL =====================
+const API_BASE_URL = API_LOCAL
+//'https://beespectro2-amdcc5aba2fqaban.canadacentral-01.azurewebsites.net/api'
 
-class ForumService {
-  constructor() {
-    this.api = axios.create({
-      baseURL: 'https://beespectro2-amdcc5aba2fqaban.canadacentral-01.azurewebsites.net/api/forum',
-      //'https://beespectro-h6bpbyhah3g3dzhs.brazilsouth-01.azurewebsites.net/api/forum',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-    })
-  }
+// ===================== AUTENTICAÇÃO =====================
+function getAuthHeaders() {
+  const token =
+    localStorage.getItem('token') ||
+    localStorage.getItem('access_token') ||
+    localStorage.getItem('jwt')
 
-  // ---------------------------
-  // CATEGORIAS
-  // ---------------------------
-  async GetCategories() {
-    const response = await this.api.get('/categories')
-    return response.data // <-- importante
-  }
+  const email = (
+    localStorage.getItem('userEmail') ||
+    localStorage.getItem('email') ||
+    'dev@teste.com'
+  )
+    .toLowerCase()
+    .trim()
 
-  // ---------------------------
-  // TÓPICOS (threads)
-  // ---------------------------
-  async GetThreads(params) {
-    // { categoryId, page, pageSize, search }
-    return this.api.get('/threads', { params })
-  }
+  const h = { 'X-User-Email': email }
+  if (token) h.Authorization = `Bearer ${token}`
+  return h
+}
 
-  async CreateThread(thread) {
-    // { categoryId, title, firstPostContent, tags }
-    return this.api.post('/threads', thread)
-  }
+// ===================== HTTP CLIENT =====================
+const http = axios.create({
+  baseURL: API_BASE_URL + '/Forum',
+  headers: { 'Cache-Control': 'no-cache' },
+})
 
-  async IncreaseView(threadId) {
-    return this.api.post(`/threads/${threadId}/view`)
-  }
-
-  async ToggleSubscribe(threadId) {
-    return this.api.post(`/threads/${threadId}/subscribe`)
-  }
-
-  // ---------------------------
-  // POSTS
-  // ---------------------------
-  async GetPosts({ threadId, page = 1, pageSize = 20, includeHidden = false }) {
-    return this.api.get(`/threads/${threadId}/posts`, {
-      params: { page, pageSize, includeHidden },
-    })
-  }
-
-  async CreatePost(post) {
-    // { threadId, content }
-    return this.api.post('/posts', post)
-  }
-
-  async React(postId, type) {
-    return this.api.post(`/posts/${postId}/react/${type}`)
-  }
-
-  async ToggleLike(postId) {
-    return this.api.post(`/posts/${postId}/like`)
-  }
-
-  async Report(postId, report) {
-    // { reason, details }
-    return this.api.post(`/posts/${postId}/report`, report)
-  }
-
-  async UploadAttachment(postId, file) {
-    const formData = new FormData()
-    formData.append('file', file)
-
-    return this.api.post(`/posts/${postId}/attachments`, formData, {
-      headers: { 'Content-Type': 'multipart/form-data' },
-    })
-  }
-
-  // ---------------------------
-  // MODERAÇÃO (ADMIN)
-  // ---------------------------
-  async GetReportedPosts() {
-    return this.api.get('/reports')
-  }
-
-  async ResolveReport(postId, resolution) {
-    // { decision, moderator, note }
-    return this.api.post(`/posts/${postId}/report/resolve`, resolution)
-  }
-
-  async GetRemovedByModeration() {
-    return this.api.get('/moderation/removed')
-  }
-
-  async GetKeptByModeration() {
-    return this.api.get('/moderation/kept')
+// ===================== HELPERS =====================
+async function get(url, params) {
+  try {
+    const { data } = await http.get(url, { params, headers: getAuthHeaders() })
+    return data
+  } catch (err) {
+    const status = err?.response?.status
+    const detail = err?.response?.data || err?.message
+    console.warn('[ForumService] GET falhou:', url, 'status:', status, 'detalhe:', detail)
+    throw err
   }
 }
 
-// ✅ exatamente igual ao padrão ESPECTRO
-export default new ForumService()
+async function post(url, body, extraHeaders = {}) {
+  try {
+    const { data } = await http.post(url, body, {
+      headers: { ...getAuthHeaders(), ...extraHeaders },
+    })
+    return data
+  } catch (err) {
+    const status = err?.response?.status
+    const detail = err?.response?.data || err?.message
+    console.warn('[ForumService] POST falhou:', url, 'status:', status, 'detalhe:', detail)
+    throw err
+  }
+}
+
+// ===================== EXPORT =====================
+export const ForumService = {
+  // ---------- Categorias ----------
+  async getCategories() {
+    return get('/categories')
+  },
+
+  // ---------- Threads ----------
+  async getThreads({ categoryId, page = 1, pageSize = 20, search = '' }) {
+    return get('/threads', { categoryId, page, pageSize, search })
+  },
+
+  async createThread({ categoryId, title, firstPostContent, tags }) {
+    return post('/threads', { categoryId, title, firstPostContent, tags })
+  },
+
+  async increaseView(threadId) {
+    return post(`/threads/${threadId}/view`, {})
+  },
+
+  async toggleSubscribe(threadId) {
+    return post(`/threads/${threadId}/subscribe`, {})
+  },
+
+  async isSubscribed(threadId) {
+    return get(`/threads/${threadId}/subscription`)
+  },
+
+  // ---------- Posts ----------
+  async getPosts({ threadId, page = 1, pageSize = 20, includeHidden = false }) {
+    return get(`/threads/${threadId}/posts`, { page, pageSize, includeHidden })
+  },
+
+  async createPost({ threadId, content }) {
+    return post('/posts', { threadId, content })
+  },
+
+  async react(postId, type) {
+    return post(`/posts/${postId}/react/${type}`, {})
+  },
+
+  async toggleLike(postId) {
+    return post(`/posts/${postId}/like`, {})
+  },
+
+  async report(postId, { reason = 'inadequado', details = '' } = {}) {
+    return post(
+      `/posts/${postId}/report`,
+      { reason, details },
+      { 'Content-Type': 'application/json' },
+    )
+  },
+
+  async uploadAttachment(postId, file) {
+    const form = new FormData()
+    form.append('file', file)
+    return post(`/posts/${postId}/attachments`, form, {
+      'Content-Type': 'multipart/form-data',
+    })
+  },
+
+  // ---------- Notificações ----------
+  async getNotifications(limit = 20) {
+    return get('/notifications', { limit, ts: Date.now() })
+  },
+
+  // Marca um tópico como visitado/lido
+  async markVisited(threadId) {
+    return post(`/threads/${threadId}/visit`, {})
+  },
+
+  // Marca todos os tópicos relevantes como lidos
+  async markAllSeen() {
+    return post('/notifications/mark-all-seen', {})
+  },
+
+  // ---------- Moderação ----------
+  async getReportedPosts() {
+    return get('/reports', { ts: Date.now() })
+  },
+
+  async resolveReport(postId, { decision, moderator, note } = {}) {
+    return post(
+      `/posts/${postId}/report/resolve`,
+      { decision, moderator, note },
+      { 'Content-Type': 'application/json' },
+    )
+  },
+
+  async getRemovedByModeration() {
+    return get('/moderation/removed', { ts: Date.now() })
+  },
+
+  async getKeptByModeration() {
+    return get('/moderation/kept', { ts: Date.now() })
+  },
+}

@@ -51,8 +51,8 @@
 
       <!-- Data e horário -->
       <div class="line-item">
-        � �
         {{ formatDate(activity.date) }} às ⏰
+
         {{ formatTime(activity.time) }}
       </div>
 
