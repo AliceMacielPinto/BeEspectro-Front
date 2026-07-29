@@ -96,7 +96,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useQuasar } from 'quasar'
-import HealthHistoryServices from 'src/services/HealthHistoryService'
+import HealthHistoryServices from 'src/services/HealthStoryService'
 
 const $q = useQuasar()
 const treatments = ref([])
